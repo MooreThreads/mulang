@@ -1,0 +1,35 @@
+The 8x8 model architecture, pretrained checkpoint and PUCT search are migrated
+from https://github.com/suragnair/alpha-zero-general
+Reference revision: f1a78e0505c614205f8c60eaa82cd644a07a84b3
+Source files: othello/pytorch/OthelloNNet.py, othello/pytorch/NNet.py, MCTS.py,
+othello/OthelloGame.py, pretrained_models/othello/pytorch/8x8_100checkpoints_best.pth.tar.
+Bundled checkpoint: weights/8x8_100checkpoints_best.pth.tar
+Source checkpoint SHA256:
+deef26a7099c02ad5addf496815ea66babdb0374f0ae4836047c0a4e8ddd9e56
+
+The model remains float32 with unchanged weights. The import tool changes only
+checkpoint serialization. Mulang inference runs on native CPU or muDNN/MUSA GPU; search remains Mulang CPU code.
+Search uses deterministic visit/prior/index tie-breaking and values draws at 0;
+upstream randomizes maximum-visit ties and returns -1 for a terminal draw.
+
+MIT License
+
+Copyright (c) 2025 Surag Nair
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

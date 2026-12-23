@@ -1,0 +1,129 @@
+module {
+  gir.kernel @add_kernel source, @add {
+    %x = gir.input : buffer<global, ?xf32>
+    %y = gir.input : buffer<global, ?xf32>
+    %out = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v118 = gir.load %x, %i : f32
+      %v119 = gir.load %y, %i : f32
+      %out_value = gir.float.add %v118, %v119 : f32
+      gir.store %out_value, %out, %i
+    }
+    gir.output %out
+    gir.return
+  }
+  gir.kernel @shift_kernel source, @shift {
+    %x = gir.input : buffer<global, ?xf32>
+    %out = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v129 = gir.load %x, %i : f32
+      %v17_value = gir.float.constant 1.0 : f32
+      %out_value = gir.float.add %v129, %v17_value : f32
+      gir.store %out_value, %out, %i
+    }
+    gir.output %out
+    gir.return
+  }
+  gir.kernel @square_kernel source, @square {
+    %x = gir.input : buffer<global, ?xf32>
+    %out = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v140 = gir.load %x, %i : f32
+      %out_value = gir.float.mul %v140, %v140 : f32
+      gir.store %out_value, %out, %i
+    }
+    gir.output %out
+    gir.return
+  }
+  gir.kernel @identity_kernel source, @identity {
+    %x = gir.input : buffer<global, ?xf32>
+    %x = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v150 = gir.load %x, %i : f32
+      gir.store %v150, %x, %i
+    }
+    gir.output %x
+    gir.return
+  }
+  gir.kernel @add__dsae_55_17_kernel source, @add__dsae_55_17 {
+    %x = gir.input : buffer<global, ?xf32>
+    %y = gir.input : buffer<global, ?xf32>
+    %out = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v160 = gir.load %x, %i : f32
+      %v161 = gir.load %y, %i : f32
+      %out_value = gir.float.add %v160, %v161 : f32
+      gir.store %out_value, %out, %i
+    }
+    gir.output %out
+    gir.return
+  }
+  gir.kernel @square__dsae_56_20_kernel source, @square__dsae_56_20 {
+    %x = gir.input : buffer<global, ?xf32>
+    %y = gir.input : buffer<global, ?xf32>
+    %out = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v172 = gir.load %x, %i : f32
+      %v173 = gir.load %y, %i : f32
+      %v73_value = gir.float.add %v172, %v173 : f32
+      %out_value = gir.float.mul %v73_value, %v73_value : f32
+      gir.store %out_value, %out, %i
+    }
+    gir.output %out
+    gir.return
+  }
+  gir.kernel @identity__dsae_57_21_kernel source, @identity__dsae_57_21 {
+    %x = gir.input : buffer<global, ?xf32>
+    %out = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v184 = gir.load %x, %i : f32
+      %v89_value = gir.float.constant 3 : f32
+      %out_value = gir.float.add %v184, %v89_value : f32
+      gir.store %out_value, %out, %i
+    }
+    gir.output %out
+    gir.return
+  }
+}

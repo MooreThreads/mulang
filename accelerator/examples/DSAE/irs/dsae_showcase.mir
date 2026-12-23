@@ -1,0 +1,129 @@
+module {
+  mir.kernel @add_kernel source, @add {
+    %x = mir.input : buffer<global, ?xf32>
+    %y = mir.input : buffer<global, ?xf32>
+    %out = mir.input : buffer<global, ?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v196 = mir.global_load_f32 %x, %i : f32
+      %v197 = mir.global_load_f32 %y, %i : f32
+      %out_value = mir.float_add_f32 %v196, %v197 : f32
+      mir.global_store_f32 %out_value, %out, %i
+    }
+    mir.output %out
+    mir.return
+  }
+  mir.kernel @shift_kernel source, @shift {
+    %x = mir.input : buffer<global, ?xf32>
+    %out = mir.input : buffer<global, ?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v207 = mir.global_load_f32 %x, %i : f32
+      %v17_value = mir.float_constant_f32 1.0 : f32
+      %out_value = mir.float_add_f32 %v207, %v17_value : f32
+      mir.global_store_f32 %out_value, %out, %i
+    }
+    mir.output %out
+    mir.return
+  }
+  mir.kernel @square_kernel source, @square {
+    %x = mir.input : buffer<global, ?xf32>
+    %out = mir.input : buffer<global, ?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v218 = mir.global_load_f32 %x, %i : f32
+      %out_value = mir.float_mul_f32 %v218, %v218 : f32
+      mir.global_store_f32 %out_value, %out, %i
+    }
+    mir.output %out
+    mir.return
+  }
+  mir.kernel @identity_kernel source, @identity {
+    %x = mir.input : buffer<global, ?xf32>
+    %x = mir.input : buffer<global, ?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v228 = mir.global_load_f32 %x, %i : f32
+      mir.global_store_f32 %v228, %x, %i
+    }
+    mir.output %x
+    mir.return
+  }
+  mir.kernel @add__dsae_55_17_kernel source, @add__dsae_55_17 {
+    %x = mir.input : buffer<global, ?xf32>
+    %y = mir.input : buffer<global, ?xf32>
+    %out = mir.input : buffer<global, ?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v238 = mir.global_load_f32 %x, %i : f32
+      %v239 = mir.global_load_f32 %y, %i : f32
+      %out_value = mir.float_add_f32 %v238, %v239 : f32
+      mir.global_store_f32 %out_value, %out, %i
+    }
+    mir.output %out
+    mir.return
+  }
+  mir.kernel @square__dsae_56_20_kernel source, @square__dsae_56_20 {
+    %x = mir.input : buffer<global, ?xf32>
+    %y = mir.input : buffer<global, ?xf32>
+    %out = mir.input : buffer<global, ?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v250 = mir.global_load_f32 %x, %i : f32
+      %v251 = mir.global_load_f32 %y, %i : f32
+      %v73_value = mir.float_add_f32 %v250, %v251 : f32
+      %out_value = mir.float_mul_f32 %v73_value, %v73_value : f32
+      mir.global_store_f32 %out_value, %out, %i
+    }
+    mir.output %out
+    mir.return
+  }
+  mir.kernel @identity__dsae_57_21_kernel source, @identity__dsae_57_21 {
+    %x = mir.input : buffer<global, ?xf32>
+    %out = mir.input : buffer<global, ?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v262 = mir.global_load_f32 %x, %i : f32
+      %v89_value = mir.float_constant_f32 3 : f32
+      %out_value = mir.float_add_f32 %v262, %v89_value : f32
+      mir.global_store_f32 %out_value, %out, %i
+    }
+    mir.output %out
+    mir.return
+  }
+}

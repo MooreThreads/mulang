@@ -1,0 +1,9 @@
+[package]
+name = "qwen3"
+version = "0.1.0"
+source-root = "src"
+test-root = "tests"
+
+[[test]]
+name = "cache"
+path = "tests/cache_test.ms"

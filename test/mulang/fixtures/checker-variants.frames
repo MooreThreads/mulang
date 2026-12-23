@@ -1,0 +1,220 @@
+90
+data Maybe = None | Some { value : Int }; val n : Maybe = None(); val s = Some(value = 1);2
+ok1
+21
+n21
+["Variant",["Maybe"]]1
+01
+11
+s21
+["Variant",["Maybe"]]1
+01
+196
+data Pair = PairValue { left : Int, right : String }; val p = PairValue(right = "mu", left = 1);2
+ok1
+11
+p20
+["Variant",["Pair"]]1
+01
+185
+data List = Nil | Cons { head : Int, tail : List }; val xs = Cons(1, Cons(2, Nil()));2
+ok1
+12
+xs20
+["Variant",["List"]]1
+01
+175
+data Tree = Leaf | Node { children : Array[Tree] }; val t = Node([Leaf()]);2
+ok1
+11
+t20
+["Variant",["Tree"]]1
+01
+186
+data Maybe = None | Some { value : Int }; type Alias = Maybe; val x : Alias = Some(1);2
+ok1
+11
+x21
+["Variant",["Maybe"]]1
+01
+192
+data Maybe = None | Some { value : Int }; record Box { value : Maybe } val b = Box(Some(1));2
+ok1
+11
+b18
+["Record",["Box"]]1
+01
+190
+record Box { value : Int } data Maybe = None | Some { value : Box }; val x = Some(Box(1));2
+ok1
+11
+x21
+["Variant",["Maybe"]]1
+01
+185
+data Maybe = None | Some { value : Int }; val construct = Some; val x = construct(1);2
+ok1
+29
+construct43
+["Func",[["Int",[]],["Variant",["Maybe"]]]]1
+01
+11
+x21
+["Variant",["Maybe"]]1
+01
+1118
+data Pair = PairValue { x : Int, y : Int }; val construct = PairValue; val partial = construct(1); val p = partial(2);2
+ok1
+39
+construct53
+["Func",[["Int",[]],["Int",[]],["Variant",["Pair"]]]]1
+01
+11
+p20
+["Variant",["Pair"]]1
+01
+17
+partial42
+["Func",[["Int",[]],["Variant",["Pair"]]]]1
+01
+1113
+data Maybe = None | Some { value : Int }; def make(f : Int -> Maybe) : Maybe { return f(1); } val x = make(Some);2
+ok1
+24
+make76
+["Func",[["Func",[["Int",[]],["Variant",["Maybe"]]]],["Variant",["Maybe"]]]]1
+01
+11
+x21
+["Variant",["Maybe"]]1
+01
+1107
+data Maybe = None | Some { value : Int }; val xs = [None(), Some(1)]; val ys = new Array[Maybe](2, None());2
+ok1
+22
+xs33
+["Array",[["Variant",["Maybe"]]]]1
+01
+12
+ys33
+["Array",[["Variant",["Maybe"]]]]1
+01
+186
+data Maybe = None | Some { value : Int }; val Some = $x : Int => x+1; val x = Some(1);2
+ok1
+24
+Some32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+188
+data Maybe = None | Some { value : Int }; def None() : Int { return 1; } val x = None();2
+ok1
+24
+None21
+["Func",[["Int",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+169
+data Holder = Hold { f : Int -> Int }; val x = Hold($x : Int => x+1);2
+ok1
+11
+x22
+["Variant",["Holder"]]1
+01
+148
+data A = Old {}; data A = New {}; val x = New();2
+ok1
+11
+x17
+["Variant",["A"]]1
+01
+143
+data A = Prefix__Value {}; val x = Value();2
+ok1
+11
+x17
+["Variant",["A"]]1
+01
+115
+data A = C | C;5
+error1
+029
+data A = C {}; data B = C {};5
+error1
+031
+data A = C { value : Missing };5
+error1
+037
+data A = C { value : B }; type B = D;5
+error1
+027
+def f() { data A = C | D; }5
+error1
+055
+data Maybe = None | Some { value : Int }; val x = None;5
+error1
+058
+data Maybe = None | Some { value : Int }; val x = None(1);5
+error1
+057
+data Maybe = None | Some { value : Int }; val x = Some();5
+error1
+061
+data Maybe = None | Some { value : Int }; val x = Some(true);5
+error1
+077
+data Maybe = None | Some { value : Int }; val x = Some(value = 1, value = 2);5
+error1
+072
+data Pair = PairValue { x : Int, y : Int }; val x = PairValue(1, y = 2);5
+error1
+076
+data Pair = PairValue { x : Int, y : Int }; val x = PairValue(x = 1, x = 2);5
+error1
+076
+data Pair = PairValue { x : Int, y : Int }; val x = PairValue(x = 1, z = 2);5
+error1
+065
+data Pair = PairValue { x : Int, y : Int }; val x = PairValue(1);5
+error1
+073
+data A = C { value : Int }; data B = D { value : Int }; val b : B = C(1);5
+error1
+050
+data A = C {}; data B = D {}; val xs = [C(), D()];5
+error1
+064
+data Maybe = None | Some { value : Int }; val x = Some(1).value;5
+error1
+060
+data Maybe = None | Some { value : Int }; Some(1).value = 2;5
+error1
+071
+data Maybe = None | Some { value : Int }; val xs = new Array[Maybe](0);5
+error1
+058
+data Maybe = None | Some { value : Int }; val x = Maybe();5
+error1
+063
+data Holder = Hold { f : Int -> Int }; val x = Hold($x => x+1);5
+error1
+063
+data Maybe = None | Some { value : Int }; val x = Some[Int](1);5
+error1
+048
+data A = Old {}; data A = New {}; val x = Old();5
+error1
+037
+data A = Prefix__C {}; data B = C {};5
+error1
+052
+data A = One__C {}; data B = Two__C {}; val x = C();5
+error1
+0

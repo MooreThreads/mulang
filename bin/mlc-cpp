@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+mulang_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+mulang_frontend=${MULANG_CPP_FRONTEND:-"$mulang_root/build/vm/frontend/mulang-frontend"}
+if [ -z "${MULANG_CPP_FRONTEND:-}" ] && [ ! -x "$mulang_frontend" ] && [ -x "$mulang_root/bin/mulang-frontend" ]; then
+    mulang_frontend="$mulang_root/bin/mulang-frontend"
+fi
+if [ ! -x "$mulang_frontend" ]; then
+    printf '%s\n' "C++ frontend not found: $mulang_frontend; run cmake -S vm -B build/vm and cmake --build build/vm first" >&2
+    exit 2
+fi
+MULANG_HOME=${MULANG_HOME:-"$mulang_root"}
+MULANG_CLASSPATH=${MULANG_CLASSPATH:-".:$mulang_root:$mulang_root/stdlib"}
+MULANG_EXT_PATH=${MULANG_EXT_PATH:-"$mulang_root/lib"}
+if [ -z "${MULANG_VM:-}" ]; then
+    mulang_frontend_dir=$(dirname -- "$mulang_frontend")
+    if [ -x "$mulang_frontend_dir/../mulang-vm" ]; then
+        MULANG_VM="$mulang_frontend_dir/../mulang-vm"
+    elif [ -x "$mulang_frontend_dir/mulang-vm" ]; then
+        MULANG_VM="$mulang_frontend_dir/mulang-vm"
+    fi
+fi
+export MULANG_HOME MULANG_CLASSPATH MULANG_EXT_PATH MULANG_VM
+exec "$mulang_frontend" "$@"

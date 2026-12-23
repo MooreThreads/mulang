@@ -1,0 +1,26 @@
+13
+module errors10
+link-error11
+app/main.ms1
+17
+${CASE}1
+211
+app/main.ms33
+module app.main; module app.main;11
+dep/util.ms383
+
+module dep.util;
+export record Box[T] { var value : T }
+export data Maybe[T] = Missing | Found { value : T };
+export type Alias[T] = Box[T];
+export trait Read[T] { def read(self : Self) : T; }
+export def inc(x : Int) : Int { return x + 1; }
+export def identity[T](x : T) : T { return x; }
+def recur(n : Int) : Int { if (n == 0) { return 0; } return recur(n - 1); }
+val private = 3;
+0
+11
+4
+List0
+1
+0

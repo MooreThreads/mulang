@@ -1,0 +1,27 @@
+module {
+  cir.graph @vector_relu {
+    %x = cir.input : tensor<?xf32>
+    %v1 = cir.constant 0.0 : tensor<?xf32>
+    %ot = cir.fmaxf %x, %v1 : tensor<?xf32>
+    cir.output %ot
+  }
+  sir.schedule @vector_relu_musa for @vector_relu {
+    sir.target musa
+    sir.exec elementwise
+    %i = sir.axis cir(%ot) {dim = 0} : !sir.axis
+    %inner, %tile = sir.split %i {size = 128} : !sir.axis, !sir.axis
+    %n = sir.extent %i : index
+    %requested_grid = sir.extent %tile : index
+    %base = sir.layout %n {strides = [1]} : !sir.layout
+    %tiled = sir.tile_layout %base, %inner, %tile : !sir.layout
+    %x_buf = sir.input cir(%x), %base {space = global} : !sir.buffer
+    %xt = sir.view %x_buf, %tiled : !sir.view
+    %ot_buf = sir.output %base {space = global} : !sir.buffer
+    %ot_view = sir.view %ot_buf, %tiled : !sir.view
+    %launch = sir.launch %requested_grid {block_x = 128} : !sir.launch
+    sir.bind %tile, %launch {unit = block, axis = x, distribution = cyclic}
+    sir.bind %inner, %launch {unit = thread, axis = x, distribution = linear}
+    sir.load %xt {space = register}
+    sir.store cir(%ot), %ot_view {space = global}
+  }
+}

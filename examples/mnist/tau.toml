@@ -1,0 +1,5 @@
+[package]
+name = "mnist"
+version = "0.1.0"
+source-root = "src"
+test-root = "tests"

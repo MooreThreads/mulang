@@ -1,0 +1,632 @@
+27
+record Box[T] { value : T }2
+ok1
+067
+record Box[T] { value : T } val b = Box(42); val n : Int = b.value;2
+ok1
+21
+b29
+["Record",["Box",["Int",[]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+160
+record Box[T] { value : T } val b : Box[Int] = Box[Int](42);2
+ok1
+11
+b29
+["Record",["Box",["Int",[]]]]1
+01
+166
+record Box[T] { value : T } val b : Box[Bool] = Box(value = true);2
+ok1
+11
+b30
+["Record",["Box",["Bool",[]]]]1
+01
+179
+record Pair[A,B] { left : A, right : B } val p = Pair(right = true, left = 42);2
+ok1
+11
+p42
+["Record",["Pair",["Int",[]],["Bool",[]]]]1
+01
+197
+record Pair[A,B] { left : A, right : B } val p = Pair[Int,Bool](42,true); val b : Bool = p.right;2
+ok1
+21
+b11
+["Bool",[]]1
+01
+11
+p42
+["Record",["Pair",["Int",[]],["Bool",[]]]]1
+01
+157
+record Pair[T] { left : T, right : T } val p = Pair(1,2);2
+ok1
+11
+p30
+["Record",["Pair",["Int",[]]]]1
+01
+186
+record Items[T] { items : Array[T] } val xs = Items([1,2]); val n : Int = xs.items[0];2
+ok1
+21
+n10
+["Int",[]]1
+01
+12
+xs31
+["Record",["Items",["Int",[]]]]1
+01
+166
+record Items[T] { items : Array[T] } val xs = Items[Bool]([true]);2
+ok1
+12
+xs32
+["Record",["Items",["Bool",[]]]]1
+01
+160
+record Box[T] { value : T } val xs = Box[Array[Int]]([1,2]);2
+ok1
+12
+xs41
+["Record",["Box",["Array",[["Int",[]]]]]]1
+01
+168
+record Box[T] { value : T } val p = Box[Tuple[Int,Bool]]((42,true));2
+ok1
+11
+p53
+["Record",["Box",["Tuple",[["Int",[]],["Bool",[]]]]]]1
+01
+175
+record TupleBox[T] { value : Tuple[(T),Bool] } val b = TupleBox((42,true));2
+ok1
+11
+b34
+["Record",["TupleBox",["Int",[]]]]1
+01
+1111
+record Box[T] { value : T } record Outer[T] { box : Box[T] } val b = Outer(Box(42)); val n : Int = b.box.value;2
+ok1
+21
+b31
+["Record",["Outer",["Int",[]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+188
+record Box[T] { value : T } val b = Box[Box[Int]](Box(42)); val n : Int = b.value.value;2
+ok1
+21
+b48
+["Record",["Box",["Record",["Box",["Int",[]]]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+1108
+record Box[T] { value : T } record Point { x : Int } val b = Box[Point](Point(42)); val n : Int = b.value.x;2
+ok1
+21
+b39
+["Record",["Box",["Record",["Point"]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+197
+data Choice = Yes | No; record Box[T] { value : T } val b = Box(Yes()); val c : Choice = b.value;2
+ok1
+21
+b41
+["Record",["Box",["Variant",["Choice"]]]]1
+01
+11
+c22
+["Variant",["Choice"]]1
+01
+179
+type Items[T] = Array[T]; record Box[T] { value : Items[T] } val b = Box([42]);2
+ok1
+11
+b29
+["Record",["Box",["Int",[]]]]1
+01
+176
+type Identity[T] = T; record Box[T] { value : Identity[T] } val b = Box(42);2
+ok1
+11
+b29
+["Record",["Box",["Int",[]]]]1
+01
+1108
+record Box[T] { value : T } type Wrapped[T] = Box[T]; val b : Wrapped[Int] = Box(42); val n : Int = b.value;2
+ok1
+21
+b29
+["Record",["Box",["Int",[]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+182
+type T = Bool; record Box[T] { value : T } val b = Box(42); val n : Int = b.value;2
+ok1
+21
+b29
+["Record",["Box",["Int",[]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+171
+record T { value : Int } record Box[T] { value : T } val b = Box(true);2
+ok1
+11
+b30
+["Record",["Box",["Bool",[]]]]1
+01
+185
+record Box[T] { var value : T } val b = Box(40); b.value += 2; val n : Int = b.value;2
+ok1
+21
+b29
+["Record",["Box",["Int",[]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+190
+record Box[T] { var value : Array[T] } val b = Box([40]); b.value = [42]; b.value[0] = 43;2
+ok1
+11
+b29
+["Record",["Box",["Int",[]]]]1
+01
+199
+record Box[T] { value : T } def read(b : Box[Int]) : Int { return b.value; } val n = read(Box(42));2
+ok1
+21
+n10
+["Int",[]]1
+01
+14
+read51
+["Func",[["Record",["Box",["Int",[]]]],["Int",[]]]]1
+01
+198
+record Box[T] { value : T } def pass(b : Box[Int]) : Box[Int] { return b; } val b = pass(Box(42));2
+ok1
+21
+b29
+["Record",["Box",["Int",[]]]]1
+01
+14
+pass70
+["Func",[["Record",["Box",["Int",[]]]],["Record",["Box",["Int",[]]]]]]1
+01
+193
+record Mapper[A,B] { run : A -> B } val m = Mapper($x : Int => x+1); val n : Int = m.run(41);2
+ok1
+21
+m43
+["Record",["Mapper",["Int",[]],["Int",[]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+1103
+record Mapper[A,B] { run : A -> B } type F = Int -> Bool; val m = Mapper[Int,Bool]($x : Int => x == 0);2
+ok1
+11
+m44
+["Record",["Mapper",["Int",[]],["Bool",[]]]]1
+01
+1102
+record Box[T] { value : T } type F = Int -> Int; val b = Box[F]($x : Int => x+1); val n = b.value(41);2
+ok1
+21
+b51
+["Record",["Box",["Func",[["Int",[]],["Int",[]]]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+140
+record Empty[T] {} val e = Empty[Int]();2
+ok1
+11
+e31
+["Record",["Empty",["Int",[]]]]1
+01
+160
+record Phantom[T] { value : Int } val b = Phantom[Bool](42);2
+ok1
+11
+b34
+["Record",["Phantom",["Bool",[]]]]1
+01
+196
+record Box[T] { value : T } val xs = new Array[Box[Int]](2, Box(42)); val n : Int = xs[0].value;2
+ok1
+21
+n10
+["Int",[]]1
+01
+12
+xs41
+["Array",[["Record",["Box",["Int",[]]]]]]1
+01
+183
+record Box[T] { value : T } match Box(42) { case Box { value = n } => print(n+1); }2
+ok1
+11
+n10
+["Int",[]]1
+01
+1131
+record Box[T] { value : T } def read(b : Box[Int]) : Int { match b { case Box { value } => return value; } } val n = read(Box(42));2
+ok1
+21
+n10
+["Int",[]]1
+01
+14
+read51
+["Func",[["Record",["Box",["Int",[]]]],["Int",[]]]]1
+01
+181
+record Box[T] { value : T } val xs = [Box(1), Box(2)]; val n : Int = xs[0].value;2
+ok1
+21
+n10
+["Int",[]]1
+01
+12
+xs41
+["Array",[["Record",["Box",["Int",[]]]]]]1
+01
+145
+record Box[T] { value : T } def f(x : Box) {}2
+ok1
+11
+f41
+["Func",[["Record",["Box"]],["Unit",[]]]]1
+01
+155
+record Box[T] { value : T } def f(x : Box[Int,Bool]) {}2
+ok1
+11
+f64
+["Func",[["Record",["Box",["Int",[]],["Bool",[]]]],["Unit",[]]]]1
+01
+183
+record Box[T] { value : T } def unknown() : _ { return 1; } val b = Box(unknown());2
+ok1
+21
+b33
+["Record",["Box",["Unknown",[]]]]1
+01
+17
+unknown25
+["Func",[["Unknown",[]]]]1
+01
+129
+record Box[T,T] { value : T }5
+error1
+033
+record Box[T] { value : Missing }5
+error1
+040
+record Box[T] { value : T, value : Int }5
+error1
+032
+record Box[T] { value : Box[T] }5
+error1
+039
+def f() { record Box[T] { value : T } }5
+error1
+056
+record Box[T] { value : T } val b : Box[Bool] = Box(42);5
+error1
+051
+record Box[T] { value : T } val b = Box[Int](true);5
+error1
+054
+record Box[T] { value : T } val b = Box[Int,Bool](42);5
+error1
+047
+record Box[T] { value : T } val b = Box[1](42);5
+error1
+053
+record Box[T] { value : T } val b = Box[Missing](42);5
+error1
+058
+record Box[T] { value : T } val n = 1; val b = Box[n](42);5
+error1
+054
+record Box[T] { value : T } val b = Box[Int+Bool](42);5
+error1
+063
+record Box[T] { value : T } val b = Box[Array[Int,Bool]]([42]);5
+error1
+048
+record Point { x : Int } val p = Point[Int](42);5
+error1
+042
+record Box[T] { value : T } val b = Box();5
+error1
+045
+record Box[T] { value : T } val b = Box(1,2);5
+error1
+052
+record Box[T] { value : T } val b = Box(other = 42);5
+error1
+059
+record Pair[T] { a : T, b : T } val p = Pair(a = 1, a = 2);5
+error1
+055
+record Pair[T] { a : T, b : T } val p = Pair(a = 1, 2);5
+error1
+053
+record Pair[T] { a : T, b : T } val p = Pair(1,true);5
+error1
+062
+record Pair[T] { a : Array[T], b : T } val p = Pair([1],true);5
+error1
+035
+record Empty[T] {} val b = Empty();5
+error1
+054
+record Phantom[T] { value : Int } val b = Phantom(42);5
+error1
+058
+record Box[T] { value : T } val b = Box(42); b.value = 43;5
+error1
+064
+record Box[T] { var value : T } val b = Box(42); b.value = true;5
+error1
+063
+record Box[T] { value : T } val b = Box(42); val x = b.missing;5
+error1
+062
+record Box[T] { value : T } def f(x : Box) { print(x.value); }5
+error1
+072
+record Box[T] { value : T } def f(x : Box[Int,Bool]) { print(x.value); }5
+error1
+087
+record Box[T] { value : T } record Other[T] { value : T } val b : Box[Int] = Other(42);5
+error1
+057
+record Box[T] { value : T } val xs = [Box(42),Box(true)];5
+error1
+060
+record Box[T] { value : T } val xs = new Array[Box[Int]](2);5
+error1
+071
+record Box[T] { value : T } val xs = new Array[Box[Int]](2, Box(true));5
+error1
+074
+record Box[T] { value : T } def f(b : Box[Int]) : Bool { return b.value; }5
+error1
+090
+record Box[T] { value : T } match Box(42) { case Box { value } => print(value and true); }5
+error1
+0113
+record Box[T] { value : T } record Other[T] { value : T } match Box(42) { case Other { value } => print(value); }5
+error1
+045
+record Box[T] { value : T } val f = Box[Int];5
+error1
+044
+record Box[T] { value : T } implement Box {}5
+error1
+0125
+type Alias[T] = T; record Box[T] { value : T, other : Alias[T] } type Alias[A,B] = A; def f(b : Box[Int]) { print(b.value); }5
+error1
+059
+record Box[T] { var value : T } val b : Box[Int] = Box(42);2
+ok1
+11
+b29
+["Record",["Box",["Int",[]]]]1
+01
+153
+record Box[T] { var value : T } val b = Box[Int](42);2
+ok1
+11
+b29
+["Record",["Box",["Int",[]]]]1
+01
+161
+record Box[T] { var value : T } val b : Box[Int] = Box(true);5
+error1
+055
+record Box[T] { var value : T } val b = Box[Int](true);5
+error1
+061
+record Box[T] { var value : T } val b : Box[Int] = Box("ok");5
+error1
+055
+record Box[T] { var value : T } val b = Box[Int]("ok");5
+error1
+062
+record Box[T] { var value : T } val b : Box[Int] = Box([1,2]);5
+error1
+056
+record Box[T] { var value : T } val b = Box[Int]([1,2]);5
+error1
+065
+record Box[T] { var value : T } val b : Box[Int] = Box((1,true));5
+error1
+059
+record Box[T] { var value : T } val b = Box[Int]((1,true));5
+error1
+060
+record Box[T] { var value : T } val b : Box[Bool] = Box(42);5
+error1
+054
+record Box[T] { var value : T } val b = Box[Bool](42);5
+error1
+062
+record Box[T] { var value : T } val b : Box[Bool] = Box(true);2
+ok1
+11
+b30
+["Record",["Box",["Bool",[]]]]1
+01
+156
+record Box[T] { var value : T } val b = Box[Bool](true);2
+ok1
+11
+b30
+["Record",["Box",["Bool",[]]]]1
+01
+162
+record Box[T] { var value : T } val b : Box[Bool] = Box("ok");5
+error1
+056
+record Box[T] { var value : T } val b = Box[Bool]("ok");5
+error1
+063
+record Box[T] { var value : T } val b : Box[Bool] = Box([1,2]);5
+error1
+057
+record Box[T] { var value : T } val b = Box[Bool]([1,2]);5
+error1
+066
+record Box[T] { var value : T } val b : Box[Bool] = Box((1,true));5
+error1
+060
+record Box[T] { var value : T } val b = Box[Bool]((1,true));5
+error1
+062
+record Box[T] { var value : T } val b : Box[String] = Box(42);5
+error1
+056
+record Box[T] { var value : T } val b = Box[String](42);5
+error1
+064
+record Box[T] { var value : T } val b : Box[String] = Box(true);5
+error1
+058
+record Box[T] { var value : T } val b = Box[String](true);5
+error1
+064
+record Box[T] { var value : T } val b : Box[String] = Box("ok");2
+ok1
+11
+b32
+["Record",["Box",["String",[]]]]1
+01
+158
+record Box[T] { var value : T } val b = Box[String]("ok");2
+ok1
+11
+b32
+["Record",["Box",["String",[]]]]1
+01
+165
+record Box[T] { var value : T } val b : Box[String] = Box([1,2]);5
+error1
+059
+record Box[T] { var value : T } val b = Box[String]([1,2]);5
+error1
+068
+record Box[T] { var value : T } val b : Box[String] = Box((1,true));5
+error1
+062
+record Box[T] { var value : T } val b = Box[String]((1,true));5
+error1
+066
+record Box[T] { var value : T } val b : Box[Array[Int]] = Box(42);5
+error1
+060
+record Box[T] { var value : T } val b = Box[Array[Int]](42);5
+error1
+068
+record Box[T] { var value : T } val b : Box[Array[Int]] = Box(true);5
+error1
+062
+record Box[T] { var value : T } val b = Box[Array[Int]](true);5
+error1
+068
+record Box[T] { var value : T } val b : Box[Array[Int]] = Box("ok");5
+error1
+062
+record Box[T] { var value : T } val b = Box[Array[Int]]("ok");5
+error1
+069
+record Box[T] { var value : T } val b : Box[Array[Int]] = Box([1,2]);2
+ok1
+11
+b41
+["Record",["Box",["Array",[["Int",[]]]]]]1
+01
+163
+record Box[T] { var value : T } val b = Box[Array[Int]]([1,2]);2
+ok1
+11
+b41
+["Record",["Box",["Array",[["Int",[]]]]]]1
+01
+172
+record Box[T] { var value : T } val b : Box[Array[Int]] = Box((1,true));5
+error1
+066
+record Box[T] { var value : T } val b = Box[Array[Int]]((1,true));5
+error1
+071
+record Box[T] { var value : T } val b : Box[Tuple[Int,Bool]] = Box(42);5
+error1
+065
+record Box[T] { var value : T } val b = Box[Tuple[Int,Bool]](42);5
+error1
+073
+record Box[T] { var value : T } val b : Box[Tuple[Int,Bool]] = Box(true);5
+error1
+067
+record Box[T] { var value : T } val b = Box[Tuple[Int,Bool]](true);5
+error1
+073
+record Box[T] { var value : T } val b : Box[Tuple[Int,Bool]] = Box("ok");5
+error1
+067
+record Box[T] { var value : T } val b = Box[Tuple[Int,Bool]]("ok");5
+error1
+074
+record Box[T] { var value : T } val b : Box[Tuple[Int,Bool]] = Box([1,2]);5
+error1
+068
+record Box[T] { var value : T } val b = Box[Tuple[Int,Bool]]([1,2]);5
+error1
+077
+record Box[T] { var value : T } val b : Box[Tuple[Int,Bool]] = Box((1,true));2
+ok1
+11
+b53
+["Record",["Box",["Tuple",[["Int",[]],["Bool",[]]]]]]1
+01
+171
+record Box[T] { var value : T } val b = Box[Tuple[Int,Bool]]((1,true));2
+ok1
+11
+b53
+["Record",["Box",["Tuple",[["Int",[]],["Bool",[]]]]]]1
+01
+1

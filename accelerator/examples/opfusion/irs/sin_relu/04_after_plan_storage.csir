@@ -1,0 +1,128 @@
+module {
+  cir.graph @wave {
+    %x = cir.input : tensor<?xf32>
+    %ot = cir.sinf %x : tensor<?xf32>
+    cir.output %ot
+  }
+  sir.schedule @wave_musa for @wave {
+    sir.target musa
+    sir.exec elementwise
+    %i = sir.axis cir(%ot) {dim = 0} : !sir.axis
+    %inner, %tile = sir.split %i {size = 128} : !sir.axis, !sir.axis
+    %n = sir.extent %i : index
+    %requested_grid = sir.extent %tile : index
+    %base = sir.layout %n {strides = [1]} : !sir.layout
+    %tiled = sir.tile_layout %base, %inner, %tile : !sir.layout
+    %x_buf = sir.input cir(%x), %base {space = global} : !sir.buffer
+    %xt = sir.view %x_buf, %tiled : !sir.view
+    %ot_buf = sir.output %base {space = global} : !sir.buffer
+    %ot_view = sir.view %ot_buf, %tiled : !sir.view
+    %launch = sir.launch %requested_grid {block_x = 128} : !sir.launch
+    sir.bind %tile, %launch {unit = block, axis = x, distribution = cyclic}
+    sir.bind %inner, %launch {unit = thread, axis = x, distribution = linear}
+    sir.load %xt {space = register}
+    sir.store cir(%ot), %ot_view {space = global}
+  }
+  cir.graph @positive {
+    %x = cir.input : tensor<?xf32>
+    %v14 = cir.constant 0.0 : tensor<?xf32>
+    %v15 = cir.cmp gt, %x, %v14 : bool
+    %ot = cir.if %v15 : tensor<?xf32> {
+      cir.yield %x
+    } else {
+      %v17 = cir.constant 0.0 : tensor<?xf32>
+      cir.yield %v17
+    }
+    cir.output %ot
+  }
+  sir.schedule @positive_musa for @positive {
+    sir.target musa
+    sir.exec elementwise
+    %i = sir.axis cir(%ot) {dim = 0} : !sir.axis
+    %inner, %tile = sir.split %i {size = 128} : !sir.axis, !sir.axis
+    %n = sir.extent %i : index
+    %requested_grid = sir.extent %tile : index
+    %base = sir.layout %n {strides = [1]} : !sir.layout
+    %tiled = sir.tile_layout %base, %inner, %tile : !sir.layout
+    %x_buf = sir.input cir(%x), %base {space = global} : !sir.buffer
+    %xt = sir.view %x_buf, %tiled : !sir.view
+    %ot_buf = sir.output %base {space = global} : !sir.buffer
+    %ot_view = sir.view %ot_buf, %tiled : !sir.view
+    %launch = sir.launch %requested_grid {block_x = 128} : !sir.launch
+    sir.bind %tile, %launch {unit = block, axis = x, distribution = cyclic}
+    sir.bind %inner, %launch {unit = thread, axis = x, distribution = linear}
+    sir.load %xt {space = register}
+    sir.store cir(%ot), %ot_view {space = global}
+  }
+  cir.graph @manual_sin_relu {
+    %x = cir.input : tensor<?xf32>
+    %temp = cir.sinf %x : tensor<?xf32>
+    %v31 = cir.constant 0.0 : tensor<?xf32>
+    %v32 = cir.cmp gt, %temp, %v31 : bool
+    %ot = cir.if %v32 : tensor<?xf32> {
+      cir.yield %temp
+    } else {
+      %v34 = cir.constant 0.0 : tensor<?xf32>
+      cir.yield %v34
+    }
+    cir.output %ot
+  }
+  sir.schedule @manual_sin_relu_musa for @manual_sin_relu {
+    sir.target musa
+    sir.exec elementwise
+    %i = sir.axis cir(%ot) {dim = 0} : !sir.axis
+    %inner, %tile = sir.split %i {size = 128} : !sir.axis, !sir.axis
+    %n = sir.extent %i : index
+    %requested_grid = sir.extent %tile : index
+    %base = sir.layout %n {strides = [1]} : !sir.layout
+    %tiled = sir.tile_layout %base, %inner, %tile : !sir.layout
+    %x_buf = sir.input cir(%x), %base {space = global} : !sir.buffer
+    %xt = sir.view %x_buf, %tiled : !sir.view
+    %ot_buf = sir.output %base {space = global} : !sir.buffer
+    %ot_view = sir.view %ot_buf, %tiled : !sir.view
+    %launch = sir.launch %requested_grid {block_x = 128} : !sir.launch
+    sir.bind %tile, %launch {unit = block, axis = x, distribution = cyclic}
+    sir.bind %inner, %launch {unit = thread, axis = x, distribution = linear}
+    sir.load %xt {space = register}
+    sir.store cir(%ot), %ot_view {space = global}
+  }
+  sir.fusion @fused_sin_relu producer @wave consumer @positive used true {
+    sir.target musa
+    sir.kind elementwise
+    sir.intermediate register
+    sir.used true
+    sir.status applied
+  }
+  cir.graph @fused_sin_relu {
+    %x = cir.input : tensor<?xf32>
+    %ot = cir.sinf %x : tensor<?xf32>
+    %v14 = cir.constant 0.0 : tensor<?xf32>
+    %v15 = cir.cmp gt, %ot, %v14 : bool
+    %ot_1 = cir.if %v15 : tensor<?xf32> {
+      cir.yield %ot
+    } else {
+      %v17 = cir.constant 0.0 : tensor<?xf32>
+      cir.yield %v17
+    }
+    cir.output %ot_1
+  }
+  sir.schedule @fused_sin_relu_musa for @fused_sin_relu {
+    sir.target musa
+    sir.exec elementwise
+    %i = sir.axis cir(%ot_1) {dim = 0} : !sir.axis
+    %inner, %tile = sir.split %i {size = 128} : !sir.axis, !sir.axis
+    %n = sir.extent %i : index
+    %requested_grid = sir.extent %tile : index
+    %base = sir.layout %n {strides = [1]} : !sir.layout
+    %tiled = sir.tile_layout %base, %inner, %tile : !sir.layout
+    %in_buf = sir.input cir(%x), %base {space = global} : !sir.buffer
+    %out_buf = sir.output %base {space = global} : !sir.buffer
+    %in_view = sir.view %in_buf, %tiled : !sir.view
+    %out_view = sir.view %out_buf, %tiled : !sir.view
+    %launch = sir.launch %requested_grid {block_x = 128} : !sir.launch
+    sir.bind %tile, %launch {unit = block, axis = x, distribution = cyclic}
+    sir.bind %inner, %launch {unit = thread, axis = x, distribution = linear}
+    sir.load %in_view {space = register}
+    sir.store cir(%ot_1), %out_view {space = global}
+  }
+}

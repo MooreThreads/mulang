@@ -1,0 +1,189 @@
+87
+record Point { x : Int, var y : Int } val p : Point = Point(1,2); p.y = 3; val x = p.x;2
+ok1
+21
+p20
+["Record",["Point"]]1
+01
+11
+x10
+["Int",[]]1
+01
+168
+record Point { x : Int, y : String } val p = Point(y = "mu", x = 1);2
+ok1
+11
+p20
+["Record",["Point"]]1
+01
+132
+record Empty {} val e = Empty();2
+ok1
+11
+e20
+["Record",["Empty"]]1
+01
+1101
+type Number = Int; record Box { value : Number } val b = Box(1); type Alias = Box; val a : Alias = b;2
+ok1
+21
+a18
+["Record",["Box"]]1
+01
+11
+b18
+["Record",["Box"]]1
+01
+1131
+record Box { value : Int } record Pair { left : Box, right : Array[Box] } val p = Pair(Box(1), [Box(2)]); val x = p.right[0].value;2
+ok1
+21
+p19
+["Record",["Pair"]]1
+01
+11
+x10
+["Int",[]]1
+01
+179
+record Box { var value : Int } val b = Box(1); val alias = b; alias.value += 1;2
+ok1
+25
+alias18
+["Record",["Box"]]1
+01
+11
+b18
+["Record",["Box"]]1
+01
+175
+record Box { f : Int -> Int } val b = Box($x : Int => x+1); val x = b.f(1);2
+ok1
+21
+b18
+["Record",["Box"]]1
+01
+11
+x10
+["Int",[]]1
+01
+178
+record Box { var f : Int -> Int } val b = Box($x : Int => x); b.f = $x => x+1;2
+ok1
+11
+b18
+["Record",["Box"]]1
+01
+176
+record Box { value : Int } val a = new Array[Box](2, Box(1)); a[0] = Box(2);2
+ok1
+11
+a30
+["Array",[["Record",["Box"]]]]1
+01
+168
+record Box { value : Int } val Box = 1; val b = Box(2); val x = Box;5
+error1
+096
+record Box { value : Int } def unwrap(b : Box) : Int { return b.value; } val x = unwrap(Box(1));2
+ok1
+26
+unwrap40
+["Func",[["Record",["Box"]],["Int",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+178
+record Box { value : Int } def make() : Box { return Box(1); } val b = make();2
+ok1
+21
+b18
+["Record",["Box"]]1
+01
+14
+make29
+["Func",[["Record",["Box"]]]]1
+01
+187
+type Number = Int; record Box { value : Number } type Number = Bool; val b = Box(true);2
+ok1
+11
+b18
+["Record",["Box"]]1
+01
+173
+record Box { value : Int } record Box { value : Bool } val b = Box(true);2
+ok1
+11
+b18
+["Record",["Box"]]1
+01
+130
+record Box { value : Missing }5
+error1
+026
+record Box { value : Box }5
+error1
+031
+record Box { x : Int, x : Int }5
+error1
+038
+def f() { record Box { value : Int } }5
+error1
+051
+record Point { x : Int, y : Int } val p = Point(1);5
+error1
+055
+record Point { x : Int, y : Int } val p = Point(1,2,3);5
+error1
+058
+record Point { x : Int, y : Int } val p = Point(1, y = 2);5
+error1
+062
+record Point { x : Int, y : Int } val p = Point(x = 1, x = 2);5
+error1
+062
+record Point { x : Int, y : Int } val p = Point(x = 1, z = 2);5
+error1
+045
+record Box { value : Int } val p = Box(true);5
+error1
+061
+record Box { value : Int } val p = Box(1); val x = p.missing;5
+error1
+055
+record Box { value : Int } val p = Box(1); p.value = 2;5
+error1
+062
+record Box { var value : Int } val p = Box(1); p.value = true;5
+error1
+061
+record Box { var value : Int } val p = Box(1); p.missing = 2;5
+error1
+054
+record Box { value : Int } val p = Box(1); p = Box(2);5
+error1
+059
+record A { x : Int } record B { x : Int } val b : B = A(1);5
+error1
+064
+record A { x : Int } record B { x : Int } val xs = [A(1), B(1)];5
+error1
+039
+record Box { value : Int } val x = Box;5
+error1
+054
+record Box { value : Int } val xs = new Array[Box](0);5
+error1
+053
+record Box { f : Int -> Int } val b = Box($x => x+1);5
+error1
+062
+record Box { value : Int } type Alias = Box; val b = Alias(1);5
+error1
+047
+record Box { value : Int } val b = Box[Int](1);5
+error1
+0

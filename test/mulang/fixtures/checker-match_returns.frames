@@ -1,0 +1,729 @@
+113
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return 1; case Second => return 1; } }2
+ok1
+11
+f44
+["Func",[["Variant",["Choice"]],["Int",[]]]]1
+01
+1113
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return 1; case First => return 1; } }2
+ok1
+11
+f44
+["Func",[["Variant",["Choice"]],["Int",[]]]]1
+01
+1116
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return 1; case Second => return true; } }5
+error1
+0116
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return true; case First => return 1; } }5
+error1
+0116
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return 1; case Second => return unit; } }5
+error1
+0116
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return unit; case First => return 1; } }5
+error1
+0125
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return 1; case Second => return $x : Int => x; } }5
+error1
+0125
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return $x : Int => x; case First => return 1; } }5
+error1
+0119
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return 1; case Second => return $x => x; } }5
+error1
+0119
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return $x => x; case First => return 1; } }5
+error1
+0115
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return 1; case Second => return [1]; } }5
+error1
+0115
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return [1]; case First => return 1; } }5
+error1
+0116
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return true; case Second => return 1; } }5
+error1
+0116
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return 1; case First => return true; } }5
+error1
+0119
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return true; case Second => return true; } }2
+ok1
+11
+f45
+["Func",[["Variant",["Choice"]],["Bool",[]]]]1
+01
+1119
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return true; case First => return true; } }2
+ok1
+11
+f45
+["Func",[["Variant",["Choice"]],["Bool",[]]]]1
+01
+1119
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return true; case Second => return unit; } }5
+error1
+0119
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return unit; case First => return true; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return true; case Second => return $x : Int => x; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return $x : Int => x; case First => return true; } }5
+error1
+0122
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return true; case Second => return $x => x; } }5
+error1
+0122
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return $x => x; case First => return true; } }5
+error1
+0118
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return true; case Second => return [1]; } }5
+error1
+0118
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return [1]; case First => return true; } }5
+error1
+0116
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return unit; case Second => return 1; } }5
+error1
+0116
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return 1; case First => return unit; } }5
+error1
+0119
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return unit; case Second => return true; } }5
+error1
+0119
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return true; case First => return unit; } }5
+error1
+0119
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return unit; case Second => return unit; } }2
+ok1
+11
+f45
+["Func",[["Variant",["Choice"]],["Unit",[]]]]1
+01
+1119
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return unit; case First => return unit; } }2
+ok1
+11
+f45
+["Func",[["Variant",["Choice"]],["Unit",[]]]]1
+01
+1128
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return unit; case Second => return $x : Int => x; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return $x : Int => x; case First => return unit; } }5
+error1
+0122
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return unit; case Second => return $x => x; } }5
+error1
+0122
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return $x => x; case First => return unit; } }5
+error1
+0118
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return unit; case Second => return [1]; } }5
+error1
+0118
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return [1]; case First => return unit; } }5
+error1
+0125
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return $x : Int => x; case Second => return 1; } }5
+error1
+0125
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return 1; case First => return $x : Int => x; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return $x : Int => x; case Second => return true; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return true; case First => return $x : Int => x; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return $x : Int => x; case Second => return unit; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return unit; case First => return $x : Int => x; } }5
+error1
+0137
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return $x : Int => x; case Second => return $x : Int => x; } }2
+ok1
+11
+f55
+["Func",[["Variant",["Choice"]],["Int",[]],["Int",[]]]]1
+01
+1137
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return $x : Int => x; case First => return $x : Int => x; } }2
+ok1
+11
+f55
+["Func",[["Variant",["Choice"]],["Int",[]],["Int",[]]]]1
+01
+1131
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return $x : Int => x; case Second => return $x => x; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return $x => x; case First => return $x : Int => x; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return $x : Int => x; case Second => return [1]; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return [1]; case First => return $x : Int => x; } }5
+error1
+0119
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return $x => x; case Second => return 1; } }5
+error1
+0119
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return 1; case First => return $x => x; } }5
+error1
+0122
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return $x => x; case Second => return true; } }5
+error1
+0122
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return true; case First => return $x => x; } }5
+error1
+0122
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return $x => x; case Second => return unit; } }5
+error1
+0122
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return unit; case First => return $x => x; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return $x => x; case Second => return $x : Int => x; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return $x : Int => x; case First => return $x => x; } }5
+error1
+0125
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return $x => x; case Second => return $x => x; } }5
+error1
+0125
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return $x => x; case First => return $x => x; } }5
+error1
+0121
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return $x => x; case Second => return [1]; } }5
+error1
+0121
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return [1]; case First => return $x => x; } }5
+error1
+0115
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return [1]; case Second => return 1; } }5
+error1
+0115
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return 1; case First => return [1]; } }5
+error1
+0118
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return [1]; case Second => return true; } }5
+error1
+0118
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return true; case First => return [1]; } }5
+error1
+0118
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return [1]; case Second => return unit; } }5
+error1
+0118
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return unit; case First => return [1]; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return [1]; case Second => return $x : Int => x; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return $x : Int => x; case First => return [1]; } }5
+error1
+0121
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return [1]; case Second => return $x => x; } }5
+error1
+0121
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return $x => x; case First => return [1]; } }5
+error1
+0117
+data Choice = First | Second; def f(x : Choice)  { match x { case First => return [1]; case Second => return [1]; } }2
+ok1
+11
+f56
+["Func",[["Variant",["Choice"]],["Array",[["Int",[]]]]]]1
+01
+1117
+data Choice = First | Second; def f(x : Choice)  { match x { case Second => return [1]; case First => return [1]; } }2
+ok1
+11
+f56
+["Func",[["Variant",["Choice"]],["Array",[["Int",[]]]]]]1
+01
+1118
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return 1; case Second => return 1; } }2
+ok1
+11
+f44
+["Func",[["Variant",["Choice"]],["Int",[]]]]1
+01
+1118
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return 1; case First => return 1; } }2
+ok1
+11
+f44
+["Func",[["Variant",["Choice"]],["Int",[]]]]1
+01
+1121
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return 1; case Second => return true; } }5
+error1
+0121
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return true; case First => return 1; } }5
+error1
+0121
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return 1; case Second => return unit; } }5
+error1
+0121
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return unit; case First => return 1; } }5
+error1
+0130
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return 1; case Second => return $x : Int => x; } }5
+error1
+0130
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return $x : Int => x; case First => return 1; } }5
+error1
+0124
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return 1; case Second => return $x => x; } }5
+error1
+0124
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return $x => x; case First => return 1; } }5
+error1
+0120
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return 1; case Second => return [1]; } }5
+error1
+0120
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return [1]; case First => return 1; } }5
+error1
+0121
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return true; case Second => return 1; } }5
+error1
+0121
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return 1; case First => return true; } }5
+error1
+0124
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return true; case Second => return true; } }5
+error1
+0124
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return true; case First => return true; } }5
+error1
+0124
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return true; case Second => return unit; } }5
+error1
+0124
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return unit; case First => return true; } }5
+error1
+0133
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return true; case Second => return $x : Int => x; } }5
+error1
+0133
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return $x : Int => x; case First => return true; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return true; case Second => return $x => x; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return $x => x; case First => return true; } }5
+error1
+0123
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return true; case Second => return [1]; } }5
+error1
+0123
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return [1]; case First => return true; } }5
+error1
+0121
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return unit; case Second => return 1; } }5
+error1
+0121
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return 1; case First => return unit; } }5
+error1
+0124
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return unit; case Second => return true; } }5
+error1
+0124
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return true; case First => return unit; } }5
+error1
+0124
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return unit; case Second => return unit; } }5
+error1
+0124
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return unit; case First => return unit; } }5
+error1
+0133
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return unit; case Second => return $x : Int => x; } }5
+error1
+0133
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return $x : Int => x; case First => return unit; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return unit; case Second => return $x => x; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return $x => x; case First => return unit; } }5
+error1
+0123
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return unit; case Second => return [1]; } }5
+error1
+0123
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return [1]; case First => return unit; } }5
+error1
+0130
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return $x : Int => x; case Second => return 1; } }5
+error1
+0130
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return 1; case First => return $x : Int => x; } }5
+error1
+0133
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return $x : Int => x; case Second => return true; } }5
+error1
+0133
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return true; case First => return $x : Int => x; } }5
+error1
+0133
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return $x : Int => x; case Second => return unit; } }5
+error1
+0133
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return unit; case First => return $x : Int => x; } }5
+error1
+0142
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return $x : Int => x; case Second => return $x : Int => x; } }5
+error1
+0142
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return $x : Int => x; case First => return $x : Int => x; } }5
+error1
+0136
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return $x : Int => x; case Second => return $x => x; } }5
+error1
+0136
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return $x => x; case First => return $x : Int => x; } }5
+error1
+0132
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return $x : Int => x; case Second => return [1]; } }5
+error1
+0132
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return [1]; case First => return $x : Int => x; } }5
+error1
+0124
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return $x => x; case Second => return 1; } }5
+error1
+0124
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return 1; case First => return $x => x; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return $x => x; case Second => return true; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return true; case First => return $x => x; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return $x => x; case Second => return unit; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return unit; case First => return $x => x; } }5
+error1
+0136
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return $x => x; case Second => return $x : Int => x; } }5
+error1
+0136
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return $x : Int => x; case First => return $x => x; } }5
+error1
+0130
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return $x => x; case Second => return $x => x; } }5
+error1
+0130
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return $x => x; case First => return $x => x; } }5
+error1
+0126
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return $x => x; case Second => return [1]; } }5
+error1
+0126
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return [1]; case First => return $x => x; } }5
+error1
+0120
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return [1]; case Second => return 1; } }5
+error1
+0120
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return 1; case First => return [1]; } }5
+error1
+0123
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return [1]; case Second => return true; } }5
+error1
+0123
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return true; case First => return [1]; } }5
+error1
+0123
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return [1]; case Second => return unit; } }5
+error1
+0123
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return unit; case First => return [1]; } }5
+error1
+0132
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return [1]; case Second => return $x : Int => x; } }5
+error1
+0132
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return $x : Int => x; case First => return [1]; } }5
+error1
+0126
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return [1]; case Second => return $x => x; } }5
+error1
+0126
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return $x => x; case First => return [1]; } }5
+error1
+0122
+data Choice = First | Second; def f(x : Choice) : Int { match x { case First => return [1]; case Second => return [1]; } }5
+error1
+0122
+data Choice = First | Second; def f(x : Choice) : Int { match x { case Second => return [1]; case First => return [1]; } }5
+error1
+0125
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return 1; case Second => return 1; } }5
+error1
+0125
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return 1; case First => return 1; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return 1; case Second => return true; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return true; case First => return 1; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return 1; case Second => return unit; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return unit; case First => return 1; } }5
+error1
+0137
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return 1; case Second => return $x : Int => x; } }5
+error1
+0137
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return $x : Int => x; case First => return 1; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return 1; case Second => return $x => x; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return $x => x; case First => return 1; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return 1; case Second => return [1]; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return [1]; case First => return 1; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return true; case Second => return 1; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return 1; case First => return true; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return true; case Second => return true; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return true; case First => return true; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return true; case Second => return unit; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return unit; case First => return true; } }5
+error1
+0140
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return true; case Second => return $x : Int => x; } }5
+error1
+0140
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return $x : Int => x; case First => return true; } }5
+error1
+0134
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return true; case Second => return $x => x; } }5
+error1
+0134
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return $x => x; case First => return true; } }5
+error1
+0130
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return true; case Second => return [1]; } }5
+error1
+0130
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return [1]; case First => return true; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return unit; case Second => return 1; } }5
+error1
+0128
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return 1; case First => return unit; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return unit; case Second => return true; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return true; case First => return unit; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return unit; case Second => return unit; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return unit; case First => return unit; } }5
+error1
+0140
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return unit; case Second => return $x : Int => x; } }5
+error1
+0140
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return $x : Int => x; case First => return unit; } }5
+error1
+0134
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return unit; case Second => return $x => x; } }5
+error1
+0134
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return $x => x; case First => return unit; } }5
+error1
+0130
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return unit; case Second => return [1]; } }5
+error1
+0130
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return [1]; case First => return unit; } }5
+error1
+0137
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return $x : Int => x; case Second => return 1; } }5
+error1
+0137
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return 1; case First => return $x : Int => x; } }5
+error1
+0140
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return $x : Int => x; case Second => return true; } }5
+error1
+0140
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return true; case First => return $x : Int => x; } }5
+error1
+0140
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return $x : Int => x; case Second => return unit; } }5
+error1
+0140
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return unit; case First => return $x : Int => x; } }5
+error1
+0149
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return $x : Int => x; case Second => return $x : Int => x; } }2
+ok1
+11
+f55
+["Func",[["Variant",["Choice"]],["Int",[]],["Int",[]]]]1
+01
+1149
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return $x : Int => x; case First => return $x : Int => x; } }2
+ok1
+11
+f55
+["Func",[["Variant",["Choice"]],["Int",[]],["Int",[]]]]1
+01
+1143
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return $x : Int => x; case Second => return $x => x; } }2
+ok1
+11
+f55
+["Func",[["Variant",["Choice"]],["Int",[]],["Int",[]]]]1
+01
+1143
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return $x => x; case First => return $x : Int => x; } }2
+ok1
+11
+f55
+["Func",[["Variant",["Choice"]],["Int",[]],["Int",[]]]]1
+01
+1139
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return $x : Int => x; case Second => return [1]; } }5
+error1
+0139
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return [1]; case First => return $x : Int => x; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return $x => x; case Second => return 1; } }5
+error1
+0131
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return 1; case First => return $x => x; } }5
+error1
+0134
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return $x => x; case Second => return true; } }5
+error1
+0134
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return true; case First => return $x => x; } }5
+error1
+0134
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return $x => x; case Second => return unit; } }5
+error1
+0134
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return unit; case First => return $x => x; } }5
+error1
+0143
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return $x => x; case Second => return $x : Int => x; } }2
+ok1
+11
+f55
+["Func",[["Variant",["Choice"]],["Int",[]],["Int",[]]]]1
+01
+1143
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return $x : Int => x; case First => return $x => x; } }2
+ok1
+11
+f55
+["Func",[["Variant",["Choice"]],["Int",[]],["Int",[]]]]1
+01
+1137
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return $x => x; case Second => return $x => x; } }2
+ok1
+11
+f55
+["Func",[["Variant",["Choice"]],["Int",[]],["Int",[]]]]1
+01
+1137
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return $x => x; case First => return $x => x; } }2
+ok1
+11
+f55
+["Func",[["Variant",["Choice"]],["Int",[]],["Int",[]]]]1
+01
+1133
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return $x => x; case Second => return [1]; } }5
+error1
+0133
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return [1]; case First => return $x => x; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return [1]; case Second => return 1; } }5
+error1
+0127
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return 1; case First => return [1]; } }5
+error1
+0130
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return [1]; case Second => return true; } }5
+error1
+0130
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return true; case First => return [1]; } }5
+error1
+0130
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return [1]; case Second => return unit; } }5
+error1
+0130
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return unit; case First => return [1]; } }5
+error1
+0139
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return [1]; case Second => return $x : Int => x; } }5
+error1
+0139
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return $x : Int => x; case First => return [1]; } }5
+error1
+0133
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return [1]; case Second => return $x => x; } }5
+error1
+0133
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return $x => x; case First => return [1]; } }5
+error1
+0129
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case First => return [1]; case Second => return [1]; } }5
+error1
+0129
+data Choice = First | Second; def f(x : Choice) : Int -> Int { match x { case Second => return [1]; case First => return [1]; } }5
+error1
+0

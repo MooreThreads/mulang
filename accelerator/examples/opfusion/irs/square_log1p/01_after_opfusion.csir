@@ -1,0 +1,95 @@
+module {
+  cir.graph @square {
+    %x = cir.input : tensor<?xf32>
+    %ot = cir.mul %x, %x : tensor<?xf32>
+    cir.output %ot
+  }
+  sir.schedule @square_musa for @square {
+    sir.target musa
+    sir.exec elementwise
+    %i = sir.axis cir(%ot) {dim = 0} : !sir.axis
+    %inner, %tile = sir.split %i {size = 128} : !sir.axis, !sir.axis
+    %n = sir.extent %i : index
+    %requested_grid = sir.extent %tile : index
+    %base = sir.layout %n {strides = [1]} : !sir.layout
+    %tiled = sir.tile_layout %base, %inner, %tile : !sir.layout
+    %x_buf = sir.input cir(%x), %base {space = global} : !sir.buffer
+    %xt = sir.view %x_buf, %tiled : !sir.view
+    sir.cache_read %xt {space = register}
+    %ot_buf = sir.output %base {space = global} : !sir.buffer
+    %ot_view = sir.view %ot_buf, %tiled : !sir.view
+    sir.writeback cir(%ot), %ot_view
+  }
+  cir.graph @log_one_plus {
+    %x = cir.input : tensor<?xf32>
+    %ot = cir.log1pf %x : tensor<?xf32>
+    cir.output %ot
+  }
+  sir.schedule @log_one_plus_musa for @log_one_plus {
+    sir.target musa
+    sir.exec elementwise
+    %i = sir.axis cir(%ot) {dim = 0} : !sir.axis
+    %inner, %tile = sir.split %i {size = 128} : !sir.axis, !sir.axis
+    %n = sir.extent %i : index
+    %requested_grid = sir.extent %tile : index
+    %base = sir.layout %n {strides = [1]} : !sir.layout
+    %tiled = sir.tile_layout %base, %inner, %tile : !sir.layout
+    %x_buf = sir.input cir(%x), %base {space = global} : !sir.buffer
+    %xt = sir.view %x_buf, %tiled : !sir.view
+    sir.cache_read %xt {space = register}
+    %ot_buf = sir.output %base {space = global} : !sir.buffer
+    %ot_view = sir.view %ot_buf, %tiled : !sir.view
+    sir.writeback cir(%ot), %ot_view
+  }
+  cir.graph @manual_square_log1p {
+    %x = cir.input : tensor<?xf32>
+    %temp = cir.mul %x, %x : tensor<?xf32>
+    %ot = cir.log1pf %temp : tensor<?xf32>
+    cir.output %ot
+  }
+  sir.schedule @manual_square_log1p_musa for @manual_square_log1p {
+    sir.target musa
+    sir.exec elementwise
+    %i = sir.axis cir(%ot) {dim = 0} : !sir.axis
+    %inner, %tile = sir.split %i {size = 128} : !sir.axis, !sir.axis
+    %n = sir.extent %i : index
+    %requested_grid = sir.extent %tile : index
+    %base = sir.layout %n {strides = [1]} : !sir.layout
+    %tiled = sir.tile_layout %base, %inner, %tile : !sir.layout
+    %x_buf = sir.input cir(%x), %base {space = global} : !sir.buffer
+    %xt = sir.view %x_buf, %tiled : !sir.view
+    sir.cache_read %xt {space = register}
+    %ot_buf = sir.output %base {space = global} : !sir.buffer
+    %ot_view = sir.view %ot_buf, %tiled : !sir.view
+    sir.writeback cir(%ot), %ot_view
+  }
+  sir.fusion @fused_square_log1p producer @square consumer @log_one_plus used true {
+    sir.target musa
+    sir.kind elementwise
+    sir.intermediate register
+    sir.used true
+    sir.status applied
+  }
+  cir.graph @fused_square_log1p {
+    %x = cir.input : tensor<?xf32>
+    %ot = cir.mul %x, %x : tensor<?xf32>
+    %ot_1 = cir.log1pf %ot : tensor<?xf32>
+    cir.output %ot_1
+  }
+  sir.schedule @fused_square_log1p_musa for @fused_square_log1p {
+    sir.target musa
+    sir.exec elementwise
+    %i = sir.axis cir(%ot_1) {dim = 0} : !sir.axis
+    %inner, %tile = sir.split %i {size = 128} : !sir.axis, !sir.axis
+    %n = sir.extent %i : index
+    %requested_grid = sir.extent %tile : index
+    %base = sir.layout %n {strides = [1]} : !sir.layout
+    %tiled = sir.tile_layout %base, %inner, %tile : !sir.layout
+    %in_buf = sir.input cir(%x), %base {space = global} : !sir.buffer
+    %out_buf = sir.output %base {space = global} : !sir.buffer
+    %in_view = sir.view %in_buf, %tiled : !sir.view
+    %out_view = sir.view %out_buf, %tiled : !sir.view
+    sir.cache_read %in_view {space = register}
+    sir.writeback cir(%ot_1), %out_view
+  }
+}

@@ -1,0 +1,173 @@
+43
+data Option[T] = None | Some { value : T };2
+ok1
+091
+data Option[T] = None | Some { value : T }; val x = Some(42); val y : Option[Int] = None();2
+ok1
+21
+x33
+["Variant",["Option",["Int",[]]]]1
+01
+11
+y33
+["Variant",["Option",["Int",[]]]]1
+01
+1102
+data Option[T] = None | Some { value : T }; val x : Option[Int] = Some[Int](42); val y = None[Bool]();2
+ok1
+21
+x33
+["Variant",["Option",["Int",[]]]]1
+01
+11
+y34
+["Variant",["Option",["Bool",[]]]]1
+01
+172
+data Option[T] = None | Some { value : T }; val f = Some; val x = f(42);2
+ok1
+21
+f63
+["Func",[["Unknown",[]],["Variant",["Option",["Unknown",[]]]]]]1
+01
+11
+x37
+["Variant",["Option",["Unknown",[]]]]1
+01
+177
+data Option[T] = None | Some { value : T }; val f = Some[Int]; val x = f(42);2
+ok1
+21
+f55
+["Func",[["Int",[]],["Variant",["Option",["Int",[]]]]]]1
+01
+11
+x33
+["Variant",["Option",["Int",[]]]]1
+01
+1105
+data Pair[A,B] = PairValue { a : A, b : B }; val f = PairValue[Int,Bool]; val g = f(42); val x = g(true);2
+ok1
+31
+f77
+["Func",[["Int",[]],["Bool",[]],["Variant",["Pair",["Int",[]],["Bool",[]]]]]]1
+01
+11
+g66
+["Func",[["Bool",[]],["Variant",["Pair",["Int",[]],["Bool",[]]]]]]1
+01
+11
+x43
+["Variant",["Pair",["Int",[]],["Bool",[]]]]1
+01
+181
+data Pair[A,B] = PairValue { a : A, b : B }; val x = PairValue(b = true, a = 42);2
+ok1
+11
+x43
+["Variant",["Pair",["Int",[]],["Bool",[]]]]1
+01
+192
+data List[T] = Nil | Cons { head : T, tail : List[T] }; val xs : List[Int] = Cons(42,Nil());2
+ok1
+12
+xs31
+["Variant",["List",["Int",[]]]]1
+01
+1200
+data List[T] = Nil | Cons { head : T, tail : List[T] }; def read_head(xs : List[Int]) : Int { match xs { case Nil => return 0; case Cons { head } => return head; } } val x = read_head(Cons(42,Nil()));2
+ok1
+29
+read_head53
+["Func",[["Variant",["List",["Int",[]]]],["Int",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+199
+record Box[T] { value : T } data Option[T] = None | Some { value : Box[T] }; val x = Some(Box(42));2
+ok1
+11
+x33
+["Variant",["Option",["Int",[]]]]1
+01
+170
+data Option[T] = None | Some { value : Array[T] }; val x = Some([42]);2
+ok1
+11
+x33
+["Variant",["Option",["Int",[]]]]1
+01
+1114
+data Option[T] = None | Some { value : T }; type Wrapped[T] = Option[Array[T]]; val x : Wrapped[Int] = Some([42]);2
+ok1
+11
+x45
+["Variant",["Option",["Array",[["Int",[]]]]]]1
+01
+188
+data Phantom[T] = Empty | Payload { value : Int }; val x = Payload(42); val y = Empty();2
+ok1
+21
+x38
+["Variant",["Phantom",["Unknown",[]]]]1
+01
+11
+y38
+["Variant",["Phantom",["Unknown",[]]]]1
+01
+176
+type T = Bool; data Option[T] = None | Some { value : T }; val x = Some(42);2
+ok1
+11
+x33
+["Variant",["Option",["Int",[]]]]1
+01
+1124
+data Option[T] = None | Some { value : T }; match Some(42) { case None => print(0); case Some { value } => print(value+1); }2
+ok1
+15
+value10
+["Int",[]]1
+01
+145
+data Option[T,T] = None | Some { value : T };5
+error1
+049
+data Option[T] = None | Some { value : Missing };5
+error1
+076
+data Option[T] = None | Some { value : T }; val x : Option[Bool] = Some(42);5
+error1
+068
+data Option[T] = None | Some { value : T }; val x = Some[Int](true);5
+error1
+071
+data Option[T] = None | Some { value : T }; val x = Some[Int,Bool](42);5
+error1
+064
+data Option[T] = None | Some { value : T }; val x = Some[1](42);5
+error1
+057
+data Option[T] = None | Some { value : T }; val x = None;5
+error1
+059
+data Option[T] = None | Some { value : T }; val x = Some();5
+error1
+070
+data Pair[T] = PairValue { a : T, b : T }; val x = PairValue(42,true);5
+error1
+079
+data Option[T] = None | Some { value : T }; val f = Some[Int]; val x = f(true);5
+error1
+099
+data Option[T] = None | Some { value : T }; match Some(42) { case Some { value } => print(value); }5
+error1
+0131
+data Option[T] = None | Some { value : T }; match Some(42) { case None => print(0); case Some { value } => print(value and true); }5
+error1
+087
+data Choice[T] = Yes | No; data Other[T] = One | Two; val x : Choice[Int] = One[Int]();5
+error1
+0

@@ -1,0 +1,72 @@
+module {
+  mir.kernel @square_kernel source, @square {
+    %x = mir.input : buffer<global,?xf32>
+    %ot = mir.input : buffer<global,?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v66 = mir.global_load_f32 %x, %i : f32
+      %ot_value = mir.float_mul_f32 %v66, %v66 : f32
+      mir.global_store_f32 %ot_value, %ot, %i
+    }
+    mir.output %ot
+    mir.return
+  }
+  mir.kernel @log_one_plus_kernel source, @log_one_plus {
+    %x = mir.input : buffer<global,?xf32>
+    %ot = mir.input : buffer<global,?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v76 = mir.global_load_f32 %x, %i : f32
+      %ot_value = mir.log1p_f32 %v76 : f32
+      mir.global_store_f32 %ot_value, %ot, %i
+    }
+    mir.output %ot
+    mir.return
+  }
+  mir.kernel @manual_square_log1p_kernel source, @manual_square_log1p {
+    %x = mir.input : buffer<global,?xf32>
+    %ot = mir.input : buffer<global,?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v86 = mir.global_load_f32 %x, %i : f32
+      %temp_value = mir.float_mul_f32 %v86, %v86 : f32
+      %ot_value = mir.log1p_f32 %temp_value : f32
+      mir.global_store_f32 %ot_value, %ot, %i
+    }
+    mir.output %ot
+    mir.return
+  }
+  mir.kernel @fused_square_log1p_kernel source, @fused_square_log1p {
+    %x = mir.input : buffer<global,?xf32>
+    %ot_1 = mir.input : buffer<global,?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v97 = mir.global_load_f32 %x, %i : f32
+      %ot_value = mir.float_mul_f32 %v97, %v97 : f32
+      %ot_1_value = mir.log1p_f32 %ot_value : f32
+      mir.global_store_f32 %ot_1_value, %ot_1, %i
+    }
+    mir.output %ot_1
+    mir.return
+  }
+}

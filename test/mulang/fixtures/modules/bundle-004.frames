@@ -1,0 +1,32 @@
+32
+Module rejects non-export access10
+link-error11
+app/main.ms1
+314
+${REPO}/stdlib4
+/lib26
+${REPO}/_build/default/lib1
+211
+app/main.ms65
+
+module app.main;
+
+import std.math as math;
+
+print(math.hidden);
+11
+std/math.ms103
+
+module std.math;
+
+export def add(a : Int, b : Int) : Int {
+    return a + b;
+}
+
+val hidden : Int = 7;
+0
+11
+4
+List0
+1
+0

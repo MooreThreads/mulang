@@ -1,0 +1,605 @@
+79
+val i = 1; val f = 1.0f; val d = 1.0; val b = true; val s = "mu"; val u = unit;2
+ok1
+61
+b11
+["Bool",[]]1
+01
+11
+d13
+["Double",[]]1
+01
+11
+f12
+["Float",[]]1
+01
+11
+i10
+["Int",[]]1
+01
+11
+s13
+["String",[]]1
+01
+11
+u11
+["Unit",[]]1
+01
+170
+val x = -(1 + 2) * 3 / 4; val y = ~1 & 3 | 4 ^ 2; val z = 2 << 1 >> 1;2
+ok1
+31
+x10
+["Int",[]]1
+01
+11
+y10
+["Int",[]]1
+01
+11
+z10
+["Int",[]]1
+01
+173
+val a = not false and true or false; val b = 1 < 2; val c = "mu" == "mu";2
+ok1
+31
+a11
+["Bool",[]]1
+01
+11
+b11
+["Bool",[]]1
+01
+11
+c11
+["Bool",[]]1
+01
+159
+val s = "mu" + "lang"; val formatted = "%d %s" % (1, "mu");2
+ok1
+29
+formatted13
+["String",[]]1
+01
+11
+s13
+["String",[]]1
+01
+166
+val x = cvtInt(1.0); val y = cvtFloat(1); val z = cvtDouble(1.0f);2
+ok1
+31
+x10
+["Int",[]]1
+01
+11
+y12
+["Float",[]]1
+01
+11
+z13
+["Double",[]]1
+01
+1107
+val a = [1,2,3]; a[0] = 4; val n = a.length(); val it = a.iter(); val b = it.has_next(); val x = it.next();2
+ok1
+51
+a22
+["Array",[["Int",[]]]]1
+01
+11
+b11
+["Bool",[]]1
+01
+12
+it25
+["Iterator",[["Int",[]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+11
+x10
+["Int",[]]1
+01
+1114
+val a = new Array[Int](3); val b = new Array[Array[String]](2); val c = new Array[Tuple[Int,String]](2, (1, "x"));2
+ok1
+31
+a22
+["Array",[["Int",[]]]]1
+01
+11
+b37
+["Array",[["Array",[["String",[]]]]]]1
+01
+11
+c48
+["Array",[["Tuple",[["Int",[]],["String",[]]]]]]1
+01
+192
+val pair : Tuple[Int, String] = (1, "x"); val array : Array[Tuple[Int,String]] = [(1, "x")];2
+ok1
+25
+array48
+["Array",[["Tuple",[["Int",[]],["String",[]]]]]]1
+01
+14
+pair36
+["Tuple",[["Int",[]],["String",[]]]]1
+01
+160
+var x : Int; if (true) { x = 1; } else { x = 2; } val y = x;2
+ok1
+21
+x10
+["Int",[]]1
+11
+11
+y10
+["Int",[]]1
+01
+137
+var x : Int; while (false) { x = 1; }2
+ok1
+11
+x10
+["Int",[]]1
+11
+073
+var x = 0; for (i in 0:10:2) { x += i; if (i == 4) { continue; } break; }2
+ok1
+11
+x10
+["Int",[]]1
+11
+145
+var sum = 0; for (x in [1,2,3]) { sum += x; }2
+ok1
+13
+sum10
+["Int",[]]1
+11
+151
+val x = 1; if (true) { val hidden = 2; } val y = x;2
+ok1
+21
+x10
+["Int",[]]1
+01
+11
+y10
+["Int",[]]1
+01
+135
+var x = 1; if (true) { var x = 2; }2
+ok1
+11
+x10
+["Int",[]]1
+11
+151
+type A = Int; type B = Array[A]; val b : B = [1,2];2
+ok1
+11
+b22
+["Array",[["Int",[]]]]1
+01
+148
+extern def host(x : Int) : Int; val x = host(1);2
+ok1
+24
+host32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+146
+def f(x : Int) { return x + 1; } val y = f(2);2
+ok1
+21
+f32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+y10
+["Int",[]]1
+01
+143
+def f(var x : Int) : Unit { x += 1; } f(2);2
+ok1
+11
+f33
+["Func",[["Int",[]],["Unit",[]]]]1
+01
+191
+def fact(x : Int) : Int { if (x < 2) { return 1; } return x * fact(x-1); } val y = fact(5);2
+ok1
+24
+fact32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+y10
+["Int",[]]1
+01
+181
+def add(a : Int, b : Int) : Int { return a+b; } val inc = add(1); val y = inc(2);2
+ok1
+33
+add43
+["Func",[["Int",[]],["Int",[]],["Int",[]]]]1
+01
+13
+inc32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+y10
+["Int",[]]1
+01
+149
+val inc : Int -> Int = $x => x+1; val y = inc(2);2
+ok1
+23
+inc32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+y10
+["Int",[]]1
+01
+168
+val inc = $x : Int => x+1; val y = 2 |> inc; val twice = inc >> inc;2
+ok1
+33
+inc32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+15
+twice32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+y10
+["Int",[]]1
+01
+186
+def apply(f : Int -> Int, x : Int) : Int { return f(x); } val y = apply($x => x+1, 1);2
+ok1
+25
+apply65
+["Func",[["Func",[["Int",[]],["Int",[]]]],["Int",[]],["Int",[]]]]1
+01
+11
+y10
+["Int",[]]1
+01
+172
+def make(x : Int) : Int -> Int { return $y => x+y; } val y = make(1)(2);2
+ok1
+24
+make43
+["Func",[["Int",[]],["Int",[]],["Int",[]]]]1
+01
+11
+y10
+["Int",[]]1
+01
+165
+val f : Int -> Int -> Int = $x => $y => x+y; val result = f(1,2);2
+ok1
+21
+f43
+["Func",[["Int",[]],["Int",[]],["Int",[]]]]1
+01
+16
+result10
+["Int",[]]1
+01
+134
+var f : Int -> Int; f = $x => x+1;2
+ok1
+11
+f32
+["Func",[["Int",[]],["Int",[]]]]1
+11
+167
+val a = new Array[Int -> Int](2, $x : Int => x+1); val y = a[0](1);2
+ok1
+21
+a44
+["Array",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+11
+y10
+["Int",[]]1
+01
+190
+def make(x : Int) { def inner(y : Int) { return x+y; } return inner; } val y = make(1)(2);2
+ok1
+24
+make43
+["Func",[["Int",[]],["Int",[]],["Int",[]]]]1
+01
+11
+y10
+["Int",[]]1
+01
+166
+val x : _ = 1; val a : Array[_] = [1,2]; val f : _ -> _ = $x => x;2
+ok1
+31
+a26
+["Array",[["Unknown",[]]]]1
+01
+11
+f40
+["Func",[["Unknown",[]],["Unknown",[]]]]1
+01
+11
+x14
+["Unknown",[]]1
+01
+149
+def f(a : Array[_]) { return a; } val a = f([1]);2
+ok1
+21
+a26
+["Array",[["Unknown",[]]]]1
+01
+11
+f64
+["Func",[["Array",[["Unknown",[]]]],["Array",[["Unknown",[]]]]]]1
+01
+130
+def f(x : _) { return x % x; }2
+ok1
+11
+f40
+["Func",[["Unknown",[]],["Unknown",[]]]]1
+01
+145
+def f(x : _) { x[true] = 1; return x.field; }2
+ok1
+11
+f40
+["Func",[["Unknown",[]],["Unknown",[]]]]1
+01
+159
+def f(x : _) { if (true) { return x; } else { return 1; } }2
+ok1
+11
+f36
+["Func",[["Unknown",[]],["Int",[]]]]1
+01
+163
+def f(x : _) { if (true) { return [x]; } else { return [x]; } }2
+ok1
+11
+f52
+["Func",[["Unknown",[]],["Array",[["Unknown",[]]]]]]1
+01
+174
+def f(x : _) : Array[_] { if (true) { return [x]; } else { return [1]; } }2
+ok1
+11
+f52
+["Func",[["Unknown",[]],["Array",[["Unknown",[]]]]]]1
+01
+139
+def f(x : _) { return (x,1) == (x,1); }2
+ok1
+11
+f37
+["Func",[["Unknown",[]],["Bool",[]]]]1
+01
+1112
+def outer(x : Int) { def f(y : Int) : Int -> Int { return $z => y+z; } def g() { return f(1)(2); } return g(); }2
+ok1
+15
+outer32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+162
+def f() { def f() : Int { return 1; } return 2; } val x = f();2
+ok1
+21
+f21
+["Func",[["Int",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+155
+def f() : Int { while (false) { return 1; } return 2; }2
+ok1
+11
+f21
+["Func",[["Int",[]]]]1
+01
+119
+val x : Int = true;5
+error1
+016
+val x = 1 + 1.0;5
+error1
+016
+val x = "a" + 1;5
+error1
+018
+val x = 1.0 % 2.0;5
+error1
+021
+val x = true < false;5
+error1
+018
+val x = 1 == true;5
+error1
+021
+val x = true & false;5
+error1
+014
+val x = not 1;5
+error1
+013
+val x = ~1.0;5
+error1
+021
+val x = cvtInt(true);5
+error1
+020
+val x = cvtInt(1,2);5
+error1
+017
+val x = [1,true];5
+error1
+029
+val x = new Array[Int](true);5
+error1
+032
+val x = new Array[Int](1, true);5
+error1
+033
+val x = new Array[Int -> Int](1);5
+error1
+044
+val x = new Array[Int -> Int](1, $x => x+1);5
+error1
+029
+val x = [1]; val y = x[true];5
+error1
+025
+val x = [1]; x[0] = true;5
+error1
+024
+val x = 1; val y = x[0];5
+error1
+033
+val x = [1]; val y = x.missing();5
+error1
+023
+var x : Int; val y = x;5
+error1
+017
+val x = 1; x = 2;5
+error1
+06
+x = 1;5
+error1
+044
+var x : Int; if (true) { x = 1; } val y = x;5
+error1
+048
+var x : Int; while (false) { x = 1; } val y = x;5
+error1
+049
+var x : Int; for (i in 0:1) { x = 1; } val y = x;5
+error1
+035
+if (true) { val x = 1; } val y = x;5
+error1
+09
+if (1) {}5
+error1
+012
+while (1) {}5
+error1
+020
+for (i in 0:true) {}5
+error1
+015
+for (i in 1) {}5
+error1
+024
+for (i in [1].iter()) {}5
+error1
+06
+break;5
+error1
+09
+continue;5
+error1
+09
+return 1;5
+error1
+017
+type A = Missing;5
+error1
+027
+if (true) { type A = Int; }5
+error1
+036
+def f() { extern def host() : Int; }5
+error1
+037
+def f(x : Int, x : Int) { return x; }5
+error1
+031
+def f(x : Int) { return f(x); }5
+error1
+016
+def f() : Int {}5
+error1
+030
+def f() : Int { return true; }5
+error1
+049
+def f() { if (true) { return 1; } return false; }5
+error1
+051
+def f(x : Int) : Int { return x; } val x = f(true);5
+error1
+050
+def f(x : Int) : Int { return x; } val x = f(1,2);5
+error1
+015
+val x = 1; x();5
+error1
+018
+val f = $x => x+1;5
+error1
+032
+val f : Int -> Int = $x => true;5
+error1
+050
+val f : Int -> Int -> Int = $x : Int => $y => x+y;2
+ok1
+11
+f43
+["Func",[["Int",[]],["Int",[]],["Int",[]]]]1
+01
+117
+val x = [1] |> 1;5
+error1
+039
+def f(x : _) { return (x,1) == (1,1); }5
+error1
+040
+def f(x : _) { return [x]; return [1]; }5
+error1
+063
+def f(x : _) { if (true) { return [x]; } else { return [1]; } }5
+error1
+072
+def f() { if (true) { return $x : Int => x; } else { return $x => x; } }5
+error1
+0111
+def outer(x : Int) { def f(y : Int) : Int -> Int { return $z => y+z; } def g() { return f(1,2); } return g(); }2
+ok1
+15
+outer32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+152
+def f() { def f() : Int { return 1; } return true; }5
+error1
+071
+def f() { while (false) { return $x : _ => x; } return $x : Int => x; }5
+error1
+0

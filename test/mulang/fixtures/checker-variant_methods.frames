@@ -1,0 +1,65 @@
+196
+data Maybe = None | Some { value : Int }; implement Maybe { def unwrap(self : Self) : Int { match self { case None => return 0; case Some { value } => return value; } } } val n = Some(1).unwrap();2
+ok1
+11
+n10
+["Int",[]]1
+01
+1131
+data Maybe = None | Some { value : Int }; implement Maybe { def copy(self : Self) : Self { return self; } } val x = Some(1).copy();2
+ok1
+11
+x21
+["Variant",["Maybe"]]1
+01
+1219
+data Maybe = None | Some { value : Int }; implement Maybe { def eq(self : Self, x : Int) : Bool { match self { case None => return false; case Some { value } => return value == x; } } } val f = Some(1).eq; val b = f(1);2
+ok1
+21
+b11
+["Bool",[]]1
+01
+11
+f33
+["Func",[["Int",[]],["Bool",[]]]]1
+01
+1200
+data Maybe = None | Some { value : Int }; implement Maybe { operator +(self : Self, x : Int) : Int { match self { case None => return x; case Some { value } => return value+x; } } } val n = Some(1)+2;2
+ok1
+11
+n10
+["Int",[]]1
+01
+1122
+data Maybe = None | Some { value : Int }; implement Maybe { operator ~(self : Self) : Int { return 1; } } val n = ~None();2
+ok1
+11
+n10
+["Int",[]]1
+01
+1158
+data Maybe = None | Some { value : Int }; implement Maybe { def __setitem__(self : Self, key : String, value : Int) : Unit {} } val x = Some(1); x["key"] = 2;2
+ok1
+11
+x21
+["Variant",["Maybe"]]1
+01
+1104
+data Maybe = None | Some { value : Int }; implement Maybe { def unwrap(self : Int) : Int { return 1; } }5
+error1
+0147
+data Maybe = None | Some { value : Int }; implement Maybe { def unwrap(self : Self) : Int { match self { case Some { value } => return value; } } }5
+error1
+0108
+data Maybe = None | Some { value : Int }; implement Maybe { def unwrap(self : Self) : Int { return true; } }5
+error1
+0114
+data Maybe = None | Some { value : Int }; implement Maybe { def unwrap(self : Self) : Int { return self.value; } }5
+error1
+0169
+data Maybe = None | Some { value : Int }; implement Maybe { def unwrap(self : Self) : Int { match self { case None => return 0; case Some { value } => return true; } } }5
+error1
+0144
+data Maybe = None | Some { value : Int }; implement Maybe { def unwrap(self : Self, x : Int) : Int { return x; } } val n = Some(1).unwrap(true);5
+error1
+0

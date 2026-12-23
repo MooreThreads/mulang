@@ -1,0 +1,4 @@
+MLG_TENSOR_1 {
+  global: mulang_tensor_backend_v1;
+  local: *;
+};

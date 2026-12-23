@@ -1,0 +1,192 @@
+102
+record Buffer[T,Shape : Int...] { data : Array[T] } val a = Buffer[Int,2,3]([1,2]); val n = a.data[0];2
+ok1
+21
+a62
+["Record",["Buffer",["Int",[]],["ConstInt",2],["ConstInt",3]]]1
+01
+11
+n10
+["Int",[]]1
+01
+192
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int] = Buffer[Int]([42]);2
+ok1
+11
+a32
+["Record",["Buffer",["Int",[]]]]1
+01
+1152
+record Buffer[T,Shape : Int...] { data : Array[T] } type Wrapped[T,Dims : Int...] = Buffer[T,Dims...]; val a : Wrapped[Int,2,3] = Buffer[Int,2,3]([42]);2
+ok1
+11
+a62
+["Record",["Buffer",["Int",[]],["ConstInt",2],["ConstInt",3]]]1
+01
+181
+type Alias[Shape : Int...] = Int; val a : Alias[1,2,3] = 42; val b : Alias[] = 7;2
+ok1
+21
+a10
+["Int",[]]1
+01
+11
+b10
+["Int",[]]1
+01
+158
+type Alias[T,Shape : Int...] = T; val a : Alias[Int] = 42;2
+ok1
+11
+a10
+["Int",[]]1
+01
+1141
+record Buffer[Shape : Int...] {} type A[Dims : Int...] = Buffer[Dims...]; type B[Dims : Int...] = A[Dims...]; val a : B[2,3] = Buffer[2,3]();2
+ok1
+11
+a51
+["Record",["Buffer",["ConstInt",2],["ConstInt",3]]]1
+01
+186
+record Buffer[T,N : Int,Shape : Int...] { value : T } val a = Buffer[Int,2,0-3,4](42);2
+ok1
+11
+a78
+["Record",["Buffer",["Int",[]],["ConstInt",2],["ConstInt",-3],["ConstInt",4]]]1
+01
+196
+data Choice[T,Shape : Int...] = Some { value : T }; val a : Choice[Int,2,3] = Some[Int,2,3](42);2
+ok1
+11
+a63
+["Variant",["Choice",["Int",[]],["ConstInt",2],["ConstInt",3]]]1
+01
+199
+data Choice[T,Shape : Int...] = Some { value : T }; val f = Some[Int]; val a : Choice[Int] = f(42);2
+ok1
+21
+a33
+["Variant",["Choice",["Int",[]]]]1
+01
+11
+f55
+["Func",[["Int",[]],["Variant",["Choice",["Int",[]]]]]]1
+01
+1176
+record Buffer[T,Shape : Int...] { data : Array[T] } def id[T,Dims : Int...](x : Buffer[T,Dims...]) : Buffer[T,Dims...] { return x; } val a = id[Int,2,3](Buffer[Int,2,3]([42]));2
+ok1
+11
+a62
+["Record",["Buffer",["Int",[]],["ConstInt",2],["ConstInt",3]]]1
+01
+174
+def id[Shape : Int...](x : Int) : Int { return x; } val n = id[1,2,3](42);2
+ok1
+11
+n10
+["Int",[]]1
+01
+1160
+record Buffer[Shape : Int...] { value : Int } implement Buffer[Dims : Int...] { def get(self : Self) : Int { return self.value; } } val n = Buffer[2](42).get();2
+ok1
+11
+n10
+["Int",[]]1
+01
+1239
+trait Read[Shape : Int...] { def read(self : Self) : Int; } record Box[N : Int] { value : Int } implement Read[N : Int] for Box[N : Int] { def read(self : Self) : Int { return self.value; } } val a : Read[2] = Box[2](42); val n = a.read();2
+ok1
+21
+a33
+["Trait",["Read",["ConstInt",2]]]1
+01
+11
+n10
+["Int",[]]1
+01
+1247
+trait Read[Shape : Int...] { def read(self : Self) : Int; } record Buffer[Shape : Int...] { value : Int } implement Read[Dims...] for Buffer[Dims : Int...] { def read(self : Self) : Int { return self.value; } } val a : Read[2,3] = Buffer[2,3](42);2
+ok1
+11
+a48
+["Trait",["Read",["ConstInt",2],["ConstInt",3]]]1
+01
+1171
+record Buffer[Shape : Int...] { value : Int } implement Buffer[Dims : Int...] { def get(self : Buffer[Dims...]) : Int { return self.value; } } val n = Buffer[2](42).get();2
+ok1
+11
+n10
+["Int",[]]1
+01
+133
+record Unused[Dims : Int...,T] {}2
+ok1
+0347
+record Buffer[Shape : Int...] { value : Int } trait Echo[Dims : Int...] { def echo(self : Self, other : Buffer[Dims...]) : Buffer[Dims...]; } implement Echo[Axes...] for Buffer[Axes : Int...] { def echo(self : Self, other : Buffer[Axes...]) : Buffer[Axes...] { return other; } } val a : Echo[2,3] = Buffer[2,3](1); val b = a.echo(Buffer[2,3](42));2
+ok1
+21
+a48
+["Trait",["Echo",["ConstInt",2],["ConstInt",3]]]1
+01
+11
+b51
+["Record",["Buffer",["ConstInt",2],["ConstInt",3]]]1
+01
+1237
+trait Read[Shape : Int...] { def read(self : Self) : Int; } record Buffer[T,Shape : Int...] { value : T } implement Read[Dims...] for Buffer[T,Dims : Int...] { def read(self : Self) : Int { return 1; } } val a : Read[] = Buffer[Int](42);2
+ok1
+11
+a18
+["Trait",["Read"]]1
+01
+183
+record Buffer[T,Shape : Int...] { data : Array[T] } val a = Buffer[Int,Bool]([42]);5
+error1
+073
+record Buffer[T,Shape : Int...] { data : Array[T] } val a = Buffer([42]);5
+error1
+098
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,2] = Buffer[Int,2,3]([42]);5
+error1
+047
+record Buffer[Shape : Int...] { value : Shape }5
+error1
+070
+record Buffer[Shape : Int...] {} type A[Dims : Int...] = Buffer[Dims];5
+error1
+064
+record Buffer[Shape : Int...] {} type A[N : Int] = Buffer[N...];5
+error1
+061
+record Buffer[Shape : Int...] {} type A = Buffer[Missing...];5
+error1
+059
+type Alias[Dims : Int...,T] = T; val a : Alias[2,Int] = 42;5
+error1
+058
+type Alias[Shape : Int...] = Int; val a : Alias[Int] = 42;5
+error1
+053
+type Alias[Shape : Int...] = Int; val a : Alias = 42;5
+error1
+069
+data Choice[Shape : Int...] = Some { value : Int }; val a = Some(42);5
+error1
+067
+def id[Shape : Int...](x : Int) : Int { return x; } val n = id(42);5
+error1
+072
+def id[Shape : Int...](x : Int) : Int { return x; } val n = id[Int](42);5
+error1
+0162
+record Buffer[Shape : Int...] { value : Int } implement Buffer[Dims : Int...] { def get(self : Self) : Int { return self.value; } } val n = Buffer[2,3](42).get();2
+ok1
+11
+n10
+["Int",[]]1
+01
+1244
+record Buffer[Shape : Int...] { value : Int } trait Read { def read(self : Self) : Int; } implement Read for Buffer[Dims : Int...] { def read(self : Self) : Int { return self.value; } } extern def make() : Buffer[String]; val a : Read = make();5
+error1
+0

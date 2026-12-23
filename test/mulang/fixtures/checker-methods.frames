@@ -1,0 +1,191 @@
+162
+record Box { var value : Int } implement Box { def read(self : Self) : Int { return self.value; } } val b = Box(1); val x = b.read(); val f = b.read; val y = f();2
+ok1
+41
+b18
+["Record",["Box"]]1
+01
+11
+f21
+["Func",[["Int",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+11
+y10
+["Int",[]]1
+01
+1119
+record Box { var value : Int } implement Box { def read(obj : Box) : Int { return obj.value; } } val x = Box(1).read();2
+ok1
+11
+x10
+["Int",[]]1
+01
+1157
+record Box { var value : Int } implement Box { def add(self : Self, x : Int, y : Int) : Int { return self.value+x+y; } } val f = Box(1).add(2); val x = f(3);2
+ok1
+21
+f32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+1131
+record Box { var value : Int } implement Box { def set(self : Self, x : Int) : Unit { self.value = x; } } val b = Box(1); b.set(2);2
+ok1
+11
+b18
+["Record",["Box"]]1
+01
+1128
+record Box { var value : Int } implement Box { def copy(self : Self) : Self { return Box(self.value); } } val b = Box(1).copy();2
+ok1
+11
+b18
+["Record",["Box"]]1
+01
+1176
+record Box { var value : Int } implement Box { def read(self : Self) : Int { return self.other(); } def other(self : Self) : Int { return self.value; } } val x = Box(1).read();2
+ok1
+11
+x10
+["Int",[]]1
+01
+1170
+record Box { var value : Int } implement Box { def read(self : Self) : Int { return later(self.value); } } def later(x : Int) : Int { return x+1; } val x = Box(1).read();2
+ok1
+25
+later32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+1170
+record Box { var value : Int } implement Box { def read(self : Self) : Int { return self.value; } } implement Box { def other(self : Self) : Int { return self.read(); } }2
+ok1
+0170
+record Box { var value : Int } implement Box { def read(self : Self) : Int { if (self.value < 1) { return 0; } return Box(self.value-1).read(); } } val x = Box(2).read();2
+ok1
+11
+x10
+["Int",[]]1
+01
+1170
+record Box { var value : Int } implement Box { def make(self : Self) : Int -> Int { return $x => self.value+x; } } val bound = Box(1).make; val f = bound(); val x = f(2);2
+ok1
+35
+bound43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+11
+f32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+1163
+record Box { var value : Int } implement Box { def make(self : Self, x : Int) : Int -> Int { return $y => x+y+self.value; } } val f = Box(1).make(2); val x = f(3);2
+ok1
+21
+f32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+1152
+record Box { var value : Int } implement Box { def apply(self : Self, f : Int -> Int) : Int { return f(self.value); } } val x = Box(1).apply($x => x+1);2
+ok1
+11
+x10
+["Int",[]]1
+01
+1117
+record Box { var value : Int } implement Box { def reset(var self : Self) : Unit { self = Box(0); } } Box(1).reset();2
+ok1
+047
+record Box { var value : Int } implement Box {}2
+ok1
+0119
+record Box { var value : Int } implement Box { def read(self : Self) : Int { val b : Self = Box(1); return b.value; } }2
+ok1
+051
+record Box { var value : Int } implement Missing {}5
+error1
+067
+record Box { var value : Int } type Alias = Box; implement Alias {}5
+error1
+059
+record Box { var value : Int } def f() { implement Box {} }5
+error1
+079
+record Box { var value : Int } implement Box { def read() : Int { return 1; } }5
+error1
+089
+record Box { var value : Int } implement Box { def read(self : Int) : Int { return 1; } }5
+error1
+0109
+record Box { var value : Int } type Alias = Box; implement Box { def read(self : Alias) : Int { return 1; } }5
+error1
+0132
+record Box { var value : Int } implement Box { def read(self : Self) : Int { return 1; } def read(self : Self) : Int { return 2; } }5
+error1
+0150
+record Box { var value : Int } implement Box { def read(self : Self) : Int { return 1; } } implement Box { def read(self : Self) : Int { return 2; } }5
+error1
+0102
+record Box { var value : Int } implement Box { def read(self : Self, self : Int) : Int { return 1; } }5
+error1
+093
+record Box { var value : Int } implement Box { def read(self : Self) : Int { return true; } }5
+error1
+079
+record Box { var value : Int } implement Box { def read(self : Self) : Int {} }5
+error1
+096
+record Box { var value : Int } implement Box { def read(self : Self) : Int { return missing; } }5
+error1
+0101
+record Box { var value : Int } implement Box { def read(self : Self) : Int { return self.missing; } }5
+error1
+099
+record Box { var value : Int } implement Box { def set(self : Self) : Unit { self.value = true; } }5
+error1
+097
+record Box { var value : Int } implement Box { def reset(self : Self) : Unit { self = Box(0); } }5
+error1
+0126
+record Box { var value : Int } implement Box { def read(self : Self, x : Int) : Int { return x; } } val x = Box(1).read(true);5
+error1
+0114
+record Box { var value : Int } implement Box { def read(self : Self) : Int { return 1; } } val x = Box(1).read(1);5
+error1
+0127
+record Box { var value : Int } implement Box { def read(self : Self, x : Int) : Int { return x; } } val x = Box(1).read(x = 1);5
+error1
+056
+record Box { var value : Int } val x = Box(1).missing();5
+error1
+0127
+record Box { var value : Int } implement Box { def read(self : Self) : Int { return self.value; } } val x = Box(1).read; x = 1;5
+error1
+0137
+record Box { var value : Int } implement Box { def read(self : Self) : Int { return self.value; } } val x = Box(1).read; val y = x(true);5
+error1
+095
+record Box { var value : Int } implement Box { def read(self : Self) : Int { return read(); } }5
+error1
+0127
+record Box { var value : Int } implement Box { def make(self : Self) : Int -> Int { return $x => x; } } val x = Box(1).make(1);5
+error1
+0

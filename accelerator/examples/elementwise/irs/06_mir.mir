@@ -1,0 +1,20 @@
+module {
+  mir.kernel @vector_relu_kernel source, @vector_relu {
+    %x = mir.input : buffer<global,?xf32>
+    %ot = mir.input : buffer<global,?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v23 = mir.global_load_f32 %x, %i : f32
+      %v1_value = mir.float_constant_f32 0.0 : f32
+      %ot_value = mir.max_f32 %v23, %v1_value : f32
+      mir.global_store_f32 %ot_value, %ot, %i
+    }
+    mir.output %ot
+    mir.return
+  }
+}

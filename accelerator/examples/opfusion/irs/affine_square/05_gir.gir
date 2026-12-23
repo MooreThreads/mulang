@@ -1,0 +1,81 @@
+module {
+  gir.kernel @affine_kernel source, @affine {
+    %x = gir.input : buffer<global, ?xf32>
+    %ot = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v75 = gir.load %x, %i : f32
+      %v1_value = gir.float.constant 1.5 : f32
+      %v2_value = gir.float.mul %v75, %v1_value : f32
+      %v3_value = gir.float.constant 0.25 : f32
+      %ot_value = gir.float.sub %v2_value, %v3_value : f32
+      gir.store %ot_value, %ot, %i
+    }
+    gir.output %ot
+    gir.return
+  }
+  gir.kernel @square_kernel source, @square {
+    %x = gir.input : buffer<global, ?xf32>
+    %ot = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v88 = gir.load %x, %i : f32
+      %ot_value = gir.float.mul %v88, %v88 : f32
+      gir.store %ot_value, %ot, %i
+    }
+    gir.output %ot
+    gir.return
+  }
+  gir.kernel @manual_affine_square_kernel source, @manual_affine_square {
+    %x = gir.input : buffer<global, ?xf32>
+    %ot = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v98 = gir.load %x, %i : f32
+      %v30_value = gir.float.constant 1.5 : f32
+      %v31_value = gir.float.mul %v98, %v30_value : f32
+      %v32_value = gir.float.constant 0.25 : f32
+      %temp_value = gir.float.sub %v31_value, %v32_value : f32
+      %ot_value = gir.float.mul %temp_value, %temp_value : f32
+      gir.store %ot_value, %ot, %i
+    }
+    gir.output %ot
+    gir.return
+  }
+  gir.kernel @fused_affine_square_kernel source, @fused_affine_square {
+    %x = gir.input : buffer<global, ?xf32>
+    %ot_1 = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v112 = gir.load %x, %i : f32
+      %v1_value = gir.float.constant 1.5 : f32
+      %v2_value = gir.float.mul %v112, %v1_value : f32
+      %v3_value = gir.float.constant 0.25 : f32
+      %ot_value = gir.float.sub %v2_value, %v3_value : f32
+      %ot_1_value = gir.float.mul %ot_value, %ot_value : f32
+      gir.store %ot_1_value, %ot_1, %i
+    }
+    gir.output %ot_1
+    gir.return
+  }
+}

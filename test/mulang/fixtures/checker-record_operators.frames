@@ -1,0 +1,211 @@
+147
+record Box { var value : Int } implement Box { operator +(self : Self, other : Int) : Int { return self.value + other; } } val result = Box(1) + 2;2
+ok1
+16
+result10
+["Int",[]]1
+01
+155
+record Box { var value : Int } val result = Box(1) + 2;5
+error1
+0147
+record Box { var value : Int } implement Box { operator -(self : Self, other : Int) : Int { return self.value + other; } } val result = Box(1) - 2;2
+ok1
+16
+result10
+["Int",[]]1
+01
+155
+record Box { var value : Int } val result = Box(1) - 2;5
+error1
+0147
+record Box { var value : Int } implement Box { operator *(self : Self, other : Int) : Int { return self.value + other; } } val result = Box(1) * 2;2
+ok1
+16
+result10
+["Int",[]]1
+01
+155
+record Box { var value : Int } val result = Box(1) * 2;5
+error1
+0147
+record Box { var value : Int } implement Box { operator /(self : Self, other : Int) : Int { return self.value + other; } } val result = Box(1) / 2;2
+ok1
+16
+result10
+["Int",[]]1
+01
+155
+record Box { var value : Int } val result = Box(1) / 2;5
+error1
+0147
+record Box { var value : Int } implement Box { operator %(self : Self, other : Int) : Int { return self.value + other; } } val result = Box(1) % 2;2
+ok1
+16
+result10
+["Int",[]]1
+01
+155
+record Box { var value : Int } val result = Box(1) % 2;5
+error1
+0147
+record Box { var value : Int } implement Box { operator &(self : Self, other : Int) : Int { return self.value + other; } } val result = Box(1) & 2;2
+ok1
+16
+result10
+["Int",[]]1
+01
+155
+record Box { var value : Int } val result = Box(1) & 2;5
+error1
+0147
+record Box { var value : Int } implement Box { operator |(self : Self, other : Int) : Int { return self.value + other; } } val result = Box(1) | 2;2
+ok1
+16
+result10
+["Int",[]]1
+01
+155
+record Box { var value : Int } val result = Box(1) | 2;5
+error1
+0147
+record Box { var value : Int } implement Box { operator ^(self : Self, other : Int) : Int { return self.value + other; } } val result = Box(1) ^ 2;2
+ok1
+16
+result10
+["Int",[]]1
+01
+155
+record Box { var value : Int } val result = Box(1) ^ 2;5
+error1
+0149
+record Box { var value : Int } implement Box { operator <<(self : Self, other : Int) : Int { return self.value + other; } } val result = Box(1) << 2;2
+ok1
+16
+result10
+["Int",[]]1
+01
+156
+record Box { var value : Int } val result = Box(1) << 2;5
+error1
+0149
+record Box { var value : Int } implement Box { operator >>(self : Self, other : Int) : Int { return self.value + other; } } val result = Box(1) >> 2;2
+ok1
+16
+result10
+["Int",[]]1
+01
+156
+record Box { var value : Int } val result = Box(1) >> 2;5
+error1
+0134
+record Box { var value : Int } implement Box { operator <(self : Self, other : Int) : Bool { return true; } } val result = Box(1) < 2;2
+ok1
+16
+result11
+["Bool",[]]1
+01
+155
+record Box { var value : Int } val result = Box(1) < 2;5
+error1
+0136
+record Box { var value : Int } implement Box { operator <=(self : Self, other : Int) : Bool { return true; } } val result = Box(1) <= 2;2
+ok1
+16
+result11
+["Bool",[]]1
+01
+156
+record Box { var value : Int } val result = Box(1) <= 2;5
+error1
+0134
+record Box { var value : Int } implement Box { operator >(self : Self, other : Int) : Bool { return true; } } val result = Box(1) > 2;2
+ok1
+16
+result11
+["Bool",[]]1
+01
+155
+record Box { var value : Int } val result = Box(1) > 2;5
+error1
+0136
+record Box { var value : Int } implement Box { operator >=(self : Self, other : Int) : Bool { return true; } } val result = Box(1) >= 2;2
+ok1
+16
+result11
+["Bool",[]]1
+01
+156
+record Box { var value : Int } val result = Box(1) >= 2;5
+error1
+0136
+record Box { var value : Int } implement Box { operator ==(self : Self, other : Int) : Bool { return true; } } val result = Box(1) == 2;2
+ok1
+16
+result11
+["Bool",[]]1
+01
+156
+record Box { var value : Int } val result = Box(1) == 2;5
+error1
+0136
+record Box { var value : Int } implement Box { operator !=(self : Self, other : Int) : Bool { return true; } } val result = Box(1) != 2;2
+ok1
+16
+result11
+["Bool",[]]1
+01
+156
+record Box { var value : Int } val result = Box(1) != 2;5
+error1
+0118
+record Box { var value : Int } implement Box { operator ~(self : Self) : Int { return self.value; } } val x = ~Box(1);2
+ok1
+11
+x10
+["Int",[]]1
+01
+147
+record Box { var value : Int } val x = ~Box(1);5
+error1
+0132
+record Box { var value : Int } implement Box { operator +(self : Self, other : Int) : Int { return other; } } val x = Box(1) + true;5
+error1
+0112
+record Box { var value : Int } implement Box { operator +(self : Self) : Int { return 1; } } val x = Box(1) + 1;5
+error1
+0126
+record Box { var value : Int } implement Box { operator ~(self : Self, other : Int) : Int { return other; } } val x = ~Box(1);5
+error1
+0165
+record Box { var value : Int } implement Box { def __setitem__(self : Self, key : String, value : Int) : Unit { self.value = value; } } val b = Box(1); b["key"] = 2;2
+ok1
+11
+b18
+["Record",["Box"]]1
+01
+1150
+record Box { var value : Int } implement Box { def __setitem__(self : Self, key : String, value : Int) : Unit { self.value = value; } } Box(1)[0] = 2;5
+error1
+0284
+
+record Cursor { var index : Int }
+implement Cursor {
+  def iter(self : Self) : Self { return self; }
+  def has_next(self : Self) : Bool { return self.index < 3; }
+  def next(self : Self) : Int { self.index += 1; return self.index; }
+}
+var sum = 0; for (x in Cursor(0)) { sum += x; }
+2
+ok1
+13
+sum10
+["Int",[]]1
+11
+1111
+record Cursor {} implement Cursor { def iter(self : Self, x : Int) : Int { return x; } } for (x in Cursor()) {}5
+error1
+0194
+record Cursor {} implement Cursor { def iter(self : Self) : Self { return self; } def has_next(self : Self) : Int { return 1; } def next(self : Self) : Int { return 1; } } for (x in Cursor()) {}5
+error1
+0

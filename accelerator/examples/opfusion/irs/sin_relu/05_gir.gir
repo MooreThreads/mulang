@@ -1,0 +1,93 @@
+module {
+  gir.kernel @wave_kernel source, @wave {
+    %x = gir.input : buffer<global, ?xf32>
+    %ot = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v75 = gir.load %x, %i : f32
+      %ot_value = gir.sinf %v75 : f32
+      gir.store %ot_value, %ot, %i
+    }
+    gir.output %ot
+    gir.return
+  }
+  gir.kernel @positive_kernel source, @positive {
+    %x = gir.input : buffer<global, ?xf32>
+    %ot = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v85 = gir.load %x, %i : f32
+      %v14_value = gir.float.constant 0.0 : f32
+      %v15_value = gir.float.cmp gt, %v85, %v14_value : bool
+      %ot_value = gir.if %v15_value : f32 {
+        gir.yield %v85
+      } else {
+        %v17_value = gir.float.constant 0.0 : f32
+        gir.yield %v17_value
+      }
+      gir.store %ot_value, %ot, %i
+    }
+    gir.output %ot
+    gir.return
+  }
+  gir.kernel @manual_sin_relu_kernel source, @manual_sin_relu {
+    %x = gir.input : buffer<global, ?xf32>
+    %ot = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v98 = gir.load %x, %i : f32
+      %temp_value = gir.sinf %v98 : f32
+      %v31_value = gir.float.constant 0.0 : f32
+      %v32_value = gir.float.cmp gt, %temp_value, %v31_value : bool
+      %ot_value = gir.if %v32_value : f32 {
+        gir.yield %temp_value
+      } else {
+        %v34_value = gir.float.constant 0.0 : f32
+        gir.yield %v34_value
+      }
+      gir.store %ot_value, %ot, %i
+    }
+    gir.output %ot
+    gir.return
+  }
+  gir.kernel @fused_sin_relu_kernel source, @fused_sin_relu {
+    %x = gir.input : buffer<global, ?xf32>
+    %ot_1 = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v112 = gir.load %x, %i : f32
+      %ot_value = gir.sinf %v112 : f32
+      %v14_value = gir.float.constant 0.0 : f32
+      %v15_value = gir.float.cmp gt, %ot_value, %v14_value : bool
+      %ot_1_value = gir.if %v15_value : f32 {
+        gir.yield %ot_value
+      } else {
+        %v17_value = gir.float.constant 0.0 : f32
+        gir.yield %v17_value
+      }
+      gir.store %ot_1_value, %ot_1, %i
+    }
+    gir.output %ot_1
+    gir.return
+  }
+}

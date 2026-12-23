@@ -1,0 +1,356 @@
+62
+type Id[T] = T; val x : Id[Int] = 42; val y : Id[Bool] = true;2
+ok1
+21
+x10
+["Int",[]]1
+01
+11
+y11
+["Bool",[]]1
+01
+166
+type Items[T] = Array[T]; val xs : Items[Int] = [1,2]; xs[0] = 42;2
+ok1
+12
+xs22
+["Array",[["Int",[]]]]1
+01
+168
+type Pair[A,B] = Tuple[(A),(B)]; val p : Pair[Int,Bool] = (42,true);2
+ok1
+11
+p34
+["Tuple",[["Int",[]],["Bool",[]]]]1
+01
+178
+type Mapper[A,B] = A -> B; val f : Mapper[Int,Int] = $x => x+1; val x = f(41);2
+ok1
+21
+f32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+1113
+type Mapper[T] = T -> T; def apply(f : Mapper[Int], x : Int) : Int { return f(x); } val x = apply($n => n+1, 41);2
+ok1
+25
+apply65
+["Func",[["Func",[["Int",[]],["Int",[]]]],["Int",[]],["Int",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+182
+type Id[T] = T; type Nested[T] = Id[Id[Array[T]]]; val xs : Nested[Bool] = [true];2
+ok1
+12
+xs23
+["Array",[["Bool",[]]]]1
+01
+185
+type Id[T] = T; type Repeated[T] = Tuple[Id[T],Id[T]]; val p : Repeated[Int] = (1,2);2
+ok1
+11
+p33
+["Tuple",[["Int",[]],["Int",[]]]]1
+01
+174
+type Identity[T] = T; type Constant[T] = Int; val x : Constant[Bool] = 42;2
+ok1
+11
+x10
+["Int",[]]1
+01
+196
+type Pair[A,B] = Tuple[(A),(B)]; type Flip[A,B] = Pair[B,A]; val p : Flip[Int,Bool] = (true,42);2
+ok1
+11
+p34
+["Tuple",[["Bool",[]],["Int",[]]]]1
+01
+183
+type Id[T] = T; type Nested[T] = Array[Id[T]]; val xs : Nested[Array[Int]] = [[1]];2
+ok1
+12
+xs34
+["Array",[["Array",[["Int",[]]]]]]1
+01
+186
+type Id[T] = T; type Action[T] = T -> (T -> T); val f : Action[Int] = $x => $y => x+y;2
+ok1
+11
+f43
+["Func",[["Int",[]],["Int",[]],["Int",[]]]]1
+01
+159
+type Id[T] = T; type Number = Int; val x : Id[Number] = 42;2
+ok1
+11
+x10
+["Int",[]]1
+01
+169
+type Id[T] = T; record Box { value : Int } val b : Id[Box] = Box(42);2
+ok1
+11
+b18
+["Record",["Box"]]1
+01
+167
+type Id[T] = T; data Choice = Yes | No; val c : Id[Choice] = Yes();2
+ok1
+11
+c22
+["Variant",["Choice"]]1
+01
+170
+type T = Bool; type Id[T] = T; val x : Id[Int] = 42; val y : T = true;2
+ok1
+21
+x10
+["Int",[]]1
+01
+11
+y11
+["Bool",[]]1
+01
+165
+record T { value : Int } type Id[T] = T; val x : Id[Bool] = true;2
+ok1
+11
+x11
+["Bool",[]]1
+01
+181
+type Number = Int; type Alias = Number; type Number = Bool; val x : Alias = true;2
+ok1
+11
+x11
+["Bool",[]]1
+01
+189
+type Number = Int; type Alias[T] = Number; type Number = Bool; val x : Alias[Int] = true;2
+ok1
+11
+x11
+["Bool",[]]1
+01
+178
+type Id[T] = T; type Alias = Id[Int]; type Id[T] = Bool; val x : Alias = true;2
+ok1
+11
+x11
+["Bool",[]]1
+01
+125
+type A = Int; type A = A;2
+ok1
+041
+type Number = Int; val x : Number[] = 42;2
+ok1
+11
+x10
+["Int",[]]1
+01
+180
+type Id[T] = T; record Box { var value : Id[Int] } val b = Box(1); b.value = 42;2
+ok1
+11
+b18
+["Record",["Box"]]1
+01
+1147
+type Id[T] = T; record Box { value : Int } implement Box { def get(self : Self) : Id[Int] { return self.value; } } val x : Id[Int] = Box(42).get();2
+ok1
+11
+x10
+["Int",[]]1
+01
+173
+type Id[T] = T; def f(x : Id[Int]) : Id[Int] { return x; } val x = f(42);2
+ok1
+21
+f32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+179
+type Id[T] = T; var x : Id[Int]; if (true) { x = 1; } else { x = 2; } print(x);2
+ok1
+11
+x10
+["Int",[]]1
+11
+139
+type Id[T] = T; val x : Id[Int] = true;5
+error1
+053
+type Items[T] = Array[T]; val xs : Items[Bool] = [1];5
+error1
+068
+type Pair[A,B] = Tuple[(A),(B)]; val p : Pair[Int,Bool] = (true,42);5
+error1
+032
+type Id[T] = T; val x : Id = 42;5
+error1
+034
+type Id[T] = T; val x : Id[] = 42;5
+error1
+042
+type Id[T] = T; val x : Id[Int,Bool] = 42;5
+error1
+035
+type Id[T] = T; val x : Id[1] = 42;5
+error1
+036
+type Id[T] = T; val x : Id[-1] = 42;5
+error1
+041
+type Id[T] = T; val x : Id[Missing] = 42;5
+error1
+021
+type Id[T] = Missing;5
+error1
+017
+type Id[T,T] = T;5
+error1
+021
+type Bad[T] = T[Int];5
+error1
+039
+type Id[T] = T[]; val x : Id[Int] = 42;5
+error1
+031
+type Missing[T] = Undefined[T];5
+error1
+041
+type Id[T] = T; type Broken[U] = Id[U,U];5
+error1
+039
+type Id[T] = T; type Broken[U] = Id[1];5
+error1
+036
+type Id[T] = T; type Broken[U] = Id;5
+error1
+045
+type Number = Int; val x : Number[Bool] = 42;5
+error1
+011
+type A = A;5
+error1
+041
+type A = Int; type A = A; val x : A = 42;5
+error1
+053
+type A = Int; type B = A; type A = B; val x : A = 42;5
+error1
+061
+type Id[T] = T; def f(x : Id[Int]) : Id[Int] { return true; }5
+error1
+027
+def f() { type Id[T] = T; }5
+error1
+069
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Int] = 42;2
+ok1
+11
+x10
+["Int",[]]1
+01
+171
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Int] = true;5
+error1
+071
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Int] = "ok";5
+error1
+072
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Int] = [1,2];5
+error1
+075
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Int] = (1,true);5
+error1
+070
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Bool] = 42;5
+error1
+072
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Bool] = true;2
+ok1
+11
+x11
+["Bool",[]]1
+01
+172
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Bool] = "ok";5
+error1
+073
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Bool] = [1,2];5
+error1
+076
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Bool] = (1,true);5
+error1
+072
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[String] = 42;5
+error1
+074
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[String] = true;5
+error1
+074
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[String] = "ok";2
+ok1
+11
+x13
+["String",[]]1
+01
+175
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[String] = [1,2];5
+error1
+078
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[String] = (1,true);5
+error1
+076
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Array[Int]] = 42;5
+error1
+078
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Array[Int]] = true;5
+error1
+078
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Array[Int]] = "ok";5
+error1
+079
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Array[Int]] = [1,2];2
+ok1
+11
+x22
+["Array",[["Int",[]]]]1
+01
+182
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Array[Int]] = (1,true);5
+error1
+081
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Tuple[Int,Bool]] = 42;5
+error1
+083
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Tuple[Int,Bool]] = true;5
+error1
+083
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Tuple[Int,Bool]] = "ok";5
+error1
+084
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Tuple[Int,Bool]] = [1,2];5
+error1
+087
+type Id[T] = T; type Nested[T] = Id[Id[T]]; val x : Nested[Tuple[Int,Bool]] = (1,true);2
+ok1
+11
+x34
+["Tuple",[["Int",[]],["Bool",[]]]]1
+01
+1

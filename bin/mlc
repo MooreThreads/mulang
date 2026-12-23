@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+mulang_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+# The host compiler is C++; compilation never runs bootstrap bytecode.
+exec "$mulang_root/bin/mlc-cpp" "$@"

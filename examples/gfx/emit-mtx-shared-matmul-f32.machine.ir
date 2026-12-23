@@ -1,0 +1,530 @@
+function matmul_shared_f32_kernel {
+  vregs:
+    %0: class=F32Reg ty=f32 binding=_ZZ24matmul_shared_f32_kernelE6tile_b
+    %1: class=F32Reg ty=f32 binding=_ZZ24matmul_shared_f32_kernelE6tile_a
+    %2: class=IntReg ty=u32 binding=r5
+    %3: class=IntReg ty=u32 binding=r24
+    %4: class=IntReg ty=u32 binding=r1
+    %5: class=IntReg ty=u32 binding=r3
+    %6: class=IntReg ty=u32 binding=r2
+    %7: class=IntReg ty=u32 binding=r23
+    %8: class=F32Reg ty=f32 binding=_ZZ24matmul_shared_f32_kernelE6tile_b
+    %9: class=F32Reg ty=f32 binding=_ZZ24matmul_shared_f32_kernelE6tile_a
+    %10: class=IntReg ty=u32 binding=r22
+    %11: class=PredReg ty=pred binding=p7
+    %12: class=V2I32 ty=u64 binding=r21
+    %13: class=V2I32 ty=u64 binding=r20
+    %14: class=IntReg ty=u32 binding=r4
+    %15: class=V2I32 ty=u64 binding=r19
+    %16: class=V2I32 ty=u64 binding=r8
+    %17: class=F32Reg ty=f32 binding=r97
+    %18: class=V2I32 ty=u64 binding=r12
+    %19: class=V2I32 ty=u64 binding=r11
+    %20: class=V2I32 ty=u64 binding=r10
+    %21: class=V2I32 ty=u64 binding=r9
+    %22: class=F32Reg ty=f32 binding=r94
+    %23: class=V2I32 ty=u64 binding=r14
+    %24: class=V2I32 ty=u64 binding=r13
+    %25: class=IntReg ty=u32 binding=r93
+    %26: class=IntReg ty=u32 binding=r17
+    %27: class=V2I32 ty=u64 binding=r16
+    %28: class=V2I32 ty=u64 binding=r15
+    %29: class=IntReg ty=u32 binding=r95
+    %30: class=IntReg ty=u32 binding=r24
+    %31: class=F32Reg ty=f32 binding=r30
+    %32: class=PredReg ty=pred binding=p2
+    %33: class=V2I32 ty=u64 binding=r7
+    %34: class=PredReg ty=pred binding=p7
+    %35: class=IntReg ty=u32 binding=r2
+    %36: class=V2I32 ty=u64 binding=r21
+    %37: class=IntReg ty=u32 binding=r1
+    %38: class=IntReg ty=u32 binding=r6
+    %39: class=V2I32 ty=u64 binding=r20
+    %40: class=IntReg ty=u32 binding=r5
+    %41: class=IntReg ty=u32 binding=r22
+    %42: class=IntReg ty=u32 binding=r23
+    %43: class=IntReg ty=u32 binding=r4
+    %44: class=V2I32 ty=u64 binding=r19
+    %45: class=PredReg ty=pred binding=p7
+    %46: class=IntReg ty=u32 binding=r5
+    %47: class=IntReg ty=u32 binding=r22
+    %48: class=IntReg ty=u32 binding=r23
+    %49: class=IntReg ty=u32 binding=r4
+    %50: class=V2I32 ty=u64 binding=r19
+    %51: class=F32Reg ty=f32 binding=r94
+    %52: class=F32Reg ty=f32 binding=r30
+    %53: class=PredReg ty=pred binding=p2
+    %54: class=V2I32 ty=u64 binding=r7
+    %55: class=PredReg ty=pred binding=p7
+    %56: class=V2I32 ty=u64 binding=r8
+    %57: class=V2I32 ty=u64 binding=r12
+    %58: class=V2I32 ty=u64 binding=r11
+    %59: class=V2I32 ty=u64 binding=r10
+    %60: class=V2I32 ty=u64 binding=r9
+    %61: class=F32Reg ty=f32 binding=r94
+    %62: class=V2I32 ty=u64 binding=r14
+    %63: class=V2I32 ty=u64 binding=r13
+    %64: class=IntReg ty=u32 binding=r93
+    %65: class=IntReg ty=u32 binding=r17
+    %66: class=V2I32 ty=u64 binding=r16
+    %67: class=V2I32 ty=u64 binding=r15
+    %68: class=IntReg ty=u32 binding=r95
+    %69: class=IntReg ty=u32 binding=r24
+    %70: class=IntReg ty=u32 binding=r2
+    %71: class=V2I32 ty=u64 binding=r21
+    %72: class=IntReg ty=u32 binding=r1
+    %73: class=IntReg ty=u32 binding=r6
+    %74: class=V2I32 ty=u64 binding=r20
+    %75: class=IntReg ty=u32 binding=r5
+    %76: class=IntReg ty=u32 binding=r22
+    %77: class=IntReg ty=u32 binding=r23
+    %78: class=IntReg ty=u32 binding=r4
+    %79: class=V2I32 ty=u64 binding=r19
+    %80: class=IntReg ty=u32 binding=r1
+    %81: class=IntReg ty=u32 binding=r95
+    %82: class=IntReg ty=u32 binding=r24
+    %83: class=F32Reg ty=f32 binding=r30
+    %84: class=V2I32 ty=u64 binding=r7
+    %85: class=PredReg ty=pred binding=p7
+    %86: class=V2I32 ty=u64 binding=r8
+    %87: class=V2I32 ty=u64 binding=r12
+    %88: class=V2I32 ty=u64 binding=r11
+    %89: class=V2I32 ty=u64 binding=r10
+    %90: class=V2I32 ty=u64 binding=r9
+    %91: class=F32Reg ty=f32 binding=r94
+    %92: class=V2I32 ty=u64 binding=r14
+    %93: class=V2I32 ty=u64 binding=r13
+    %94: class=IntReg ty=u32 binding=r93
+    %95: class=IntReg ty=u32 binding=r17
+    %96: class=V2I32 ty=u64 binding=r16
+    %97: class=V2I32 ty=u64 binding=r15
+    %98: class=PredReg ty=pred binding=p2
+    %99: class=IntReg ty=u32 binding=r2
+    %100: class=V2I32 ty=u64 binding=r21
+    %101: class=IntReg ty=u32 binding=r6
+    %102: class=V2I32 ty=u64 binding=r20
+    %103: class=IntReg ty=u32 binding=r5
+    %104: class=IntReg ty=u32 binding=r22
+    %105: class=IntReg ty=u32 binding=r23
+    %106: class=IntReg ty=u32 binding=r4
+    %107: class=V2I32 ty=u64 binding=r19
+    %108: class=IntReg ty=u32 binding=r6
+    %109: class=IntReg ty=u32 binding=r95
+    %110: class=V2I32 ty=u64 binding=r20
+    %111: class=V2I32 ty=u64 binding=r7
+    %112: class=F32Reg ty=f32 binding=r30
+    %113: class=PredReg ty=pred binding=p7
+    %114: class=V2I32 ty=u64 binding=r8
+    %115: class=V2I32 ty=u64 binding=r12
+    %116: class=V2I32 ty=u64 binding=r11
+    %117: class=V2I32 ty=u64 binding=r10
+    %118: class=V2I32 ty=u64 binding=r9
+    %119: class=F32Reg ty=f32 binding=r94
+    %120: class=V2I32 ty=u64 binding=r14
+    %121: class=V2I32 ty=u64 binding=r13
+    %122: class=IntReg ty=u32 binding=r93
+    %123: class=IntReg ty=u32 binding=r17
+    %124: class=V2I32 ty=u64 binding=r16
+    %125: class=V2I32 ty=u64 binding=r15
+    %126: class=IntReg ty=u32 binding=r24
+    %127: class=PredReg ty=pred binding=p2
+    %128: class=IntReg ty=u32 binding=r2
+    %129: class=V2I32 ty=u64 binding=r21
+    %130: class=IntReg ty=u32 binding=r1
+    %131: class=IntReg ty=u32 binding=r5
+    %132: class=IntReg ty=u32 binding=r22
+    %133: class=IntReg ty=u32 binding=r23
+    %134: class=IntReg ty=u32 binding=r4
+    %135: class=V2I32 ty=u64 binding=r19
+    %136: class=V2I32 ty=u64 binding=r7
+    %137: class=F32Reg ty=f32 binding=r96
+    %138: class=F32Reg ty=f32 binding=r30
+    %139: class=PredReg ty=pred binding=p7
+    %140: class=V2I32 ty=u64 binding=r8
+    %141: class=V2I32 ty=u64 binding=r12
+    %142: class=V2I32 ty=u64 binding=r11
+    %143: class=V2I32 ty=u64 binding=r10
+    %144: class=V2I32 ty=u64 binding=r9
+    %145: class=F32Reg ty=f32 binding=r94
+    %146: class=V2I32 ty=u64 binding=r14
+    %147: class=V2I32 ty=u64 binding=r13
+    %148: class=IntReg ty=u32 binding=r93
+    %149: class=IntReg ty=u32 binding=r17
+    %150: class=V2I32 ty=u64 binding=r16
+    %151: class=V2I32 ty=u64 binding=r15
+    %152: class=IntReg ty=u32 binding=r95
+    %153: class=IntReg ty=u32 binding=r24
+    %154: class=PredReg ty=pred binding=p2
+    %155: class=IntReg ty=u32 binding=r2
+    %156: class=V2I32 ty=u64 binding=r21
+    %157: class=IntReg ty=u32 binding=r1
+    %158: class=IntReg ty=u32 binding=r6
+    %159: class=V2I32 ty=u64 binding=r20
+    %160: class=IntReg ty=u32 binding=r5
+    %161: class=IntReg ty=u32 binding=r22
+    %162: class=IntReg ty=u32 binding=r23
+    %163: class=IntReg ty=u32 binding=r4
+    %164: class=V2I32 ty=u64 binding=r19
+    %165: class=IntReg ty=u32 binding=r2
+    %166: class=IntReg ty=u32 binding=r95
+    %167: class=IntReg ty=u32 binding=r24
+    %168: class=F32Reg ty=f32 binding=r30
+    %169: class=V2I32 ty=u64 binding=r8
+    %170: class=V2I32 ty=u64 binding=r12
+    %171: class=V2I32 ty=u64 binding=r11
+    %172: class=V2I32 ty=u64 binding=r10
+    %173: class=V2I32 ty=u64 binding=r9
+    %174: class=F32Reg ty=f32 binding=r94
+    %175: class=V2I32 ty=u64 binding=r14
+    %176: class=V2I32 ty=u64 binding=r13
+    %177: class=IntReg ty=u32 binding=r93
+    %178: class=IntReg ty=u32 binding=r17
+    %179: class=V2I32 ty=u64 binding=r16
+    %180: class=V2I32 ty=u64 binding=r15
+    %181: class=PredReg ty=pred binding=p2
+    %182: class=V2I32 ty=u64 binding=r7
+    %183: class=PredReg ty=pred binding=p7
+    %184: class=V2I32 ty=u64 binding=r21
+    %185: class=IntReg ty=u32 binding=r1
+    %186: class=IntReg ty=u32 binding=r6
+    %187: class=V2I32 ty=u64 binding=r20
+    %188: class=IntReg ty=u32 binding=r5
+    %189: class=IntReg ty=u32 binding=r22
+    %190: class=IntReg ty=u32 binding=r23
+    %191: class=IntReg ty=u32 binding=r4
+    %192: class=V2I32 ty=u64 binding=r19
+    %193: class=IntReg ty=u32 binding=r93
+    %194: class=V2I32 ty=u64 binding=r21
+    %195: class=V2I32 ty=u64 binding=r8
+    %196: class=V2I32 ty=u64 binding=r12
+    %197: class=V2I32 ty=u64 binding=r11
+    %198: class=V2I32 ty=u64 binding=r10
+    %199: class=V2I32 ty=u64 binding=r9
+    %200: class=F32Reg ty=f32 binding=r94
+    %201: class=V2I32 ty=u64 binding=r14
+    %202: class=V2I32 ty=u64 binding=r13
+    %203: class=IntReg ty=u32 binding=r17
+    %204: class=V2I32 ty=u64 binding=r16
+    %205: class=V2I32 ty=u64 binding=r15
+    %206: class=IntReg ty=u32 binding=r95
+    %207: class=IntReg ty=u32 binding=r24
+    %208: class=F32Reg ty=f32 binding=r30
+    %209: class=PredReg ty=pred binding=p2
+    %210: class=V2I32 ty=u64 binding=r7
+    %211: class=PredReg ty=pred binding=p7
+    %212: class=IntReg ty=u32 binding=r2
+    %213: class=IntReg ty=u32 binding=r1
+    %214: class=IntReg ty=u32 binding=r6
+    %215: class=V2I32 ty=u64 binding=r20
+    %216: class=IntReg ty=u32 binding=r5
+    %217: class=IntReg ty=u32 binding=r22
+    %218: class=IntReg ty=u32 binding=r23
+    %219: class=IntReg ty=u32 binding=r4
+    %220: class=V2I32 ty=u64 binding=r19
+    %221: class=PredReg ty=pred binding=p7
+    %222: class=IntReg ty=u32 binding=r5
+    %223: class=IntReg ty=u32 binding=r22
+    %224: class=IntReg ty=u32 binding=r23
+    %225: class=IntReg ty=u32 binding=r4
+    %226: class=V2I32 ty=u64 binding=r19
+    %227: class=PredReg ty=pred binding=p7
+    %228: class=IntReg ty=u32 binding=r5
+    %229: class=IntReg ty=u32 binding=r22
+    %230: class=IntReg ty=u32 binding=r23
+    %231: class=IntReg ty=u32 binding=r4
+    %232: class=V2I32 ty=u64 binding=r19
+    %233: class=F32Reg ty=f32 binding=r94
+    %234: class=IntReg ty=u32 binding=r5
+    %235: class=IntReg ty=u32 binding=r22
+    %236: class=IntReg ty=u32 binding=r23
+    %237: class=IntReg ty=u32 binding=r4
+    %238: class=V2I32 ty=u64 binding=r19
+    %239: class=F32Reg ty=f32 binding=r94
+    %240: class=IntReg ty=u32 binding=r5
+    %241: class=IntReg ty=u32 binding=r23
+    %242: class=IntReg ty=u32 binding=r4
+    %243: class=V2I32 ty=u64 binding=r19
+    %244: class=F32Reg ty=f32 binding=r94
+    %245: class=ShV2I32 ty=u64 binding=__import:arg0 import=arg0@bank3:16
+    %246: class=ShV2I32 ty=u64 binding=__import:arg1 import=arg1@bank3:18
+    %247: class=ShV2I32 ty=u64 binding=__import:arg2 import=arg2@bank3:20
+    %248: class=ShReg ty=u32 binding=__import:arg3 import=arg3@bank3:22
+    %249: class=ShReg ty=u32 binding=__import:arg4 import=arg4@bank3:23
+    %250: class=ShReg ty=u32 binding=__import:arg5 import=arg5@bank3:24
+    %251: class=IntReg ty=u32 binding=r24
+    %252: class=IntReg ty=u32 binding=r23
+    %253: class=IntReg ty=u32 binding=r22
+    %254: class=V2I32 ty=u64 binding=r21
+    %255: class=V2I32 ty=u64 binding=r20
+    %256: class=V2I32 ty=u64 binding=r19
+    %257: class=IntReg ty=u32 binding=r25
+    %258: class=ShReg ty=_ binding=__import:%ntid.x import=%ntid@bank3:14.x
+    %259: class=IntReg ty=u32 binding=r26
+    %260: class=IntReg ty=u32 binding=r27
+    %261: class=ShReg ty=_ binding=__import:%ntid.y import=%ntid@bank3:15.y
+    %262: class=IntReg ty=u32 binding=r28
+    %263: class=AttrReg ty=_ binding=__import:%tid.y import=%tid@bank2:0.y
+    %264: class=IntReg ty=u32 binding=matmul_shared_f32_kernel$entry::n23
+    %265: class=IntReg ty=u32 binding=matmul_shared_f32_kernel$entry::n25
+    %266: class=IntReg ty=u32 binding=r2
+    %267: class=IntReg ty=u32 binding=r5
+    %268: class=AttrReg ty=_ binding=__import:%tid.x import=%tid@bank2:0.x
+    %269: class=IntReg ty=u32 binding=matmul_shared_f32_kernel$entry::n30
+    %270: class=IntReg ty=u32 binding=r1
+    %271: class=IntReg ty=u32 binding=r4
+    %272: class=PredReg ty=pred binding=p1
+    %273: class=PredReg ty=pred binding=p7
+    %274: class=IntReg ty=u32 binding=r3
+    %275: class=IntReg ty=u32 binding=r32
+    %276: class=IntReg ty=u32 binding=r93
+    %277: class=V2I32 ty=u64 binding=r34
+    %278: class=IntReg ty=u32 binding=r35
+    %279: class=IntReg ty=u32 binding=r17
+    %280: class=IntReg ty=u32 binding=r36
+    %281: class=IntReg ty=u32 binding=r38
+    %282: class=IntReg ty=u32 binding=r40
+    %283: class=IntReg ty=u32 binding=r42
+    %284: class=IntReg ty=u32 binding=r44
+    %285: class=IntReg ty=u32 binding=r45
+    %286: class=V2I32 ty=u64 binding=r49
+    %287: class=V2I32 ty=u64 binding=r50
+    %288: class=V2I32 ty=u64 binding=r51
+    %289: class=V2I32 ty=u64 binding=r52
+    %290: class=V2I32 ty=u64 binding=r53
+    %291: class=V2I32 ty=u64 binding=r54
+    %292: class=IntReg ty=u32 binding=r55
+    %293: class=V2I32 ty=u64 binding=r57
+    %294: class=V2I32 ty=u64 binding=r58
+    %295: class=V2I32 ty=u64 binding=r59
+    %296: class=V2I32 ty=u64 binding=r60
+    %297: class=V2I32 ty=u64 binding=r61
+    %298: class=V2I32 ty=u64 binding=r62
+    %299: class=IntReg ty=u32 binding=r6
+    %300: class=V2I32 ty=u64 binding=r64
+    %301: class=InternalV2I32 ty=u64 binding=for_body_lr_ph::import_copy:300:InternalV2I32
+    %302: class=V2I32 ty=u64 binding=r10
+    %303: class=InternalV2I32 ty=u64 binding=for_body_lr_ph::import_copy:289:InternalV2I32
+    %304: class=V2I32 ty=u64 binding=r16
+    %305: class=InternalV2I32 ty=u64 binding=for_body_lr_ph::import_copy:288:InternalV2I32
+    %306: class=V2I32 ty=u64 binding=r14
+    %307: class=InternalV2I32 ty=u64 binding=for_body_lr_ph::import_copy:298:InternalV2I32
+    %308: class=V2I32 ty=u64 binding=r12
+    %309: class=InternalV2I32 ty=u64 binding=for_body_lr_ph::import_copy:295:InternalV2I32
+    %310: class=V2I32 ty=u64 binding=r9
+    %311: class=InternalV2I32 ty=u64 binding=for_body_lr_ph::import_copy:287:InternalV2I32
+    %312: class=V2I32 ty=u64 binding=r15
+    %313: class=InternalV2I32 ty=u64 binding=for_body_lr_ph::import_copy:286:InternalV2I32
+    %314: class=V2I32 ty=u64 binding=r13
+    %315: class=InternalV2I32 ty=u64 binding=for_body_lr_ph::import_copy:294:InternalV2I32
+    %316: class=V2I32 ty=u64 binding=r11
+    %317: class=InternalV2I32 ty=u64 binding=for_body_lr_ph::import_copy:293:InternalV2I32
+    %318: class=V2I32 ty=u64 binding=r8
+    %319: class=V2I32 ty=u64 binding=r7
+    %320: class=IntReg ty=u32 binding=r95
+    %321: class=F32Reg ty=f32 binding=r30
+    %322: class=PredReg ty=pred binding=p2
+    %323: class=F32Reg ty=f32 binding=r94
+    %324: class=F32Reg ty=f32 binding=r73
+    %325: class=F32Reg ty=f32 binding=r74
+    %326: class=F32Reg ty=f32 binding=r75
+    %327: class=F32Reg ty=f32 binding=r76
+    %328: class=F32Reg ty=f32 binding=r77
+    %329: class=F32Reg ty=f32 binding=r78
+    %330: class=F32Reg ty=f32 binding=r79
+    %331: class=F32Reg ty=f32 binding=r80
+    %332: class=F32Reg ty=f32 binding=r81
+    %333: class=F32Reg ty=f32 binding=r82
+    %334: class=F32Reg ty=f32 binding=r83
+    %335: class=F32Reg ty=f32 binding=r84
+    %336: class=IntReg ty=u32 binding=r93
+    %337: class=F32Reg ty=f32 binding=r85
+    %338: class=F32Reg ty=f32 binding=r86
+    %339: class=F32Reg ty=f32 binding=r87
+    %340: class=F32Reg ty=f32 binding=r94
+    %341: class=IntReg ty=u32 binding=r95
+    %342: class=PredReg ty=pred binding=p5
+    %343: class=F32Reg ty=f32 binding=r96
+    %344: class=IntReg ty=u32 binding=r65
+    %345: class=PredReg ty=pred binding=p3
+    %346: class=F32Reg ty=f32 binding=r96
+    %347: class=IntReg ty=u32 binding=r66
+    %348: class=V2I32 ty=u64 binding=r68
+    %349: class=InternalV2I32 ty=u64 binding=cond_true::import_copy:348:InternalV2I32
+    %350: class=V2I32 ty=u64 binding=r69
+    %351: class=F32Reg ty=f32 binding=r96
+    %352: class=F32Reg ty=f32 binding=r97
+    %353: class=IntReg ty=u32 binding=r18
+    %354: class=PredReg ty=pred binding=p4
+    %355: class=F32Reg ty=f32 binding=r97
+    %356: class=V2I32 ty=u64 binding=r71
+    %357: class=InternalV2I32 ty=u64 binding=cond_true21::import_copy:356:InternalV2I32
+    %358: class=V2I32 ty=u64 binding=r72
+    %359: class=F32Reg ty=f32 binding=r97
+    %360: class=F32Reg ty=f32 binding=r94
+    %361: class=PredReg ty=pred binding=p6
+    %362: class=IntReg ty=u32 binding=r89
+    %363: class=V2I32 ty=u64 binding=r91
+    %364: class=InternalV2I32 ty=u64 binding=if_then::import_copy:363:InternalV2I32
+    %365: class=V2I32 ty=u64 binding=r92
+  blocks:
+    matmul_shared_f32_kernel$entry:
+      %251 = mov %250 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %252 = mov %249 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %253 = mov %248 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %254 = mov %247 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %255 = mov %246 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %256 = mov %245 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %257 = load.space=shared 0 ; rule=ldValue emit="LD.U32.BST1 $dst, [$addr], 4" pipe=LMA cost=1
+      %259 = getsr %258 ; rule=getsr_reg emit="MOV $dst, $src" pipe=FOP cost=1
+      %260 = load.space=shared 4 ; rule=ldValue emit="LD.U32.BST1 $dst, [$addr], 4" pipe=LMA cost=1
+      %262 = getsr %261 ; rule=getsr_reg emit="MOV $dst, $src" pipe=FOP cost=1
+      %264 = getsr %263 ; rule=getsr_reg emit="MOV $dst, $src" pipe=FOP cost=1
+      %265 = logic_shift_right %264, 10 ; rule=logicShiftRight emit="LSR $dst, $src, $shift" pipe=BIT.ROT cost=1
+      %266 = bit.and %265, 1023 ; rule=bitAnd emit="LUT.AND $dst, $a, $b" pipe=BIT cost=1
+      %267 = iadd %262, %260, %266 ; rule=intMadLo emit="MAD $dst, $a, $b, $c" pipe=INT cost=1
+      %269 = getsr %268 ; rule=getsr_reg emit="MOV $dst, $src" pipe=FOP cost=1
+      %270 = bit.and %269, 1023 ; rule=bitAnd emit="LUT.AND $dst, $a, $b" pipe=BIT cost=1
+      %271 = iadd %259, %257, %270 ; rule=intMadLo emit="MAD $dst, $a, $b, $c" pipe=INT cost=1
+      %272 = setp.ne %251, 0 ; rule=setpInt emit="BYP.$test$pred_test1 $dst, $src0, $src1" pipe=INT cost=1
+      %273 = setp.uge %271, %252 ; rule=setpInt emit="BYP.$test$pred_test1 $dst, $src0, $src1" pipe=INT cost=1
+      %274 = imul.lo %259, %257 ; rule=intMul emit="MUL{.$sat} $dst, $src0, $src1" pipe=INT cost=2
+      condition.start.p0 1, 1 ; rule=conditionStartP0 emit="ST.P0 1, 1" pipe=COND cost=1
+      br.allpef @bb1(%221 <- %273, %222 <- %267, %223 <- %253, %224 <- %252, %225 <- %271, %226 <- %256), @for_body_lr_ph(%2 <- %267, %3 <- %251, %4 <- %270, %5 <- %274, %6 <- %266, %7 <- %252, %8 <- %0, %9 <- %1, %10 <- %253, %11 <- %273, %12 <- %254, %13 <- %255, %14 <- %271, %15 <- %256) ; rule=ctrlBranch emit="BR.$bcc $label" pipe=CTRL cost=1
+    for_body_lr_ph:
+      %275 = iadd %4, %5 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %276 = iadd %275, %6, %7 ; rule=intMadLo emit="MAD $dst, $a, $b, $c" pipe=INT cost=1
+      %277 = mov 2 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %278 = logic_shift_left %277, %6 ; rule=logicShiftLeft emit="LSL $dst, $src, $shift" pipe=BIT.ROT cost=1
+      %279 = logic_shift_left %277, %7 ; rule=logicShiftLeft emit="LSL $dst, $src, $shift" pipe=BIT.ROT cost=1
+      %280 = bit.or.or %278, 3 ; rule=bitOr emit="LUT.OR $dst, $a, $b" pipe=BIT cost=1
+      %281 = bit.or.or %278, 2 ; rule=bitOr emit="LUT.OR $dst, $a, $b" pipe=BIT cost=1
+      %282 = iadd %4, 12 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %283 = iadd %4, 8 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %284 = iadd %278, %4 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %285 = bit.or.or %278, 1 ; rule=bitOr emit="LUT.OR $dst, $a, $b" pipe=BIT cost=1
+      %286 = zero_extend_shift_left %281, 2
+      %287 = zero_extend_shift_left %280, 2
+      %288 = zero_extend_shift_left %283, 2
+      %289 = zero_extend_shift_left %282, 2
+      %290 = mov %8 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %291 = mov.shared %290 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %292 = iadd %4, 4 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %293 = zero_extend_shift_left %284, 2
+      %294 = zero_extend_shift_left %285, 2
+      %295 = zero_extend_shift_left %278, 2
+      %296 = mov %9 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %297 = mov.shared %296 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %298 = zero_extend_shift_left %292, 2
+      %299 = iadd %4, %2, %3 ; rule=intMadLo emit="MAD $dst, $a, $b, $c" pipe=INT cost=1
+      %300 = zero_extend_shift_left %4, 2
+      %301 = mov %300 ; rule=class_copy:InternalV2I32 emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %302 = iadd %291, %301 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %303 = mov %289 ; rule=class_copy:InternalV2I32 emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %304 = iadd %291, %303 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %305 = mov %288 ; rule=class_copy:InternalV2I32 emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %306 = iadd %291, %305 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %307 = mov %298 ; rule=class_copy:InternalV2I32 emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %308 = iadd %291, %307 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %309 = mov %295 ; rule=class_copy:InternalV2I32 emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %310 = iadd %297, %309 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %311 = mov %287 ; rule=class_copy:InternalV2I32 emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %312 = iadd %297, %311 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %313 = mov %286 ; rule=class_copy:InternalV2I32 emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %314 = iadd %297, %313 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %315 = mov %294 ; rule=class_copy:InternalV2I32 emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %316 = iadd %297, %315 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %317 = mov %293 ; rule=class_copy:InternalV2I32 emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %318 = iadd %291, %317 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %319 = iadd %297, %317 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %320 = mov 0 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %321 = mov 0f00000000 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %322 = setp.uge %2, %10 ; rule=setpInt emit="BYP.$test$pred_test1 $dst, $src0, $src1" pipe=INT cost=1
+      %323 = mov %321 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      br.always @for_body_bb7(%52 <- %321, %53 <- %322, %54 <- %319, %55 <- %11, %56 <- %318, %57 <- %308, %58 <- %316, %59 <- %302, %60 <- %310, %61 <- %323, %62 <- %306, %63 <- %314, %64 <- %276, %65 <- %279, %66 <- %304, %67 <- %312, %68 <- %320, %69 <- %3, %70 <- %6, %71 <- %12, %72 <- %4, %73 <- %299, %74 <- %13, %75 <- %2, %76 <- %10, %77 <- %7, %78 <- %14, %79 <- %15) ; rule=ctrlBranch emit="BR.$bcc $label" pipe=CTRL cost=1
+    cond_end27:
+      condition.end.always 1 ; rule=conditionEndAlways emit="END.ALWAYS 1" pipe=COND cost=1
+      store.space=shared %16, %17 ; rule=stValue emit="ST.U32.BST1 $src, [$addr], 4" pipe=LMA cost=1
+      LSUBARMCUNEW ; rule=lsuBarMcuNew emit="BAR.MCU.NEW" pipe=LSU cost=1
+      ASYNCSYNC ; rule=asyncSync emit="SYNC" pipe=ASYNC cost=1
+      %324 = load.space=shared %18 ; rule=ldValue emit="LD.U32.BST1 $dst, [$addr], 4" pipe=LMA cost=1
+      %325 = load.space=shared %19 ; rule=ldValue emit="LD.U32.BST1 $dst, [$addr], 4" pipe=LMA cost=1
+      %326 = fmul %325, %324 ; rule=fpMul emit="MUL$round_mod$ftz_mod $dst, $src0, $src1" pipe=FOP cost=1
+      %327 = load.space=shared %20 ; rule=ldValue emit="LD.U32.BST1 $dst, [$addr], 4" pipe=LMA cost=1
+      %328 = load.space=shared %21 ; rule=ldValue emit="LD.U32.BST1 $dst, [$addr], 4" pipe=LMA cost=1
+      %329 = fmul %328, %327 ; rule=fpMul emit="MUL$round_mod$ftz_mod $dst, $src0, $src1" pipe=FOP cost=1
+      %330 = fadd %22, %329 ; rule=fpAdd emit="ADD$round_mod$ftz_mod $dst, $src0, $src1" pipe=FOP cost=1
+      %331 = fadd %330, %326 ; rule=fpAdd emit="ADD$round_mod$ftz_mod $dst, $src0, $src1" pipe=FOP cost=1
+      %332 = load.space=shared %23 ; rule=ldValue emit="LD.U32.BST1 $dst, [$addr], 4" pipe=LMA cost=1
+      %333 = load.space=shared %24 ; rule=ldValue emit="LD.U32.BST1 $dst, [$addr], 4" pipe=LMA cost=1
+      %334 = fmul %333, %332 ; rule=fpMul emit="MUL$round_mod$ftz_mod $dst, $src0, $src1" pipe=FOP cost=1
+      %335 = fadd %331, %334 ; rule=fpAdd emit="ADD$round_mod$ftz_mod $dst, $src0, $src1" pipe=FOP cost=1
+      %336 = iadd %25, %26 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %337 = load.space=shared %27 ; rule=ldValue emit="LD.U32.BST1 $dst, [$addr], 4" pipe=LMA cost=1
+      %338 = load.space=shared %28 ; rule=ldValue emit="LD.U32.BST1 $dst, [$addr], 4" pipe=LMA cost=1
+      %339 = fmul %338, %337 ; rule=fpMul emit="MUL$round_mod$ftz_mod $dst, $src0, $src1" pipe=FOP cost=1
+      %340 = fadd %335, %339 ; rule=fpAdd emit="ADD$round_mod$ftz_mod $dst, $src0, $src1" pipe=FOP cost=1
+      %341 = iadd %29, 4 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %342 = setp.uge %341, %30 ; rule=setpInt emit="BYP.$test$pred_test1 $dst, $src0, $src1" pipe=INT cost=1
+      LSUBARMCUNEW ; rule=lsuBarMcuNew emit="BAR.MCU.NEW" pipe=LSU cost=1
+      ASYNCSYNC ; rule=asyncSync emit="SYNC" pipe=ASYNC cost=1
+      condition.start.p0 1, 0 ; rule=conditionStartP0 emit="ST.P0 1, 0" pipe=COND cost=1
+      br.allpef @for_body_bb7(%52 <- %31, %53 <- %32, %54 <- %33, %55 <- %34, %56 <- %16, %57 <- %18, %58 <- %19, %59 <- %20, %60 <- %21, %61 <- %340, %62 <- %23, %63 <- %24, %64 <- %336, %65 <- %26, %66 <- %27, %67 <- %28, %68 <- %341, %69 <- %30, %70 <- %35, %71 <- %36, %72 <- %37, %73 <- %38, %74 <- %39, %75 <- %40, %76 <- %41, %77 <- %42, %78 <- %43, %79 <- %44), @matmul_shared_f32_kernel$bb0(%45 <- %34, %46 <- %40, %47 <- %41, %48 <- %42, %49 <- %43, %50 <- %44, %51 <- %340) ; rule=ctrlBranch emit="BR.$bcc $label" pipe=CTRL cost=1
+    matmul_shared_f32_kernel$bb0:
+      br.always @for_cond_cleanup_bb2(%227 <- %45, %228 <- %46, %229 <- %47, %230 <- %48, %231 <- %49, %232 <- %50, %233 <- %51) ; rule=ctrlBranch emit="BR.$bcc $label" pipe=CTRL cost=1
+    for_body_bb7:
+      condition.end.always 1 ; rule=conditionEndAlways emit="END.ALWAYS 1" pipe=COND cost=1
+      %343 = mov %52 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      br.predicated %53, @cond_end_bb10(%136 <- %54, %137 <- %343, %138 <- %52, %139 <- %55, %140 <- %56, %141 <- %57, %142 <- %58, %143 <- %59, %144 <- %60, %145 <- %61, %146 <- %62, %147 <- %63, %148 <- %64, %149 <- %65, %150 <- %66, %151 <- %67, %152 <- %68, %153 <- %69, %154 <- %53, %155 <- %70, %156 <- %71, %157 <- %72, %158 <- %73, %159 <- %74, %160 <- %75, %161 <- %76, %162 <- %77, %163 <- %78, %164 <- %79), @for_body_bb8(%80 <- %72, %81 <- %68, %82 <- %69, %83 <- %52, %84 <- %54, %85 <- %55, %86 <- %56, %87 <- %57, %88 <- %58, %89 <- %59, %90 <- %60, %91 <- %61, %92 <- %62, %93 <- %63, %94 <- %64, %95 <- %65, %96 <- %66, %97 <- %67, %98 <- %53, %99 <- %70, %100 <- %71, %101 <- %73, %102 <- %74, %103 <- %75, %104 <- %76, %105 <- %77, %106 <- %78, %107 <- %79) ; rule=synthetic_branch emit="BR.$bcc $label" pipe=CTRL cost=1
+    for_body_bb8:
+      %344 = iadd %80, %81 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %345 = setp.ult %344, %82 ; rule=setpInt emit="BYP.$test$pred_test1 $dst, $src0, $src1" pipe=INT cost=1
+      %346 = mov %83 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      condition.start.p0 1, 0 ; rule=conditionStartP0 emit="ST.P0 1, 0" pipe=COND cost=1
+      br.allpef @cond_end_bb10(%136 <- %84, %137 <- %346, %138 <- %83, %139 <- %85, %140 <- %86, %141 <- %87, %142 <- %88, %143 <- %89, %144 <- %90, %145 <- %91, %146 <- %92, %147 <- %93, %148 <- %94, %149 <- %95, %150 <- %96, %151 <- %97, %152 <- %81, %153 <- %82, %154 <- %98, %155 <- %99, %156 <- %100, %157 <- %80, %158 <- %101, %159 <- %102, %160 <- %103, %161 <- %104, %162 <- %105, %163 <- %106, %164 <- %107), @cond_true(%108 <- %101, %109 <- %81, %110 <- %102, %111 <- %84, %112 <- %83, %113 <- %85, %114 <- %86, %115 <- %87, %116 <- %88, %117 <- %89, %118 <- %90, %119 <- %91, %120 <- %92, %121 <- %93, %122 <- %94, %123 <- %95, %124 <- %96, %125 <- %97, %126 <- %82, %127 <- %98, %128 <- %99, %129 <- %100, %130 <- %80, %131 <- %103, %132 <- %104, %133 <- %105, %134 <- %106, %135 <- %107) ; rule=ctrlBranch emit="BR.$bcc $label" pipe=CTRL cost=1
+    cond_true:
+      %347 = iadd %108, %109 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %348 = zero_extend_shift_left %347, 2
+      %349 = mov %348 ; rule=class_copy:InternalV2I32 emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %350 = iadd %110, %349 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %351 = load.space=global %350 ; rule=ldValue emit="LD$width $dst, $addr, 4, 1, 1, inner_persist=4, outer_persist=2, chrnt=l1, slc=new, persist=0, stride_add_first=0" pipe=LSU cost=1
+      br.fallthrough @cond_end_bb10(%136 <- %111, %137 <- %351, %138 <- %112, %139 <- %113, %140 <- %114, %141 <- %115, %142 <- %116, %143 <- %117, %144 <- %118, %145 <- %119, %146 <- %120, %147 <- %121, %148 <- %122, %149 <- %123, %150 <- %124, %151 <- %125, %152 <- %109, %153 <- %126, %154 <- %127, %155 <- %128, %156 <- %129, %157 <- %130, %158 <- %108, %159 <- %110, %160 <- %131, %161 <- %132, %162 <- %133, %163 <- %134, %164 <- %135) ; rule=ctrlBranch emit="BR.$bcc $label" pipe=CTRL cost=1
+    cond_end_bb10:
+      condition.end.always 1 ; rule=conditionEndAlways emit="END.ALWAYS 1" pipe=COND cost=1
+      store.space=shared %136, %137 ; rule=stValue emit="ST.U32.BST1 $src, [$addr], 4" pipe=LMA cost=1
+      %352 = mov %138 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      br.predicated %139, @cond_end27(%16 <- %140, %17 <- %352, %18 <- %141, %19 <- %142, %20 <- %143, %21 <- %144, %22 <- %145, %23 <- %146, %24 <- %147, %25 <- %148, %26 <- %149, %27 <- %150, %28 <- %151, %29 <- %152, %30 <- %153, %31 <- %138, %32 <- %154, %33 <- %136, %34 <- %139, %35 <- %155, %36 <- %156, %37 <- %157, %38 <- %158, %39 <- %159, %40 <- %160, %41 <- %161, %42 <- %162, %43 <- %163, %44 <- %164), @cond_end_bb11(%165 <- %155, %166 <- %152, %167 <- %153, %168 <- %138, %169 <- %140, %170 <- %141, %171 <- %142, %172 <- %143, %173 <- %144, %174 <- %145, %175 <- %146, %176 <- %147, %177 <- %148, %178 <- %149, %179 <- %150, %180 <- %151, %181 <- %154, %182 <- %136, %183 <- %139, %184 <- %156, %185 <- %157, %186 <- %158, %187 <- %159, %188 <- %160, %189 <- %161, %190 <- %162, %191 <- %163, %192 <- %164) ; rule=synthetic_branch emit="BR.$bcc $label" pipe=CTRL cost=1
+    cond_end_bb11:
+      %353 = iadd %165, %166 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %354 = setp.ult %353, %167 ; rule=setpInt emit="BYP.$test$pred_test1 $dst, $src0, $src1" pipe=INT cost=1
+      %355 = mov %168 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      condition.start.p0 1, 0 ; rule=conditionStartP0 emit="ST.P0 1, 0" pipe=COND cost=1
+      br.allpef @cond_end27(%16 <- %169, %17 <- %355, %18 <- %170, %19 <- %171, %20 <- %172, %21 <- %173, %22 <- %174, %23 <- %175, %24 <- %176, %25 <- %177, %26 <- %178, %27 <- %179, %28 <- %180, %29 <- %166, %30 <- %167, %31 <- %168, %32 <- %181, %33 <- %182, %34 <- %183, %35 <- %165, %36 <- %184, %37 <- %185, %38 <- %186, %39 <- %187, %40 <- %188, %41 <- %189, %42 <- %190, %43 <- %191, %44 <- %192), @cond_true21(%193 <- %177, %194 <- %184, %195 <- %169, %196 <- %170, %197 <- %171, %198 <- %172, %199 <- %173, %200 <- %174, %201 <- %175, %202 <- %176, %203 <- %178, %204 <- %179, %205 <- %180, %206 <- %166, %207 <- %167, %208 <- %168, %209 <- %181, %210 <- %182, %211 <- %183, %212 <- %165, %213 <- %185, %214 <- %186, %215 <- %187, %216 <- %188, %217 <- %189, %218 <- %190, %219 <- %191, %220 <- %192) ; rule=ctrlBranch emit="BR.$bcc $label" pipe=CTRL cost=1
+    cond_true21:
+      %356 = zero_extend_shift_left %193, 2
+      %357 = mov %356 ; rule=class_copy:InternalV2I32 emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %358 = iadd %194, %357 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      %359 = load.space=global %358 ; rule=ldValue emit="LD$width $dst, $addr, 4, 1, 1, inner_persist=4, outer_persist=2, chrnt=l1, slc=new, persist=0, stride_add_first=0" pipe=LSU cost=1
+      br.always @cond_end27(%16 <- %195, %17 <- %359, %18 <- %196, %19 <- %197, %20 <- %198, %21 <- %199, %22 <- %200, %23 <- %201, %24 <- %202, %25 <- %193, %26 <- %203, %27 <- %204, %28 <- %205, %29 <- %206, %30 <- %207, %31 <- %208, %32 <- %209, %33 <- %210, %34 <- %211, %35 <- %212, %36 <- %194, %37 <- %213, %38 <- %214, %39 <- %215, %40 <- %216, %41 <- %217, %42 <- %218, %43 <- %219, %44 <- %220) ; rule=ctrlBranch emit="BR.$bcc $label" pipe=CTRL cost=1
+    bb1:
+      condition.end.always 1 ; rule=conditionEndAlways emit="END.ALWAYS 1" pipe=COND cost=1
+      %360 = mov 0f00000000 ; rule=synthetic_move emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      br.fallthrough @for_cond_cleanup_bb2(%227 <- %221, %228 <- %222, %229 <- %223, %230 <- %224, %231 <- %225, %232 <- %226, %233 <- %360) ; rule=ctrlBranch emit="BR.$bcc $label" pipe=CTRL cost=1
+    for_cond_cleanup_bb2:
+      br.predicated %227, @if_end, @for_cond_cleanup_bb3(%234 <- %228, %235 <- %229, %236 <- %230, %237 <- %231, %238 <- %232, %239 <- %233) ; rule=synthetic_branch emit="BR.$bcc $label" pipe=CTRL cost=1
+    for_cond_cleanup_bb3:
+      %361 = setp.uge %234, %235 ; rule=setpInt emit="BYP.$test$pred_test1 $dst, $src0, $src1" pipe=INT cost=1
+      condition.start.p0 1, 0 ; rule=conditionStartP0 emit="ST.P0 1, 0" pipe=COND cost=1
+      br.allpef @if_then(%240 <- %234, %241 <- %236, %242 <- %237, %243 <- %238, %244 <- %239), @matmul_shared_f32_kernel$bb1 ; rule=ctrlBranch emit="BR.$bcc $label" pipe=CTRL cost=1
+    matmul_shared_f32_kernel$bb1:
+      br.always @if_end ; rule=ctrlBranch emit="BR.$bcc $label" pipe=CTRL cost=1
+    if_then:
+      condition.end.always 1 ; rule=conditionEndAlways emit="END.ALWAYS 1" pipe=COND cost=1
+      %362 = iadd %240, %241, %242 ; rule=intMadLo emit="MAD $dst, $a, $b, $c" pipe=INT cost=1
+      %363 = zero_extend_shift_left %362, 2
+      %364 = mov %363 ; rule=class_copy:InternalV2I32 emit="MOV$move_bst $dst, $src" pipe=FOP cost=1
+      %365 = iadd %243, %364 ; rule=intAdd emit="ADD{.$sat} $dst, $a, $b" pipe=INT cost=1
+      store.space=global %365, %244 ; rule=stValue emit="ST$width $src, $addr, 4, 1, 1, inner_persist=4, outer_persist=2, chrnt=l2_l3, slc=byp, persist=0, stride_add_first=0" pipe=LSU cost=1
+      br.fallthrough @if_end ; rule=ctrlBranch emit="BR.$bcc $label" pipe=CTRL cost=1
+    if_end:
+      exit ; rule=ctrlEnd emit="END" pipe=CTRL cost=1
+}

@@ -1,0 +1,1730 @@
+19
+val result = 1 + 1;2
+ok1
+16
+result10
+["Int",[]]1
+01
+122
+val result = 1 + 1.0f;5
+error1
+021
+val result = 1 + 1.0;5
+error1
+022
+val result = 1 + true;5
+error1
+021
+val result = 1 + "s";5
+error1
+023
+val result = 1 + (1,2);5
+error1
+021
+val result = 1 + [1];5
+error1
+022
+val result = 1.0f + 1;5
+error1
+025
+val result = 1.0f + 1.0f;2
+ok1
+16
+result12
+["Float",[]]1
+01
+124
+val result = 1.0f + 1.0;5
+error1
+025
+val result = 1.0f + true;5
+error1
+024
+val result = 1.0f + "s";5
+error1
+026
+val result = 1.0f + (1,2);5
+error1
+024
+val result = 1.0f + [1];5
+error1
+021
+val result = 1.0 + 1;5
+error1
+024
+val result = 1.0 + 1.0f;5
+error1
+023
+val result = 1.0 + 1.0;2
+ok1
+16
+result13
+["Double",[]]1
+01
+124
+val result = 1.0 + true;5
+error1
+023
+val result = 1.0 + "s";5
+error1
+025
+val result = 1.0 + (1,2);5
+error1
+023
+val result = 1.0 + [1];5
+error1
+022
+val result = true + 1;5
+error1
+025
+val result = true + 1.0f;5
+error1
+024
+val result = true + 1.0;5
+error1
+025
+val result = true + true;5
+error1
+024
+val result = true + "s";5
+error1
+026
+val result = true + (1,2);5
+error1
+024
+val result = true + [1];5
+error1
+021
+val result = "s" + 1;5
+error1
+024
+val result = "s" + 1.0f;5
+error1
+023
+val result = "s" + 1.0;5
+error1
+024
+val result = "s" + true;5
+error1
+023
+val result = "s" + "s";2
+ok1
+16
+result13
+["String",[]]1
+01
+125
+val result = "s" + (1,2);5
+error1
+023
+val result = "s" + [1];5
+error1
+023
+val result = (1,2) + 1;5
+error1
+026
+val result = (1,2) + 1.0f;5
+error1
+025
+val result = (1,2) + 1.0;5
+error1
+026
+val result = (1,2) + true;5
+error1
+025
+val result = (1,2) + "s";5
+error1
+027
+val result = (1,2) + (1,2);5
+error1
+025
+val result = (1,2) + [1];5
+error1
+021
+val result = [1] + 1;5
+error1
+024
+val result = [1] + 1.0f;5
+error1
+023
+val result = [1] + 1.0;5
+error1
+024
+val result = [1] + true;5
+error1
+023
+val result = [1] + "s";5
+error1
+025
+val result = [1] + (1,2);5
+error1
+023
+val result = [1] + [1];5
+error1
+019
+val result = 1 - 1;2
+ok1
+16
+result10
+["Int",[]]1
+01
+122
+val result = 1 - 1.0f;5
+error1
+021
+val result = 1 - 1.0;5
+error1
+022
+val result = 1 - true;5
+error1
+021
+val result = 1 - "s";5
+error1
+023
+val result = 1 - (1,2);5
+error1
+021
+val result = 1 - [1];5
+error1
+022
+val result = 1.0f - 1;5
+error1
+025
+val result = 1.0f - 1.0f;2
+ok1
+16
+result12
+["Float",[]]1
+01
+124
+val result = 1.0f - 1.0;5
+error1
+025
+val result = 1.0f - true;5
+error1
+024
+val result = 1.0f - "s";5
+error1
+026
+val result = 1.0f - (1,2);5
+error1
+024
+val result = 1.0f - [1];5
+error1
+021
+val result = 1.0 - 1;5
+error1
+024
+val result = 1.0 - 1.0f;5
+error1
+023
+val result = 1.0 - 1.0;2
+ok1
+16
+result13
+["Double",[]]1
+01
+124
+val result = 1.0 - true;5
+error1
+023
+val result = 1.0 - "s";5
+error1
+025
+val result = 1.0 - (1,2);5
+error1
+023
+val result = 1.0 - [1];5
+error1
+022
+val result = true - 1;5
+error1
+025
+val result = true - 1.0f;5
+error1
+024
+val result = true - 1.0;5
+error1
+025
+val result = true - true;5
+error1
+024
+val result = true - "s";5
+error1
+026
+val result = true - (1,2);5
+error1
+024
+val result = true - [1];5
+error1
+021
+val result = "s" - 1;5
+error1
+024
+val result = "s" - 1.0f;5
+error1
+023
+val result = "s" - 1.0;5
+error1
+024
+val result = "s" - true;5
+error1
+023
+val result = "s" - "s";5
+error1
+025
+val result = "s" - (1,2);5
+error1
+023
+val result = "s" - [1];5
+error1
+023
+val result = (1,2) - 1;5
+error1
+026
+val result = (1,2) - 1.0f;5
+error1
+025
+val result = (1,2) - 1.0;5
+error1
+026
+val result = (1,2) - true;5
+error1
+025
+val result = (1,2) - "s";5
+error1
+027
+val result = (1,2) - (1,2);5
+error1
+025
+val result = (1,2) - [1];5
+error1
+021
+val result = [1] - 1;5
+error1
+024
+val result = [1] - 1.0f;5
+error1
+023
+val result = [1] - 1.0;5
+error1
+024
+val result = [1] - true;5
+error1
+023
+val result = [1] - "s";5
+error1
+025
+val result = [1] - (1,2);5
+error1
+023
+val result = [1] - [1];5
+error1
+019
+val result = 1 * 1;2
+ok1
+16
+result10
+["Int",[]]1
+01
+122
+val result = 1 * 1.0f;5
+error1
+021
+val result = 1 * 1.0;5
+error1
+022
+val result = 1 * true;5
+error1
+021
+val result = 1 * "s";5
+error1
+023
+val result = 1 * (1,2);5
+error1
+021
+val result = 1 * [1];5
+error1
+022
+val result = 1.0f * 1;5
+error1
+025
+val result = 1.0f * 1.0f;2
+ok1
+16
+result12
+["Float",[]]1
+01
+124
+val result = 1.0f * 1.0;5
+error1
+025
+val result = 1.0f * true;5
+error1
+024
+val result = 1.0f * "s";5
+error1
+026
+val result = 1.0f * (1,2);5
+error1
+024
+val result = 1.0f * [1];5
+error1
+021
+val result = 1.0 * 1;5
+error1
+024
+val result = 1.0 * 1.0f;5
+error1
+023
+val result = 1.0 * 1.0;2
+ok1
+16
+result13
+["Double",[]]1
+01
+124
+val result = 1.0 * true;5
+error1
+023
+val result = 1.0 * "s";5
+error1
+025
+val result = 1.0 * (1,2);5
+error1
+023
+val result = 1.0 * [1];5
+error1
+022
+val result = true * 1;5
+error1
+025
+val result = true * 1.0f;5
+error1
+024
+val result = true * 1.0;5
+error1
+025
+val result = true * true;5
+error1
+024
+val result = true * "s";5
+error1
+026
+val result = true * (1,2);5
+error1
+024
+val result = true * [1];5
+error1
+021
+val result = "s" * 1;5
+error1
+024
+val result = "s" * 1.0f;5
+error1
+023
+val result = "s" * 1.0;5
+error1
+024
+val result = "s" * true;5
+error1
+023
+val result = "s" * "s";5
+error1
+025
+val result = "s" * (1,2);5
+error1
+023
+val result = "s" * [1];5
+error1
+023
+val result = (1,2) * 1;5
+error1
+026
+val result = (1,2) * 1.0f;5
+error1
+025
+val result = (1,2) * 1.0;5
+error1
+026
+val result = (1,2) * true;5
+error1
+025
+val result = (1,2) * "s";5
+error1
+027
+val result = (1,2) * (1,2);5
+error1
+025
+val result = (1,2) * [1];5
+error1
+021
+val result = [1] * 1;5
+error1
+024
+val result = [1] * 1.0f;5
+error1
+023
+val result = [1] * 1.0;5
+error1
+024
+val result = [1] * true;5
+error1
+023
+val result = [1] * "s";5
+error1
+025
+val result = [1] * (1,2);5
+error1
+023
+val result = [1] * [1];5
+error1
+019
+val result = 1 / 1;2
+ok1
+16
+result10
+["Int",[]]1
+01
+122
+val result = 1 / 1.0f;5
+error1
+021
+val result = 1 / 1.0;5
+error1
+022
+val result = 1 / true;5
+error1
+021
+val result = 1 / "s";5
+error1
+023
+val result = 1 / (1,2);5
+error1
+021
+val result = 1 / [1];5
+error1
+022
+val result = 1.0f / 1;5
+error1
+025
+val result = 1.0f / 1.0f;2
+ok1
+16
+result12
+["Float",[]]1
+01
+124
+val result = 1.0f / 1.0;5
+error1
+025
+val result = 1.0f / true;5
+error1
+024
+val result = 1.0f / "s";5
+error1
+026
+val result = 1.0f / (1,2);5
+error1
+024
+val result = 1.0f / [1];5
+error1
+021
+val result = 1.0 / 1;5
+error1
+024
+val result = 1.0 / 1.0f;5
+error1
+023
+val result = 1.0 / 1.0;2
+ok1
+16
+result13
+["Double",[]]1
+01
+124
+val result = 1.0 / true;5
+error1
+023
+val result = 1.0 / "s";5
+error1
+025
+val result = 1.0 / (1,2);5
+error1
+023
+val result = 1.0 / [1];5
+error1
+022
+val result = true / 1;5
+error1
+025
+val result = true / 1.0f;5
+error1
+024
+val result = true / 1.0;5
+error1
+025
+val result = true / true;5
+error1
+024
+val result = true / "s";5
+error1
+026
+val result = true / (1,2);5
+error1
+024
+val result = true / [1];5
+error1
+021
+val result = "s" / 1;5
+error1
+024
+val result = "s" / 1.0f;5
+error1
+023
+val result = "s" / 1.0;5
+error1
+024
+val result = "s" / true;5
+error1
+023
+val result = "s" / "s";5
+error1
+025
+val result = "s" / (1,2);5
+error1
+023
+val result = "s" / [1];5
+error1
+023
+val result = (1,2) / 1;5
+error1
+026
+val result = (1,2) / 1.0f;5
+error1
+025
+val result = (1,2) / 1.0;5
+error1
+026
+val result = (1,2) / true;5
+error1
+025
+val result = (1,2) / "s";5
+error1
+027
+val result = (1,2) / (1,2);5
+error1
+025
+val result = (1,2) / [1];5
+error1
+021
+val result = [1] / 1;5
+error1
+024
+val result = [1] / 1.0f;5
+error1
+023
+val result = [1] / 1.0;5
+error1
+024
+val result = [1] / true;5
+error1
+023
+val result = [1] / "s";5
+error1
+025
+val result = [1] / (1,2);5
+error1
+023
+val result = [1] / [1];5
+error1
+019
+val result = 1 % 1;2
+ok1
+16
+result10
+["Int",[]]1
+01
+122
+val result = 1 % 1.0f;5
+error1
+021
+val result = 1 % 1.0;5
+error1
+022
+val result = 1 % true;5
+error1
+021
+val result = 1 % "s";5
+error1
+023
+val result = 1 % (1,2);5
+error1
+021
+val result = 1 % [1];5
+error1
+022
+val result = 1.0f % 1;5
+error1
+025
+val result = 1.0f % 1.0f;5
+error1
+024
+val result = 1.0f % 1.0;5
+error1
+025
+val result = 1.0f % true;5
+error1
+024
+val result = 1.0f % "s";5
+error1
+026
+val result = 1.0f % (1,2);5
+error1
+024
+val result = 1.0f % [1];5
+error1
+021
+val result = 1.0 % 1;5
+error1
+024
+val result = 1.0 % 1.0f;5
+error1
+023
+val result = 1.0 % 1.0;5
+error1
+024
+val result = 1.0 % true;5
+error1
+023
+val result = 1.0 % "s";5
+error1
+025
+val result = 1.0 % (1,2);5
+error1
+023
+val result = 1.0 % [1];5
+error1
+022
+val result = true % 1;5
+error1
+025
+val result = true % 1.0f;5
+error1
+024
+val result = true % 1.0;5
+error1
+025
+val result = true % true;5
+error1
+024
+val result = true % "s";5
+error1
+026
+val result = true % (1,2);5
+error1
+024
+val result = true % [1];5
+error1
+021
+val result = "s" % 1;5
+error1
+024
+val result = "s" % 1.0f;5
+error1
+023
+val result = "s" % 1.0;5
+error1
+024
+val result = "s" % true;5
+error1
+023
+val result = "s" % "s";5
+error1
+025
+val result = "s" % (1,2);2
+ok1
+16
+result13
+["String",[]]1
+01
+123
+val result = "s" % [1];5
+error1
+023
+val result = (1,2) % 1;5
+error1
+026
+val result = (1,2) % 1.0f;5
+error1
+025
+val result = (1,2) % 1.0;5
+error1
+026
+val result = (1,2) % true;5
+error1
+025
+val result = (1,2) % "s";5
+error1
+027
+val result = (1,2) % (1,2);5
+error1
+025
+val result = (1,2) % [1];5
+error1
+021
+val result = [1] % 1;5
+error1
+024
+val result = [1] % 1.0f;5
+error1
+023
+val result = [1] % 1.0;5
+error1
+024
+val result = [1] % true;5
+error1
+023
+val result = [1] % "s";5
+error1
+025
+val result = [1] % (1,2);5
+error1
+023
+val result = [1] % [1];5
+error1
+020
+val result = 1 == 1;2
+ok1
+16
+result11
+["Bool",[]]1
+01
+123
+val result = 1 == 1.0f;5
+error1
+022
+val result = 1 == 1.0;5
+error1
+023
+val result = 1 == true;5
+error1
+022
+val result = 1 == "s";5
+error1
+024
+val result = 1 == (1,2);5
+error1
+022
+val result = 1 == [1];5
+error1
+023
+val result = 1.0f == 1;5
+error1
+026
+val result = 1.0f == 1.0f;2
+ok1
+16
+result11
+["Bool",[]]1
+01
+125
+val result = 1.0f == 1.0;5
+error1
+026
+val result = 1.0f == true;5
+error1
+025
+val result = 1.0f == "s";5
+error1
+027
+val result = 1.0f == (1,2);5
+error1
+025
+val result = 1.0f == [1];5
+error1
+022
+val result = 1.0 == 1;5
+error1
+025
+val result = 1.0 == 1.0f;5
+error1
+024
+val result = 1.0 == 1.0;2
+ok1
+16
+result11
+["Bool",[]]1
+01
+125
+val result = 1.0 == true;5
+error1
+024
+val result = 1.0 == "s";5
+error1
+026
+val result = 1.0 == (1,2);5
+error1
+024
+val result = 1.0 == [1];5
+error1
+023
+val result = true == 1;5
+error1
+026
+val result = true == 1.0f;5
+error1
+025
+val result = true == 1.0;5
+error1
+026
+val result = true == true;2
+ok1
+16
+result11
+["Bool",[]]1
+01
+125
+val result = true == "s";5
+error1
+027
+val result = true == (1,2);5
+error1
+025
+val result = true == [1];5
+error1
+022
+val result = "s" == 1;5
+error1
+025
+val result = "s" == 1.0f;5
+error1
+024
+val result = "s" == 1.0;5
+error1
+025
+val result = "s" == true;5
+error1
+024
+val result = "s" == "s";2
+ok1
+16
+result11
+["Bool",[]]1
+01
+126
+val result = "s" == (1,2);5
+error1
+024
+val result = "s" == [1];5
+error1
+024
+val result = (1,2) == 1;5
+error1
+027
+val result = (1,2) == 1.0f;5
+error1
+026
+val result = (1,2) == 1.0;5
+error1
+027
+val result = (1,2) == true;5
+error1
+026
+val result = (1,2) == "s";5
+error1
+028
+val result = (1,2) == (1,2);2
+ok1
+16
+result11
+["Bool",[]]1
+01
+126
+val result = (1,2) == [1];5
+error1
+022
+val result = [1] == 1;5
+error1
+025
+val result = [1] == 1.0f;5
+error1
+024
+val result = [1] == 1.0;5
+error1
+025
+val result = [1] == true;5
+error1
+024
+val result = [1] == "s";5
+error1
+026
+val result = [1] == (1,2);5
+error1
+024
+val result = [1] == [1];2
+ok1
+16
+result11
+["Bool",[]]1
+01
+119
+val result = 1 < 1;2
+ok1
+16
+result11
+["Bool",[]]1
+01
+122
+val result = 1 < 1.0f;5
+error1
+021
+val result = 1 < 1.0;5
+error1
+022
+val result = 1 < true;5
+error1
+021
+val result = 1 < "s";5
+error1
+023
+val result = 1 < (1,2);5
+error1
+021
+val result = 1 < [1];5
+error1
+022
+val result = 1.0f < 1;5
+error1
+025
+val result = 1.0f < 1.0f;2
+ok1
+16
+result11
+["Bool",[]]1
+01
+124
+val result = 1.0f < 1.0;5
+error1
+025
+val result = 1.0f < true;5
+error1
+024
+val result = 1.0f < "s";5
+error1
+026
+val result = 1.0f < (1,2);5
+error1
+024
+val result = 1.0f < [1];5
+error1
+021
+val result = 1.0 < 1;5
+error1
+024
+val result = 1.0 < 1.0f;5
+error1
+023
+val result = 1.0 < 1.0;2
+ok1
+16
+result11
+["Bool",[]]1
+01
+124
+val result = 1.0 < true;5
+error1
+023
+val result = 1.0 < "s";5
+error1
+025
+val result = 1.0 < (1,2);5
+error1
+023
+val result = 1.0 < [1];5
+error1
+022
+val result = true < 1;5
+error1
+025
+val result = true < 1.0f;5
+error1
+024
+val result = true < 1.0;5
+error1
+025
+val result = true < true;5
+error1
+024
+val result = true < "s";5
+error1
+026
+val result = true < (1,2);5
+error1
+024
+val result = true < [1];5
+error1
+021
+val result = "s" < 1;5
+error1
+024
+val result = "s" < 1.0f;5
+error1
+023
+val result = "s" < 1.0;5
+error1
+024
+val result = "s" < true;5
+error1
+023
+val result = "s" < "s";5
+error1
+025
+val result = "s" < (1,2);5
+error1
+023
+val result = "s" < [1];5
+error1
+023
+val result = (1,2) < 1;5
+error1
+026
+val result = (1,2) < 1.0f;5
+error1
+025
+val result = (1,2) < 1.0;5
+error1
+026
+val result = (1,2) < true;5
+error1
+025
+val result = (1,2) < "s";5
+error1
+027
+val result = (1,2) < (1,2);5
+error1
+025
+val result = (1,2) < [1];5
+error1
+021
+val result = [1] < 1;5
+error1
+024
+val result = [1] < 1.0f;5
+error1
+023
+val result = [1] < 1.0;5
+error1
+024
+val result = [1] < true;5
+error1
+023
+val result = [1] < "s";5
+error1
+025
+val result = [1] < (1,2);5
+error1
+023
+val result = [1] < [1];5
+error1
+021
+val result = 1 and 1;5
+error1
+024
+val result = 1 and 1.0f;5
+error1
+023
+val result = 1 and 1.0;5
+error1
+024
+val result = 1 and true;5
+error1
+023
+val result = 1 and "s";5
+error1
+025
+val result = 1 and (1,2);5
+error1
+023
+val result = 1 and [1];5
+error1
+024
+val result = 1.0f and 1;5
+error1
+027
+val result = 1.0f and 1.0f;5
+error1
+026
+val result = 1.0f and 1.0;5
+error1
+027
+val result = 1.0f and true;5
+error1
+026
+val result = 1.0f and "s";5
+error1
+028
+val result = 1.0f and (1,2);5
+error1
+026
+val result = 1.0f and [1];5
+error1
+023
+val result = 1.0 and 1;5
+error1
+026
+val result = 1.0 and 1.0f;5
+error1
+025
+val result = 1.0 and 1.0;5
+error1
+026
+val result = 1.0 and true;5
+error1
+025
+val result = 1.0 and "s";5
+error1
+027
+val result = 1.0 and (1,2);5
+error1
+025
+val result = 1.0 and [1];5
+error1
+024
+val result = true and 1;5
+error1
+027
+val result = true and 1.0f;5
+error1
+026
+val result = true and 1.0;5
+error1
+027
+val result = true and true;2
+ok1
+16
+result11
+["Bool",[]]1
+01
+126
+val result = true and "s";5
+error1
+028
+val result = true and (1,2);5
+error1
+026
+val result = true and [1];5
+error1
+023
+val result = "s" and 1;5
+error1
+026
+val result = "s" and 1.0f;5
+error1
+025
+val result = "s" and 1.0;5
+error1
+026
+val result = "s" and true;5
+error1
+025
+val result = "s" and "s";5
+error1
+027
+val result = "s" and (1,2);5
+error1
+025
+val result = "s" and [1];5
+error1
+025
+val result = (1,2) and 1;5
+error1
+028
+val result = (1,2) and 1.0f;5
+error1
+027
+val result = (1,2) and 1.0;5
+error1
+028
+val result = (1,2) and true;5
+error1
+027
+val result = (1,2) and "s";5
+error1
+029
+val result = (1,2) and (1,2);5
+error1
+027
+val result = (1,2) and [1];5
+error1
+023
+val result = [1] and 1;5
+error1
+026
+val result = [1] and 1.0f;5
+error1
+025
+val result = [1] and 1.0;5
+error1
+026
+val result = [1] and true;5
+error1
+025
+val result = [1] and "s";5
+error1
+027
+val result = [1] and (1,2);5
+error1
+025
+val result = [1] and [1];5
+error1
+019
+val result = 1 & 1;2
+ok1
+16
+result10
+["Int",[]]1
+01
+122
+val result = 1 & 1.0f;5
+error1
+021
+val result = 1 & 1.0;5
+error1
+022
+val result = 1 & true;5
+error1
+021
+val result = 1 & "s";5
+error1
+023
+val result = 1 & (1,2);5
+error1
+021
+val result = 1 & [1];5
+error1
+022
+val result = 1.0f & 1;5
+error1
+025
+val result = 1.0f & 1.0f;5
+error1
+024
+val result = 1.0f & 1.0;5
+error1
+025
+val result = 1.0f & true;5
+error1
+024
+val result = 1.0f & "s";5
+error1
+026
+val result = 1.0f & (1,2);5
+error1
+024
+val result = 1.0f & [1];5
+error1
+021
+val result = 1.0 & 1;5
+error1
+024
+val result = 1.0 & 1.0f;5
+error1
+023
+val result = 1.0 & 1.0;5
+error1
+024
+val result = 1.0 & true;5
+error1
+023
+val result = 1.0 & "s";5
+error1
+025
+val result = 1.0 & (1,2);5
+error1
+023
+val result = 1.0 & [1];5
+error1
+022
+val result = true & 1;5
+error1
+025
+val result = true & 1.0f;5
+error1
+024
+val result = true & 1.0;5
+error1
+025
+val result = true & true;5
+error1
+024
+val result = true & "s";5
+error1
+026
+val result = true & (1,2);5
+error1
+024
+val result = true & [1];5
+error1
+021
+val result = "s" & 1;5
+error1
+024
+val result = "s" & 1.0f;5
+error1
+023
+val result = "s" & 1.0;5
+error1
+024
+val result = "s" & true;5
+error1
+023
+val result = "s" & "s";5
+error1
+025
+val result = "s" & (1,2);5
+error1
+023
+val result = "s" & [1];5
+error1
+023
+val result = (1,2) & 1;5
+error1
+026
+val result = (1,2) & 1.0f;5
+error1
+025
+val result = (1,2) & 1.0;5
+error1
+026
+val result = (1,2) & true;5
+error1
+025
+val result = (1,2) & "s";5
+error1
+027
+val result = (1,2) & (1,2);5
+error1
+025
+val result = (1,2) & [1];5
+error1
+021
+val result = [1] & 1;5
+error1
+024
+val result = [1] & 1.0f;5
+error1
+023
+val result = [1] & 1.0;5
+error1
+024
+val result = [1] & true;5
+error1
+023
+val result = [1] & "s";5
+error1
+025
+val result = [1] & (1,2);5
+error1
+023
+val result = [1] & [1];5
+error1
+020
+val result = 1 >> 1;2
+ok1
+16
+result10
+["Int",[]]1
+01
+123
+val result = 1 >> 1.0f;5
+error1
+022
+val result = 1 >> 1.0;5
+error1
+023
+val result = 1 >> true;5
+error1
+022
+val result = 1 >> "s";5
+error1
+024
+val result = 1 >> (1,2);5
+error1
+022
+val result = 1 >> [1];5
+error1
+023
+val result = 1.0f >> 1;5
+error1
+026
+val result = 1.0f >> 1.0f;5
+error1
+025
+val result = 1.0f >> 1.0;5
+error1
+026
+val result = 1.0f >> true;5
+error1
+025
+val result = 1.0f >> "s";5
+error1
+027
+val result = 1.0f >> (1,2);5
+error1
+025
+val result = 1.0f >> [1];5
+error1
+022
+val result = 1.0 >> 1;5
+error1
+025
+val result = 1.0 >> 1.0f;5
+error1
+024
+val result = 1.0 >> 1.0;5
+error1
+025
+val result = 1.0 >> true;5
+error1
+024
+val result = 1.0 >> "s";5
+error1
+026
+val result = 1.0 >> (1,2);5
+error1
+024
+val result = 1.0 >> [1];5
+error1
+023
+val result = true >> 1;5
+error1
+026
+val result = true >> 1.0f;5
+error1
+025
+val result = true >> 1.0;5
+error1
+026
+val result = true >> true;5
+error1
+025
+val result = true >> "s";5
+error1
+027
+val result = true >> (1,2);5
+error1
+025
+val result = true >> [1];5
+error1
+022
+val result = "s" >> 1;5
+error1
+025
+val result = "s" >> 1.0f;5
+error1
+024
+val result = "s" >> 1.0;5
+error1
+025
+val result = "s" >> true;5
+error1
+024
+val result = "s" >> "s";5
+error1
+026
+val result = "s" >> (1,2);5
+error1
+024
+val result = "s" >> [1];5
+error1
+024
+val result = (1,2) >> 1;5
+error1
+027
+val result = (1,2) >> 1.0f;5
+error1
+026
+val result = (1,2) >> 1.0;5
+error1
+027
+val result = (1,2) >> true;5
+error1
+026
+val result = (1,2) >> "s";5
+error1
+028
+val result = (1,2) >> (1,2);5
+error1
+026
+val result = (1,2) >> [1];5
+error1
+022
+val result = [1] >> 1;5
+error1
+025
+val result = [1] >> 1.0f;5
+error1
+024
+val result = [1] >> 1.0;5
+error1
+025
+val result = [1] >> true;5
+error1
+024
+val result = [1] >> "s";5
+error1
+026
+val result = [1] >> (1,2);5
+error1
+024
+val result = [1] >> [1];5
+error1
+020
+val result = 1 |> 1;5
+error1
+023
+val result = 1 |> 1.0f;5
+error1
+022
+val result = 1 |> 1.0;5
+error1
+023
+val result = 1 |> true;5
+error1
+022
+val result = 1 |> "s";5
+error1
+024
+val result = 1 |> (1,2);5
+error1
+022
+val result = 1 |> [1];5
+error1
+023
+val result = 1.0f |> 1;5
+error1
+026
+val result = 1.0f |> 1.0f;5
+error1
+025
+val result = 1.0f |> 1.0;5
+error1
+026
+val result = 1.0f |> true;5
+error1
+025
+val result = 1.0f |> "s";5
+error1
+027
+val result = 1.0f |> (1,2);5
+error1
+025
+val result = 1.0f |> [1];5
+error1
+022
+val result = 1.0 |> 1;5
+error1
+025
+val result = 1.0 |> 1.0f;5
+error1
+024
+val result = 1.0 |> 1.0;5
+error1
+025
+val result = 1.0 |> true;5
+error1
+024
+val result = 1.0 |> "s";5
+error1
+026
+val result = 1.0 |> (1,2);5
+error1
+024
+val result = 1.0 |> [1];5
+error1
+023
+val result = true |> 1;5
+error1
+026
+val result = true |> 1.0f;5
+error1
+025
+val result = true |> 1.0;5
+error1
+026
+val result = true |> true;5
+error1
+025
+val result = true |> "s";5
+error1
+027
+val result = true |> (1,2);5
+error1
+025
+val result = true |> [1];5
+error1
+022
+val result = "s" |> 1;5
+error1
+025
+val result = "s" |> 1.0f;5
+error1
+024
+val result = "s" |> 1.0;5
+error1
+025
+val result = "s" |> true;5
+error1
+024
+val result = "s" |> "s";5
+error1
+026
+val result = "s" |> (1,2);5
+error1
+024
+val result = "s" |> [1];5
+error1
+024
+val result = (1,2) |> 1;5
+error1
+027
+val result = (1,2) |> 1.0f;5
+error1
+026
+val result = (1,2) |> 1.0;5
+error1
+027
+val result = (1,2) |> true;5
+error1
+026
+val result = (1,2) |> "s";5
+error1
+028
+val result = (1,2) |> (1,2);5
+error1
+026
+val result = (1,2) |> [1];5
+error1
+022
+val result = [1] |> 1;5
+error1
+025
+val result = [1] |> 1.0f;5
+error1
+024
+val result = [1] |> 1.0;5
+error1
+025
+val result = [1] |> true;5
+error1
+024
+val result = [1] |> "s";5
+error1
+026
+val result = [1] |> (1,2);5
+error1
+024
+val result = [1] |> [1];5
+error1
+0

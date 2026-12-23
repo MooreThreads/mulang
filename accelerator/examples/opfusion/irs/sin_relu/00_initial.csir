@@ -1,0 +1,86 @@
+module {
+  cir.graph @wave {
+    %x = cir.input : tensor<?xf32>
+    %ot = cir.sinf %x : tensor<?xf32>
+    cir.output %ot
+  }
+  sir.schedule @wave_musa for @wave {
+    sir.target musa
+    sir.exec elementwise
+    %i = sir.axis cir(%ot) {dim = 0} : !sir.axis
+    %inner, %tile = sir.split %i {size = 128} : !sir.axis, !sir.axis
+    %n = sir.extent %i : index
+    %requested_grid = sir.extent %tile : index
+    %base = sir.layout %n {strides = [1]} : !sir.layout
+    %tiled = sir.tile_layout %base, %inner, %tile : !sir.layout
+    %x_buf = sir.input cir(%x), %base {space = global} : !sir.buffer
+    %xt = sir.view %x_buf, %tiled : !sir.view
+    sir.cache_read %xt {space = register}
+    %ot_buf = sir.output %base {space = global} : !sir.buffer
+    %ot_view = sir.view %ot_buf, %tiled : !sir.view
+    sir.writeback cir(%ot), %ot_view
+  }
+  cir.graph @positive {
+    %x = cir.input : tensor<?xf32>
+    %v14 = cir.constant 0.0 : tensor<?xf32>
+    %v15 = cir.cmp gt, %x, %v14 : bool
+    %ot = cir.if %v15 : tensor<?xf32> {
+      cir.yield %x
+    } else {
+      %v17 = cir.constant 0.0 : tensor<?xf32>
+      cir.yield %v17
+    }
+    cir.output %ot
+  }
+  sir.schedule @positive_musa for @positive {
+    sir.target musa
+    sir.exec elementwise
+    %i = sir.axis cir(%ot) {dim = 0} : !sir.axis
+    %inner, %tile = sir.split %i {size = 128} : !sir.axis, !sir.axis
+    %n = sir.extent %i : index
+    %requested_grid = sir.extent %tile : index
+    %base = sir.layout %n {strides = [1]} : !sir.layout
+    %tiled = sir.tile_layout %base, %inner, %tile : !sir.layout
+    %x_buf = sir.input cir(%x), %base {space = global} : !sir.buffer
+    %xt = sir.view %x_buf, %tiled : !sir.view
+    sir.cache_read %xt {space = register}
+    %ot_buf = sir.output %base {space = global} : !sir.buffer
+    %ot_view = sir.view %ot_buf, %tiled : !sir.view
+    sir.writeback cir(%ot), %ot_view
+  }
+  cir.graph @manual_sin_relu {
+    %x = cir.input : tensor<?xf32>
+    %temp = cir.sinf %x : tensor<?xf32>
+    %v31 = cir.constant 0.0 : tensor<?xf32>
+    %v32 = cir.cmp gt, %temp, %v31 : bool
+    %ot = cir.if %v32 : tensor<?xf32> {
+      cir.yield %temp
+    } else {
+      %v34 = cir.constant 0.0 : tensor<?xf32>
+      cir.yield %v34
+    }
+    cir.output %ot
+  }
+  sir.schedule @manual_sin_relu_musa for @manual_sin_relu {
+    sir.target musa
+    sir.exec elementwise
+    %i = sir.axis cir(%ot) {dim = 0} : !sir.axis
+    %inner, %tile = sir.split %i {size = 128} : !sir.axis, !sir.axis
+    %n = sir.extent %i : index
+    %requested_grid = sir.extent %tile : index
+    %base = sir.layout %n {strides = [1]} : !sir.layout
+    %tiled = sir.tile_layout %base, %inner, %tile : !sir.layout
+    %x_buf = sir.input cir(%x), %base {space = global} : !sir.buffer
+    %xt = sir.view %x_buf, %tiled : !sir.view
+    sir.cache_read %xt {space = register}
+    %ot_buf = sir.output %base {space = global} : !sir.buffer
+    %ot_view = sir.view %ot_buf, %tiled : !sir.view
+    sir.writeback cir(%ot), %ot_view
+  }
+  sir.fusion @fused_sin_relu producer @wave consumer @positive used true {
+    sir.target musa
+    sir.kind elementwise
+    sir.intermediate register
+    sir.used true
+  }
+}

@@ -1,0 +1,380 @@
+81
+record Box[N : Int] { value : Int } val a : Box[2] = Box[2](42); val n = a.value;2
+ok1
+21
+a33
+["Record",["Box",["ConstInt",2]]]1
+01
+11
+n10
+["Int",[]]1
+01
+185
+record Box[N : Int] { value : Int } val a : Box[-2] = Box[0-02](42); val n = a.value;2
+ok1
+21
+a34
+["Record",["Box",["ConstInt",-2]]]1
+01
+11
+n10
+["Int",[]]1
+01
+151
+record Box[N : Int] {} val a : Box[0] = Box[0-0]();2
+ok1
+11
+a33
+["Record",["Box",["ConstInt",0]]]1
+01
+1124
+record Box[T,N : Int] { var value : T } val a = Box[Int,2](42); a.value = 7; match a { case Box { value } => print(value); }2
+ok1
+21
+a44
+["Record",["Box",["Int",[]],["ConstInt",2]]]1
+01
+15
+value10
+["Int",[]]1
+01
+1129
+record Box[N : Int] { value : Int } record Outer[N : Int] { inner : Box[N] } val a = Outer[3](Box[3](42)); val n = a.inner.value;2
+ok1
+21
+a35
+["Record",["Outer",["ConstInt",3]]]1
+01
+11
+n10
+["Int",[]]1
+01
+1100
+record Box[N : Int] { value : Int } type Wrapped[N : Int] = Box[N]; val a : Wrapped[3] = Box[3](42);2
+ok1
+11
+a33
+["Record",["Box",["ConstInt",3]]]1
+01
+149
+type Alias[N : Int] = Int; val a : Alias[3] = 42;2
+ok1
+11
+a10
+["Int",[]]1
+01
+153
+type Alias[T,N : Int] = T; val a : Alias[Int,3] = 42;2
+ok1
+11
+a10
+["Int",[]]1
+01
+165
+type A[N : Int] = Int; type B[M : Int] = A[M]; val a : B[4] = 42;2
+ok1
+11
+a10
+["Int",[]]1
+01
+1164
+data Choice[T,N : Int] = None | Some { value : T }; val a : Choice[Int,2] = Some[Int,2](42); match a { case None => print(0); case Some { value } => print(value); }2
+ok1
+21
+a48
+["Variant",["Choice",["Int",[]],["ConstInt",2]]]1
+01
+15
+value10
+["Int",[]]1
+01
+182
+data Choice[N : Int] = Some { value : Int }; val ctor = Some[2]; val a = ctor(42);2
+ok1
+21
+a37
+["Variant",["Choice",["ConstInt",2]]]1
+01
+14
+ctor59
+["Func",[["Int",[]],["Variant",["Choice",["ConstInt",2]]]]]1
+01
+1117
+data Choice[N : Int] = Both { a : Int, b : Bool }; val ctor = Both[2]; val partial = ctor(42); val x = partial(true);2
+ok1
+34
+ctor71
+["Func",[["Int",[]],["Bool",[]],["Variant",["Choice",["ConstInt",2]]]]]1
+01
+17
+partial60
+["Func",[["Bool",[]],["Variant",["Choice",["ConstInt",2]]]]]1
+01
+11
+x37
+["Variant",["Choice",["ConstInt",2]]]1
+01
+164
+data Choice[N : Int] = Empty {}; val a : Choice[2] = Empty[2]();2
+ok1
+11
+a37
+["Variant",["Choice",["ConstInt",2]]]1
+01
+174
+def id[N : Int](x : Int) : Int { return x; } val f = id[2]; val a = f(42);2
+ok1
+21
+a10
+["Int",[]]1
+01
+11
+f32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+167
+def id[T,N : Int](x : T) : T { return x; } val a = id[Int,0-2](42);2
+ok1
+11
+a10
+["Int",[]]1
+01
+1113
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[2](Box[2](42));2
+ok1
+11
+a33
+["Record",["Box",["ConstInt",2]]]1
+01
+1104
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) { return x; } val a = id[2](Box[2](42));2
+ok1
+11
+a33
+["Record",["Box",["ConstInt",2]]]1
+01
+197
+def apply[T,N : Int](f : T -> T, x : T) : T { return f(x); } val a = apply[Int,2]($x => x+1, 41);2
+ok1
+11
+a10
+["Int",[]]1
+01
+1138
+record Box[N : Int] { value : Int } implement Box[M : Int] { def get(self : Self) : Int { return self.value; } } val n = Box[2](42).get();2
+ok1
+11
+n10
+["Int",[]]1
+01
+1140
+record Box[N : Int] { value : Int } implement Box[M : Int] { def get(self : Box[M]) : Int { return self.value; } } val n = Box[2](42).get();2
+ok1
+11
+n10
+["Int",[]]1
+01
+1163
+record Box[N : Int] { value : Int } implement Box[M : Int] { def same(self : Self, other : Box[M]) : Box[M] { return other; } } val a = Box[2](42).same(Box[2](7));2
+ok1
+11
+a33
+["Record",["Box",["ConstInt",2]]]1
+01
+1232
+trait Read[N : Int] { def read(self : Self) : Int; } record Box[N : Int] { value : Int } implement Read[M : Int] for Box[M : Int] { def read(self : Self) : Int { return self.value; } } val a : Read[2] = Box[2](42); val n = a.read();2
+ok1
+21
+a33
+["Trait",["Read",["ConstInt",2]]]1
+01
+11
+n10
+["Int",[]]1
+01
+1278
+trait Read[N : Int] { def read(self : Self) : Int; } data Choice[N : Int] = Some { value : Int }; implement Read[M : Int] for Choice[M : Int] { def read(self : Self) : Int { match self { case Some { value } => return value; } } } val a : Read[2] = Some[2](42); val n = a.read();2
+ok1
+21
+a33
+["Trait",["Read",["ConstInt",2]]]1
+01
+11
+n10
+["Int",[]]1
+01
+1130
+record Box[N : Int] { value : Int } implement Box[N : Int] { def f(self : Self) : Int { val a : Box[N] = self; return a.value; } }2
+ok1
+040
+record Box[N : Int] {} var a : Box[1,2];2
+ok1
+11
+a48
+["Record",["Box",["ConstInt",1],["ConstInt",2]]]1
+11
+040
+record Box[N : Int] {} var a : Box[Int];2
+ok1
+11
+a29
+["Record",["Box",["Int",[]]]]1
+11
+074
+val n = 2; def id[N : Int](x : Int) : Int { return x; } val a = id[n](42);2
+ok1
+21
+a10
+["Int",[]]1
+01
+11
+n10
+["Int",[]]1
+01
+1274
+record Box[N : Int] { value : Int } trait Echo[N : Int] { def echo(self : Self, other : Box[N]) : Box[N]; } implement Echo[M : Int] for Box[M : Int] { def echo(self : Self, other : Box[M]) : Box[M] { return other; } } val a : Echo[2] = Box[2](42); val b = a.echo(Box[2](7));2
+ok1
+21
+a33
+["Trait",["Echo",["ConstInt",2]]]1
+01
+11
+b33
+["Record",["Box",["ConstInt",2]]]1
+01
+194
+record Box[N : Int] { value : Int } def id[T](x : T) : T { return x; } val a = id(Box[2](42));2
+ok1
+11
+a33
+["Record",["Box",["ConstInt",2]]]1
+01
+1113
+record Box[T,N : Int] { value : T } def get[T](x : Box[T,2]) : T { return x.value; } val a = get(Box[Int,2](42));2
+ok1
+11
+a10
+["Int",[]]1
+01
+187
+type Alias[N : Int] = Int; def id[T](x : T) : T { return x; } val a = id[Alias[2]](42);2
+ok1
+11
+a10
+["Int",[]]1
+01
+133
+record Box[N : Int] { value : N }5
+error1
+040
+record Box[N : Int] { value : Array[N] }5
+error1
+052
+record Box[N : Int] { value : Int } val a = Box(42);5
+error1
+057
+record Box[N : Int] { value : Int } val a = Box[Int](42);5
+error1
+057
+record Box[N : Int] { value : Int } val a = Box[2,3](42);5
+error1
+064
+record Box[N : Int] { value : Int } val a : Box[3] = Box[2](42);5
+error1
+047
+record Box[T] { value : T } val a = Box[2](42);5
+error1
+024
+record Box[N : Int,N] {}5
+error1
+054
+record Box[N : Int] {} type Alias[N : Int] = Box[(N)];5
+error1
+058
+record Box[N : Int] {} type Alias[N : Int] = Box[Unknown];5
+error1
+051
+type Alias[N : Int] = Int; val a : Alias[Int] = 42;5
+error1
+046
+type Alias[N : Int] = Int; val a : Alias = 42;5
+error1
+051
+type Alias[N : Int] = Int; val a : Alias[1,2] = 42;5
+error1
+062
+data Choice[N : Int] = Some { value : Int }; val a = Some(42);5
+error1
+058
+data Choice[N : Int] = Some { value : Int }; val f = Some;5
+error1
+067
+data Choice[N : Int] = Some { value : Int }; val a = Some[Int](42);5
+error1
+077
+data Choice[N : Int] = Some { value : Int }; val a : Choice[2] = Some[3](42);5
+error1
+060
+def id[N : Int](x : Int) : Int { return x; } val a = id(42);5
+error1
+065
+def id[N : Int](x : Int) : Int { return x; } val a = id[Int](42);5
+error1
+043
+def id[N : Int](x : N) : Int { return 42; }5
+error1
+042
+def id[N : Int](x : Int) : N { return x; }5
+error1
+046
+def id[N : Int,N](x : Int) : Int { return x; }5
+error1
+065
+def id[N : Int](x : Int) : Int { return x; } val a = id[1,2](42);5
+error1
+065
+def id[N : Int](x : Int) : Int { return x; } val a = id[1+1](42);5
+error1
+064
+def id[N : Int](x : Int) : Int { return x; } val a = id[-2](42);5
+error1
+066
+record Box[N : Int] { value : Int } val n = 2; val a = Box[n](42);5
+error1
+0113
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[3](Box[2](42));5
+error1
+0157
+record Box[N : Int] { value : Int } implement Box[N : Int] { def same(self : Self, other : Box[N]) : Int { return 1; } } val n = Box[2](42).same(Box[3](42));5
+error1
+0214
+trait Read[N : Int] { def read(self : Self) : Int; } record Box[N : Int] { value : Int } implement Read[M : Int] for Box[M : Int] { def read(self : Self) : Int { return self.value; } } val a : Read[3] = Box[2](42);5
+error1
+059
+trait Read[N : Int] { def read(self : Self, x : N) : Int; }5
+error1
+071
+trait Read[N : Int] { def read(self : Self) : Int; } var a : Read[Int];5
+error1
+0222
+record Box[N : Int] { value : Int } trait Read { def read(self : Self) : Int; } implement Read for Box[N : Int] { def read(self : Self) : Int { return self.value; } } extern def make() : Box[String]; val a : Read = make();5
+error1
+0205
+record Box[T] { value : Int } trait Read { def read(self : Self) : Int; } implement Read for Box[T] { def read(self : Self) : Int { return self.value; } } extern def make() : Box[2]; val a : Read = make();5
+error1
+098
+type Alias[N : Int] = Int; def id[T](x : T) : T { return x; } val n = 2; val a = id[Alias[n]](42);5
+error1
+0113
+record Box[T,N : Int] { value : T } def get[T](x : Box[T,2]) : T { return x.value; } val a = get(Box[Int,3](42));5
+error1
+0124
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val n = 2; val a = id[n](Box[2](42));5
+error1
+060
+def id[T](x : T) : T { return x; } val a = id[Array[2]](42);5
+error1
+064
+def id[T](x : T) : T { return x; } val a = id[Tuple[Int,2]](42);5
+error1
+0

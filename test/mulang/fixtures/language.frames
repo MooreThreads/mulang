@@ -1,0 +1,2695 @@
+21
+VM backend executes/12
+vm17
+print(1 + 2 * 3);2
+7
+19
+Division compiles/310
+vm-compile20
+print((10 - 2) / 4);0
+17
+Modulo executes/42
+vm13
+print(7 % 3);2
+1
+17
+Modulo compiles/510
+vm-compile13
+print(7 % 3);0
+27
+Bitwise operators execute/62
+vm84
+
+print(6 & 3);
+print(6 | 3);
+print(6 ^ 3);
+print(~6);
+print(6 << 1);
+print(6 >> 1);
+14
+2
+7
+5
+-7
+12
+3
+27
+Bitwise operators compile/710
+vm-compile84
+
+print(6 & 3);
+print(6 | 3);
+print(6 ^ 3);
+print(~6);
+print(6 << 1);
+print(6 >> 1);
+0
+28
+VM modulo binding executes/82
+vm24
+var x = 7 % 3; print(x);2
+1
+25
+Write vm bytecode file/1010
+vm-compile17
+print(1 + 2 * 3);0
+50
+Write vm bytecode with globals and control flow/1110
+vm-compile95
+
+var a : Int = 0;
+while (a < 3) {
+    print(a);
+    a = a + 1;
+}
+if (a == 3) {
+    print(a);
+}
+0
+39
+Write vm bytecode with function call/1210
+vm-compile74
+
+def add(a : Int, b : Int) : Int {
+    return a + b;
+}
+
+print(add(3, 4));
+0
+33
+Write vm bytecode with closure/1310
+vm-compile142
+
+def make_adder(a : Int) : Int -> Int {
+    def add(b : Int) : Int {
+        return a + b;
+    }
+
+    return add;
+}
+
+print(make_adder(1)(2));
+0
+32
+Write vm bytecode with lambda/1410
+vm-compile62
+
+var make = $x : Int => $y : Int => x + y;
+print(make(1)(2));
+0
+32
+Write vm bytecode with record/1510
+vm-compile99
+
+record Point {
+    x : Int,
+    y : Int
+}
+
+var p : Point = Point(x = 1, y = 2);
+print(p.x + p.y);
+0
+37
+Write vm bytecode with klass kinds/1610
+vm-compile158
+
+record Point {
+    x : Int
+}
+
+data Maybe =
+    Nothing
+  | Just { value : Int };
+
+var p : Point = Point(x = 1);
+var m : Maybe = Just(value = 2);
+print(p.x);
+0
+31
+Write vm bytecode with array/1710
+vm-compile84
+
+var a : Array[Int] = new Array[Int](3, 0);
+a[0] = 7;
+a[1] = a[0] + 5;
+print(a[1]);
+0
+19
+If else executes/182
+vm43
+if (1 < 2) { print(0); } else { print(1); }2
+0
+19
+If else compiles/1910
+vm-compile43
+if (1 < 2) { print(0); } else { print(1); }0
+27
+Var declarations execute/202
+vm47
+var a : Int = 1; var b : Int = 2; print(a + b);2
+3
+27
+Var declarations compile/2110
+vm-compile47
+var a : Int = 1; var b : Int = 2; print(a + b);0
+23
+Float values execute/222
+vm57
+var a : Float = 1.5f; var b : Float = 2.0f; print(a + b);4
+3.5
+24
+Double values execute/232
+vm37
+var a : Double = 3.0; print(a / 2.0);4
+1.5
+39
+Explicit numeric conversion executes/242
+vm46
+var a : Double = cvtDouble(1); print(a + 0.5);4
+1.5
+38
+Explicit numeric narrowing executes/252
+vm36
+var a : Int = cvtInt(3.9); print(a);2
+3
+23
+Unary minus executes/262
+vm101
+var a : Int = -1; var b : Float = -2.5f; var c : Double = -(3.0 + 0.5); print(a); print(b); print(c);13
+-1
+-2.5
+-3.5
+23
+Unary minus compiles/2710
+vm-compile27
+print(-1); print(-(2 + 3));0
+43
+Unary minus rejects non-numeric operands/2810
+type-error13
+print(-true);0
+39
+Implicit numeric conversion rejected/2910
+type-error19
+var a : Double = 1;0
+39
+Mixed numeric operand types rejected/3010
+type-error15
+print(1 + 2.0);0
+31
+Comparison operators execute/312
+vm161
+
+print(1 <= 1);
+print(2 > 1);
+print(2 >= 3);
+print(1 != 2);
+print(1.5f <= 2.0f);
+print(2.5f > 1.0f);
+print(3.0 >= 3.0);
+print("a" != "b");
+print(true != false);
+46
+true
+true
+false
+true
+true
+true
+true
+true
+true
+46
+Comparison operators emit direct VM opcodes/3310
+vm-compile58
+print(1 <= 2); print(2 > 1); print(2 >= 2); print(1 != 2);0
+24
+Bool literals execute/342
+vm91
+var ok : Bool = true; var no : Bool = false; if (ok == no) { print(1); } else { print(0); }2
+0
+24
+Bool literals compile/3510
+vm-compile47
+var ok : Bool = true; if (ok) { print(false); }0
+32
+Builtin Bool example executes/362
+vm153
+
+var a:Bool = true;
+var b:Bool = false;
+
+def foo():Unit {
+    if (a) {
+        return unit;
+    }
+    else {
+        return unit;
+    }
+}
+
+print(foo());
+5
+unit
+33
+Bool logic respects precedence/372
+vm111
+
+if (true or false and false) { print(1); } else { print(0); }
+if (not 1 < 2) { print(1); } else { print(0); }
+4
+1
+0
+28
+Bool logic short-circuits/382
+vm121
+
+if (false and (1 / 0 == 0)) { print(1); } else { print(0); }
+if (true or (1 / 0 == 0)) { print(1); } else { print(0); }
+4
+0
+1
+22
+Bool logic compiles/3910
+vm-compile48
+
+if (not false and true or false) { print(1); }
+0
+39
+Bool logic rejects non-bool operands/4010
+type-error21
+
+var a = true and 1;
+0
+23
+Type aliases execute/412
+vm239
+
+type Act = Int -> Int;
+type CNum = Act -> Int -> Int;
+
+var zero = $var f : Act => $var x : Int => x;
+var inc = $var x : Int => x + 1;
+var succ = $var num : CNum => $var f : Act => $var x : Int => f(num(f)(x));
+
+print(succ(zero)(inc)(0));
+2
+1
+38
+Type aliases persist in runtime env/422
+vm80
+
+type Act = Int -> Int;
+
+
+var inc : Act = $var x : Int => x + 1;
+print(inc(2));
+2
+3
+44
+Church example with type aliases executes/432
+vm507
+
+type Act = Int->Int;
+type CNum = Act->Int->Int;
+
+var zero = $var f:Act => $var x :Int => x;
+var inc = $var x : Int => x + 1;
+var succ = $var num:CNum => $var f:Act => $var x:Int => f(num(f)(x));
+var one = succ(zero);
+var two = succ(one);
+var three = succ(two);
+var add = $var m : CNum => $var n: CNum => $var f : Act => $var x:Int => m(f)(n(f)(x));
+
+var five = add(three)(two);
+var mul = $var m:CNum => $var n:CNum => $var f:Act => $var x:Int => m(n(f))(x);
+
+var ten = mul(two)(five);
+
+print(ten(inc)(0));
+3
+10
+31
+Generic type aliases execute/442
+vm101
+
+type Id[T] = T -> T;
+type IntId = Id[Int];
+
+var inc : IntId = $var x : Int => x + 1;
+print(inc(2));
+2
+3
+46
+Generic type aliases persist in runtime env/452
+vm102
+
+type Id[T] = T -> T;
+type IntId = Id[Int];
+
+
+var inc : IntId = $var x : Int => x + 1;
+print(inc(3));
+2
+4
+56
+Nested alias arguments resolve substituted type names/462
+vm246
+
+type Identity[T] = T;
+type Values[T] = Array[Identity[T]];
+type Grid[T] = Values[Values[T]];
+type Transform[A,B] = A -> B;
+type Endo[T] = Transform[T,T];
+val grid : Grid[Int] = [[40,41]];
+val inc : Endo[Int] = $x => x+1;
+print(inc(grid[0][1]));
+3
+42
+34
+Generic church example executes/482
+vm540
+
+type Act[T] = T->T;
+type F = Act[Int];
+type CNum = Act[F];
+
+var zero = $var f:F => $var x :Int => x;
+var inc:F = $var x : Int => x + 1;
+var succ:CNum->CNum = $var num:CNum => $var f:F => $var x:Int => f(num(f)(x));
+var one = succ(zero);
+var two = succ(one);
+var three = succ(two);
+var add:CNum->CNum->CNum = $var m : CNum => $var n: CNum => $var f : F => $var x:Int => m(f)(n(f)(x));
+
+var five = add(three)(two);
+var mul = $var m:CNum => $var n:CNum => $var f:F => $var x:Int => m(n(f))(x);
+
+var ten = mul(two)(five);
+
+print(ten(inc)(0));
+3
+10
+28
+Generic functions execute/492
+vm130
+
+def add[T, U](var a : T, var b : U) : T {
+    return a + b;
+}
+
+print(add[Int, Int](1, 2));
+print(add[String, String]("a", "b"));
+5
+3
+ab
+28
+Generic functions compile/5010
+vm-compile92
+
+def add[T, U](var a : T, var b : U) : T {
+    return a + b;
+}
+
+print(add[Int, Int](1, 2));
+0
+56
+Generic functions infer return type per instantiation/512
+vm139
+
+def add[T](a : T, b : T) {
+    return a + b;
+}
+
+var x : Int = add[Int](1, 2);
+var y : String = add[String]("a", "b");
+print(x);
+print(y);
+5
+3
+ab
+46
+Generic function calls infer type arguments/522
+vm71
+
+def id[T](x : T) : T {
+    return x;
+}
+
+print(id(1));
+print(id("a"));
+4
+1
+a
+52
+Generic partial application infers type arguments/532
+vm99
+
+def add[T](a : T, b : T) : T {
+    return a + b;
+}
+
+var inc : Int -> Int = add(1);
+print(inc(2));
+2
+3
+61
+Generic function calls bidirectionally infer lambda params/542
+vm142
+
+def applyTwice[T](f : T -> T, x : T) : T {
+    return f(f(x));
+}
+
+print(applyTwice($x => x + 1, 1));
+print(applyTwice($s => s + "!", "mu"));
+7
+3
+mu!!
+59
+Generic function calls reject uninferable type arguments/5510
+type-error62
+
+def keep[T, U](x : T) : T {
+    return x;
+}
+
+print(keep(1));
+0
+49
+Instantiated generic functions are first-class/562
+vm250
+
+def id[T](x : T) : T {
+    return x;
+}
+
+def applyInt(f : Int -> Int, x : Int) : Int {
+    return f(x);
+}
+
+def makeId() : Int -> Int {
+    return id[Int];
+}
+
+var f : Int -> Int = id[Int];
+print(f(1));
+print(applyInt(id[Int], 2));
+print(makeId()(3));
+6
+1
+2
+3
+45
+Bare generic functions are not first-class/5710
+type-error53
+
+def id[T](x : T) : T {
+    return x;
+}
+
+var f = id;
+0
+39
+Generic functions are top-level only/5810
+type-error68
+
+def outer() {
+    def id[T](x : T) : T {
+        return x;
+    }
+}
+0
+34
+Type aliases are top-level only/5910
+type-error42
+
+def outer() {
+    type Id[T] = T -> T;
+}
+0
+29
+Records are top-level only/6010
+type-error59
+
+if (true) {
+    record Box[T] {
+        value : T
+    }
+}
+0
+63
+Trait signatures retain implementation const and pack scopes/942
+vm780
+
+record Box[N : Int] { value : Int }
+trait Read[N : Int] {
+    def read(self : Self) : Int;
+    def echo(self : Self, other : Box[N]) : Box[N];
+}
+implement Read[M : Int] for Box[M : Int] {
+    def read(self : Self) : Int { return self.value; }
+    def echo(self : Self, other : Box[M]) : Box[M] { return other; }
+}
+val reader : Read[2] = Box[2](42);
+print(reader.read());
+print(reader.echo(Box[2](7)).value);
+
+record Buffer[Shape : Int...] { value : Int }
+trait Echo[Dims : Int...] {
+    def echo(self : Self, other : Buffer[Dims...]) : Buffer[Dims...];
+}
+implement Echo[Axes...] for Buffer[Axes : Int...] {
+    def echo(self : Self, other : Buffer[Axes...]) : Buffer[Axes...] { return other; }
+}
+val tensor : Echo[2,3] = Buffer[2,3](1);
+print(tensor.echo(Buffer[2,3](9)).value);
+7
+42
+7
+9
+32
+Const generic records execute/962
+vm160
+
+record Buffer[T, Shape : Int...] {
+    data : Array[T]
+}
+
+var tensor : Buffer[Int, 4, 4, 4] = Buffer[Int, 4, 4, 4](new Array[Int](64));
+print(tensor.data[0]);
+2
+0
+34
+Const generic functions execute/972
+vm308
+
+record Matrix[T, M : Int, N : Int] {
+    data : Array[T]
+}
+
+def idMatrix[T, M : Int, N : Int](value : Matrix[T, M, N]) : Matrix[T, M, N] {
+    return value;
+}
+
+var a : Matrix[Float, 4, 8] = Matrix[Float, 4, 8](new Array[Float](32));
+var b : Matrix[Float, 4, 8] = idMatrix[Float, 4, 8](a);
+print(b.data[0]);
+4
+0.0
+34
+Const generic functions compile/9810
+vm-compile266
+
+record Matrix[T, M : Int, N : Int] {
+    data : Array[T]
+}
+
+def idMatrix[T, M : Int, N : Int](value : Matrix[T, M, N]) : Matrix[T, M, N] {
+    return value;
+}
+
+var a : Matrix[Int, 2, 3] = Matrix[Int, 2, 3](new Array[Int](6));
+print(idMatrix[Int, 2, 3](a).data[0]);
+0
+46
+Const generic records require explicit args/9910
+type-error101
+
+record Matrix[T, M : Int, N : Int] {
+    data : Array[T]
+}
+
+var a = Matrix[Int](new Array[Int](1));
+0
+27
+String literal executes/1002
+vm33
+var c = "hello, world"; print(c);13
+hello, world
+33
+String concatenation executes/1012
+vm27
+print("hello, " + "world");13
+hello, world
+33
+String concatenation compiles/10210
+vm-compile17
+print("a" + "b");0
+38
+String percent formatting executes/1032
+vm54
+print("move plate %d from %s to %s." % (1, "A", "C"));26
+move plate 1 from A to C.
+57
+String percent formatting supports one-element tuples/1042
+vm27
+print("value = %d" % (1,));10
+value = 1
+38
+VM string percent binding executes/1052
+vm65
+var s = "move plate %d from %s to %s." % (1, "A", "C"); print(s);26
+move plate 1 from A to C.
+25
+Unit literal executes/1062
+vm12
+print(unit);5
+unit
+25
+Typed string executes/1072
+vm35
+var c : String = "hello"; print(c);6
+hello
+26
+Int inference executes/1082
+vm20
+var a = 1; print(a);2
+1
+28
+Val declaration executes/1092
+vm20
+val d = 1; print(d);2
+1
+71
+Typed var declaration without initializer executes after assignment/1102
+vm29
+var a : Int; a = 3; print(a);2
+3
+35
+Uninitialized var read rejected/11110
+type-error22
+var a : Int; print(a);0
+35
+If both branches initialize var/1122
+vm59
+var a : Int; if (true) { a = 1; } else { a = 2; } print(a);2
+1
+44
+If single branch does not initialize var/11310
+type-error43
+var a : Int; if (true) { a = 1; } print(a);0
+31
+VM backend uses runtime env/1142
+vm26
+var c = "hello";
+print(c);6
+hello
+50
+VM backend preserves uninitialized runtime env/1152
+vm29
+var a : Int;
+a = 8; print(a);2
+8
+30
+Var type mismatch rejected/11610
+type-error20
+var a : Int = 1 < 2;0
+33
+String type mismatch rejected/11710
+type-error19
+var c : String = 1;0
+44
+String concatenation rejects mixed types/11810
+type-error15
+print("a" + 1);0
+36
+Percent rejects invalid operands/11910
+type-error24
+print("value = %d" % 1);0
+25
+Hash comments execute/1202
+vm60
+# first line
+var a : Int = 1; # inline comment
+print(a + 2);2
+3
+18
+While executes/1212
+vm91
+var sum : Int = 0; var i : Int = 0; while (i < 5) { sum = sum + i; i = i + 1; } print(sum);3
+10
+18
+While compiles/12210
+vm-compile79
+var sum : Int = 0; var i : Int = 0; while (i < 5) { sum = sum + i; i = i + 1; }0
+40
+While supports break/continue and +=/1232
+vm174
+
+var sum : Int = 0;
+var i : Int = 0;
+while (i < 8) {
+    i += 1;
+    if (i == 2) {
+        continue;
+    }
+    if (i == 6) {
+        break;
+    }
+    sum += i;
+}
+print(sum);
+3
+13
+22
+For range executes/1242
+vm66
+var sum : Int = 0; for (i in 1:6:2) { sum = sum + i; } print(sum);2
+9
+36
+For range supports negative step/1252
+vm67
+var sum : Int = 0; for (i in 5:0:-2) { sum = sum + i; } print(sum);2
+9
+49
+For range default step executes in VM backend/1262
+vm64
+var sum : Int = 0; for (i in 1:5) { sum = sum + i; } print(sum);3
+10
+59
+For loop dispatches through iter protocol in VM backend/1272
+vm557
+
+record CounterIter {
+    var current : Int,
+    stop : Int
+}
+
+implement CounterIter {
+    def has_next(self : Self) : Bool {
+        return self.current < self.stop;
+    }
+
+    def next(var self : Self) : Int {
+        var value : Int = self.current;
+        self.current = self.current + 1;
+        return value;
+    }
+}
+
+record CounterSeq {
+    stop : Int
+}
+
+implement CounterSeq {
+    def iter(self : Self) : CounterIter {
+        return CounterIter(0, self.stop);
+    }
+}
+
+var sum : Int = 0;
+for (i in CounterSeq(4)) {
+    sum = sum + i;
+}
+print(sum);
+2
+6
+44
+Array iter method executes in VM backend/1292
+vm178
+
+var xs : Array[Int] = new Array[Int](3, 0);
+xs[0] = 4;
+xs[1] = 5;
+xs[2] = 6;
+var it = xs.iter();
+print(it.has_next());
+print(it.next());
+print(it.next());
+print(it.has_next());
+14
+true
+4
+5
+true
+46
+Array length method executes in VM backend/1312
+vm65
+
+var xs : Array[Int] = new Array[Int](3, 0);
+print(xs.length());
+2
+3
+42
+For loop iterates arrays in VM backend/1332
+vm245
+
+var xs : Array[Int] = new Array[Int](4, 0);
+xs[0] = 1;
+xs[1] = 2;
+xs[2] = 3;
+xs[3] = 4;
+var sum : Int = 0;
+for (item in xs) {
+    if (item == 3) {
+        continue;
+    }
+    if (item == 4) {
+        break;
+    }
+    sum += item;
+}
+print(sum);
+2
+3
+54
+For loop iterates List via implement in VM backend/1352
+vm802
+
+data List[T] =
+    Nil
+  | Cons { head : T, tail : List[T] };
+
+record ListIter[T] {
+    var state : List[T]
+}
+
+implement ListIter[T] {
+    def has_next(self : Self) : Bool {
+        match self.state {
+            case Nil => return false;
+            case Cons { head, tail } => return true;
+        }
+    }
+
+    def next(var self : Self) : T {
+        match self.state {
+            case Nil => return self.next();
+            case Cons { head, tail } => {
+                self.state = tail;
+                return head;
+            }
+        }
+    }
+}
+
+implement List[T] {
+    def iter(self : Self) : ListIter[T] {
+        return ListIter[T](self);
+    }
+}
+
+var sum : Int = 0;
+for (item in Cons(head = 1, tail = Cons(head = 2, tail = Cons(head = 3, tail = Nil())))) {
+    sum += item;
+}
+print(sum);
+2
+6
+22
+For range compiles/13710
+vm-compile30
+for (i in 1:6:2) { print(i); }0
+33
+For range requires Int bounds/13810
+type-error32
+for (i in 1.0:5:1) { print(i); }0
+34
+For loop variable is immutable/13910
+type-error29
+for (i in 0:3) { i = i + 1; }0
+38
+For supports break/continue and +=/1402
+vm150
+
+var sum : Int = 0;
+for (i in 0:8) {
+    if (i % 2 == 0) {
+        continue;
+    }
+    if (i == 7) {
+        break;
+    }
+    sum += i;
+}
+print(sum);
+2
+9
+22
+Break is loop-only/14110
+type-error6
+break;0
+25
+Continue is loop-only/14210
+type-error9
+continue;0
+37
+Assignment type mismatch rejected/14310
+type-error27
+var a : Int = 1; a = 1 < 2;0
+29
+Val reassignment rejected/14410
+type-error17
+val d = 1; d = 2;0
+32
+Function definition compiles/14510
+vm-compile58
+def add(var a : Int, b : Int) { a = a + 1; print(a + b); }0
+41
+Adjacent function definitions compile/14610
+vm-compile62
+def start() { print("hello"); } def next() { print("world"); }0
+45
+Function definition does not execute body/1472
+vm42
+def start(var t : Int) { print("hello"); }0
+44
+Default val param rejected on assignment/14810
+type-error54
+def sum(a : Int, b : Int) { a = a + 1; print(a + b); }0
+31
+Var param allows assignment/1492
+vm58
+def add(var a : Int, b : Int) { a = a + 1; print(a + b); }0
+31
+Function call executes body/1502
+vm40
+def start() { print("hello"); } start();6
+hello
+39
+Function without return yields unit/1512
+vm47
+def start() { print("hello"); } print(start());11
+hello
+unit
+38
+Function value assignment executes/1522
+vm104
+def sum(a : Int, b : Int) { return a + b; } var sum_all : Int -> Int -> Int = sum; print(sum_all(3, 4));2
+7
+46
+Nested function can be returned and called/1532
+vm148
+
+def make_func(var a : Int) : Int -> Int {
+    def inc(var b : Int) : Int {
+        return b + 1;
+    }
+
+    return inc;
+}
+
+print(make_func(0)(2));
+2
+3
+39
+Function can be passed as parameter/1542
+vm255
+
+def apply(var func : Int -> Int -> Int, var a : Int, var b : Int) : Int {
+    return func(a)(b);
+}
+
+def make_func(var a : Int) : Int -> Int {
+    def inc(var b : Int) : Int {
+        return b + 1;
+    }
+
+    return inc;
+}
+
+print(apply(make_func, 1, 2));
+2
+3
+27
+Lambda example executes/1552
+vm234
+
+var zero = $var f : Int -> Int => $var x : Int => x;
+var inc = $var x : Int => x + 1;
+var succ = $var num : (Int -> Int) -> Int -> Int => $var f : Int -> Int => $var x : Int => f(num(f)(x));
+var one = succ(zero);
+print(one(inc)(3));
+2
+4
+41
+Lambda free variable capture executes/1562
+vm62
+
+var a : Int = 1;
+var add = $x : Int => a + x;
+print(add(2));
+2
+3
+50
+Typed vars bidirectionally infer lambda params/1572
+vm118
+
+var inc : Int -> Int = $x => x + 1;
+var shout : String -> String = $s => s + "!";
+print(inc(2));
+print(shout("mu"));
+6
+3
+mu!
+56
+Declared returns bidirectionally infer lambda params/1582
+vm78
+
+def makeInc() : Int -> Int {
+    return $x => x + 1;
+}
+
+print(makeInc()(4));
+2
+5
+52
+VM partial application preserves caller bindings/1592
+vm151
+
+def sum(a : Int, b : Int) : Int {
+    return a + b;
+}
+
+var outside : Int = 2;
+var add_one : Int -> Int = sum(1);
+
+
+print(add_one(2));
+print(outside);
+4
+3
+2
+43
+VM backend partial application executes/1602
+vm110
+
+def sum(a : Int, b : Int) : Int {
+    return a + b;
+}
+
+var add_one : Int -> Int = sum(1);
+print(add_one(2));
+2
+3
+55
+VM backend partial application survives runtime env/1612
+vm110
+
+def sum(a : Int, b : Int) : Int {
+    return a + b;
+}
+
+var add_one : Int -> Int = sum(1);
+print(add_one(2));
+2
+3
+50
+VM backend method partial application executes/1622
+vm232
+
+record Box {
+    value : Int
+}
+
+implement Box {
+    def add(self : Self, x : Int, y : Int) : Int {
+        return self.value + x + y;
+    }
+}
+
+var b : Box = Box(1);
+var add_from_box : Int -> Int = b.add(2);
+print(add_from_box(3));
+2
+6
+30
+Operator overload executes/1632
+vm327
+
+record Vec3 {
+    x : Double,
+    y : Double,
+    z : Double
+}
+
+implement Vec3 {
+    operator + (self : Self, other : Self) : Self {
+        return Vec3(self.x + other.x, self.y + other.y, self.z + other.z);
+    }
+}
+
+var a = Vec3(1.0, 2.0, 3.0);
+var b = Vec3(0.5, 0.5, 0.5);
+var c = a + b;
+print(c.x);
+print(c.y);
+print(c.z);
+12
+1.5
+2.5
+3.5
+30
+Operator overload compiles/16410
+vm-compile291
+
+record Vec3 {
+    x : Double,
+    y : Double,
+    z : Double
+}
+
+implement Vec3 {
+    operator + (self : Self, other : Self) : Self {
+        return Vec3(self.x + other.x, self.y + other.y, self.z + other.z);
+    }
+}
+
+var a = Vec3(1.0, 2.0, 3.0);
+var b = Vec3(0.5, 0.5, 0.5);
+var c = a + b;
+0
+38
+Bitwise operator overload executes/1652
+vm333
+
+record Mask {
+    value : Int
+}
+
+implement Mask {
+    operator & (self : Self, other : Self) : Self {
+        return Mask(self.value & other.value);
+    }
+
+    operator ~ (self : Self) : Self {
+        return Mask(~self.value);
+    }
+}
+
+var a = Mask(14);
+var b = Mask(11);
+var c = a & b;
+var d = ~a;
+print(c.value);
+print(d.value);
+7
+10
+-15
+38
+Bitwise operator overload compiles/16610
+vm-compile301
+
+record Mask {
+    value : Int
+}
+
+implement Mask {
+    operator & (self : Self, other : Self) : Self {
+        return Mask(self.value & other.value);
+    }
+
+    operator ~ (self : Self) : Self {
+        return Mask(~self.value);
+    }
+}
+
+var a = Mask(14);
+var b = Mask(11);
+var c = a & b;
+var d = ~a;
+0
+26
+Pipe operator executes/1672
+vm64
+
+def inc(x : Int) : Int {
+    return x + 1;
+}
+
+print(3 |> inc);
+2
+4
+46
+Pipe operator supports partial application/1682
+vm76
+
+def sum(a : Int, b : Int) : Int {
+    return a + b;
+}
+
+print(1 |> sum(2));
+2
+3
+29
+Compose operator executes/1692
+vm145
+
+def inc(x : Int) : Int {
+    return x + 1;
+}
+
+def double(x : Int) : Int {
+    return x * 2;
+}
+
+var f : Int -> Int = inc >> double;
+print(f(3));
+2
+8
+29
+Compose operator compiles/17010
+vm-compile132
+
+def inc(x : Int) : Int {
+    return x + 1;
+}
+
+def double(x : Int) : Int {
+    return x * 2;
+}
+
+var f : Int -> Int = inc >> double;
+0
+47
+Compose operator enforces intermediate type/17110
+type-error122
+
+def to_text(x : Int) : String {
+    return "v";
+}
+
+def inc(x : Int) : Int {
+    return x + 1;
+}
+
+var f = to_text >> inc;
+0
+53
+Outer function with nested def still returns unit/1722
+vm103
+
+def outer() {
+    def inner() : Int {
+        return 1;
+    }
+
+    print(inner());
+}
+
+print(outer());
+7
+1
+unit
+53
+Function value inference and reassignment execute/1732
+vm140
+def sum(a : Int, b : Int) { return a + b; } def add(var a : Int, b : Int) { a = a + 1; return a + b; } var f = sum; f = add; print(f(3, 4));2
+8
+26
+Function call compiles/17410
+vm-compile58
+def add(var a : Int, b : Int) { print(a + b); } add(3, 4);0
+38
+Function value assignment compiles/17510
+vm-compile104
+def sum(a : Int, b : Int) { return a + b; } var sum_all : Int -> Int -> Int = sum; print(sum_all(3, 4));0
+42
+Function call enforces parameter types/17610
+type-error60
+def add(var a : Int, b : Int) { print(a + b); } add("x", 4);0
+50
+Nested function free variable capture executes/1772
+vm142
+
+def make_adder(a : Int) : Int -> Int {
+    def add(b : Int) : Int {
+        return a + b;
+    }
+
+    return add;
+}
+
+print(make_adder(1)(2));
+2
+3
+43
+VM closure keeps mutable captured state/1782
+vm249
+
+def make(var a : Int) : Int -> Int {
+    var cnt : Int = 0;
+
+    def foo(var b : Int) : Int {
+        cnt = cnt + 1;
+        print(cnt);
+        return b;
+    }
+
+    cnt = cnt + 1;
+    return foo;
+}
+
+var f : Int -> Int = make(0);
+f(1);
+f(2);
+f(1);
+6
+2
+3
+4
+45
+VM backend closure mutates captured state/1792
+vm255
+
+def make(var a : Int) : Int -> Int {
+    var cnt : Int = 0;
+
+    def foo(var b : Int) : Int {
+        cnt = cnt + 1;
+        print(cnt);
+        return b;
+    }
+
+    cnt = cnt + 1;
+    return foo;
+}
+
+var f : Int -> Int = make(0);
+f(1);
+f(2);
+f(1);
+f(1);
+8
+2
+3
+4
+5
+34
+Function return value executes/1802
+vm61
+def add(a : Int, b : Int) { return a + b; } print(add(3, 4));2
+7
+54
+Declared non-unit return requires return statement/18110
+type-error29
+def bad() : Int { print(1); }0
+40
+Recursive factorial example executes/1822
+vm133
+def fact(n : Int) : Int {
+    if (n == 1) {
+        return 1;
+    }
+    else {
+        return n * fact(n-1);
+    }
+}
+
+print(fact(6));4
+720
+52
+Recursive function requires declared return type/18310
+type-error96
+def fact(n : Int) { if (n == 1) { return 1; } else { return n * fact(n - 1); } } print(fact(6));0
+42
+Array constructor and indexing execute/1842
+vm97
+
+var a : Array[Int] = new Array[Int](3, 0);
+a[0] = 7;
+a[1] = a[0] + 5;
+print(a[1]);
+print(a[2]);
+5
+12
+0
+42
+Array constructor and indexing compile/18510
+vm-compile57
+
+var a : Array[Int] = new Array[Int](2, 1);
+print(a[0]);
+0
+39
+Array explicit initializer executes/1862
+vm70
+
+var a : Array[Int] = new Array[Int](3, 7);
+print(a[0]);
+print(a[2]);
+4
+7
+7
+43
+Array assignment enforces element types/18710
+type-error54
+
+var a : Array[Int] = new Array[Int](2);
+a[0] = true;
+0
+50
+Subscript assignment dispatches to __setitem__/1882
+vm229
+
+record Counter {
+    var value : Int
+}
+
+implement Counter {
+    def __setitem__(self : Self, index : Int, next : Int) {
+        self.value = index + next;
+    }
+}
+
+var counter = Counter(0);
+counter[2] = 7;
+print(counter.value);
+2
+9
+48
+Subscript assignment compiles to __setitem__/18910
+vm-compile207
+
+record Counter {
+    var value : Int
+}
+
+implement Counter {
+    def __setitem__(self : Self, index : Int, next : Int) {
+        self.value = index + next;
+    }
+}
+
+var counter = Counter(0);
+counter[2] = 7;
+0
+46
+Array element type must have default value/19010
+type-error33
+var a = new Array[Int -> Int](1);0
+52
+Array explicit initializer enforces element type/19110
+type-error45
+var a : Array[Int] = new Array[Int](2, true);0
+37
+VM backend uses array runtime env/1922
+vm64
+
+var a : Array[Int] = new Array[Int](2);
+a[0] = 9;
+
+print(a[0]);2
+9
+33
+Double array default executes/1932
+vm60
+
+var a : Array[Double] = new Array[Double](1);
+print(a[0]);
+4
+0.0
+26
+Array literal executes/1942
+vm84
+
+var a = [false, false, false];
+if (a[1] == false) { print(1); } else { print(0); }
+2
+1
+26
+Array literal compiles/19510
+vm-compile33
+
+var a = [1, 2, 3];
+print(a[2]);
+0
+47
+Array literal enforces uniform element type/19610
+type-error21
+
+var a = [1, false];
+0
+26
+Tuple literal executes/1972
+vm39
+
+var a = (1, 3.14, "Hello");
+print(a);
+19
+(1, 3.14, 'Hello')
+26
+Tuple literal compiles/19810
+vm-compile30
+
+var a = (1, 2, 3);
+print(a);
+0
+29
+Tuple annotation executes/1992
+vm54
+
+var a : Tuple[Int, String] = (1, "Hello");
+print(a);
+13
+(1, 'Hello')
+36
+Tuple type works in generic args/2002
+vm127
+
+record Box[T] {
+    value : T
+}
+
+var box : Box[Tuple[Int, String]] = Box[Tuple[Int, String]]((1, "Hello"));
+print(box.value);
+13
+(1, 'Hello')
+32
+Tuple type mismatch rejected/20110
+type-error38
+
+var a : Tuple[Int, String] = (1, 2);
+0
+42
+Variant constructors and match execute/2022
+vm312
+
+data List[T] =
+    Nil
+  | Cons { head : T, tail : List[T] };
+
+def length(xs : List[Int]) : Int {
+    match xs {
+        case Nil => return 0;
+        case Cons { head = h, tail = t } => return 1 + length(t);
+    }
+}
+
+var xs : List[Int] = Cons(head = 1, tail = Cons(head = 2, tail = Nil()));
+print(length(xs));
+2
+2
+42
+Variant constructors and match compile/20310
+vm-compile289
+
+data List[T] =
+    Nil
+  | Cons { head : T, tail : List[T] };
+
+def length(xs : List[Int]) : Int {
+    match xs {
+        case Nil => return 0;
+        case Cons { head = h, tail = t } => return 1 + length(t);
+    }
+}
+
+var xs : List[Int] = Cons(head = 1, tail = Nil());
+print(length(xs));
+0
+31
+Match requires case keyword/20411
+parse-error147
+
+data List[T] =
+    Nil
+  | Cons { head : T, tail : List[T] };
+
+def length(xs : List[Int]) : Int {
+    match xs {
+        Nil => return 0;
+    }
+}
+0
+42
+Match must be exhaustive over variants/20510
+type-error152
+
+data List[T] =
+    Nil
+  | Cons { head : T, tail : List[T] };
+
+def length(xs : List[Int]) : Int {
+    match xs {
+        case Nil => return 0;
+    }
+}
+0
+59
+Pattern match rejects constructors from another variant/20610
+type-error280
+
+data Option[T] =
+    None
+  | Some { value : T };
+
+data List[T] =
+    Nil
+  | Cons { head : T, tail : List[T] };
+
+def bad(xs : List[Int]) : Int {
+    match xs {
+        case None => return 0;
+        case Cons { head, tail } => return head;
+        case Nil => return 0;
+    }
+}
+0
+56
+Zero-field constructors require () in value position/20710
+type-error84
+
+data Option[T] =
+    None
+  | Some { value : T };
+
+val empty : Option[Int] = None;
+0
+47
+Record constructor and field access execute/2082
+vm99
+
+record Point {
+    x : Int,
+    y : Int
+}
+
+var p : Point = Point(x = 1, y = 2);
+print(p.x + p.y);
+2
+3
+33
+Record pattern match executes/2092
+vm189
+
+record Point[T] {
+    x : T,
+    y : T
+}
+
+def sum(point : Point[Int]) : Int {
+    match point {
+        case Point { x, y } => return x + y;
+    }
+}
+
+print(sum(Point[Int](x = 2, y = 5)));
+2
+7
+39
+Record pattern match executes in VM/2102
+vm193
+
+record Point[T] { x : T, y : T }
+def sum(point : Point[Int]) : Int {
+    match point {
+        case Point { x = left, y = right } => return left + right;
+    }
+}
+print(sum(Point[Int](2, 5)));
+2
+7
+61
+Generic pattern fields preserve nominal and numeric types/2112
+vm537
+
+record Box[T] { value : T }
+record Pair[A,B] { left : A, right : B }
+data Payload[T] = Empty | Item { value : T };
+def read(pair : Pair[Box[Int],Double]) : Unit {
+  match pair {
+    case Pair { left, right } => { print(left.value); print(right+0.25); }
+  }
+}
+read(Pair(Box(42),1.5));
+val item : Payload[Box[Int]] = Item(Box(7));
+match item { case Empty => print(0); case Item { value } => print(value.value); }
+val explicit = Item[Box[Int]](Box(9));
+match explicit { case Empty => print(0); case Item { value } => print(value.value); }
+12
+42
+1.75
+7
+9
+56
+Constructor values curry and respect shadowing in VM/2122
+vm596
+
+data Pair = PairValue { x : Int, y : Int };
+val construct = PairValue;
+val partial = construct(2);
+match partial(5) { case PairValue { x, y } => print(x+y); }
+data GenericPair[T] = GenericPairValue { x : T, y : T };
+val generic = GenericPairValue[Int];
+match generic(3)(4) { case GenericPairValue { x, y } => print(x+y); }
+def PairValue(x : Int) : Int { return x+1; }
+print(PairValue(41));
+data Counter = State { value : Int };
+implement Counter {
+    def value(self : Self) : Int {
+        match self { case State { value } => return value; }
+    }
+}
+val read = State(42).value;
+print(read());
+10
+7
+7
+42
+42
+47
+Record constructor and field access compile/21310
+vm-compile93
+
+record Point {
+    x : Int,
+    y : Int
+}
+
+var p : Point = Point(x = 1, y = 2);
+print(p.x);
+0
+43
+Mutable record fields can be reassigned/2142
+vm132
+
+record Counter {
+    var value : Int
+}
+
+var counter = Counter(value = 1);
+counter.value = counter.value + 2;
+print(counter.value);
+2
+3
+44
+Mutable record field assignment compiles/21510
+vm-compile94
+
+record Counter {
+    var value : Int
+}
+
+var counter = Counter(value = 1);
+counter.value = 4;
+0
+45
+Immutable record fields reject assignment/21610
+type-error82
+
+record Point {
+    x : Int,
+    y : Int
+}
+
+var p = Point(x = 1, y = 2);
+p.x = 3;
+0
+48
+Array assignment works through record fields/2172
+vm140
+
+record Buffer {
+    var items : Array[Int]
+}
+
+var buffer = Buffer(items = new Array[Int](2));
+buffer.items[1] = 9;
+print(buffer.items[1]);
+2
+9
+42
+Record positional constructor executes/2182
+vm91
+
+record Point {
+    x : Int,
+    y : Int
+}
+
+var p : Point = Point(1, 2);
+print(p.x + p.y);
+2
+3
+27
+Generic record executes/2192
+vm86
+
+record Box[T] {
+    value : T
+}
+
+var box : Box[Int] = Box[Int](4);
+print(box.value);
+2
+4
+52
+Generic record constructors infer type arguments/2202
+vm139
+
+record Box[T] {
+    value : T
+}
+
+var int_box = Box(4);
+var string_box = Box(value = "ok");
+print(int_box.value);
+print(string_box.value);
+5
+4
+ok
+69
+Generic record args cooperate with bidirectional lambda inference/2212
+vm185
+
+record Box[T] {
+    value : T
+}
+
+def mapBox[T, U](f : T -> U, box : Box[T]) : Box[U] {
+    return Box(f(box.value));
+}
+
+var mapped = mapBox($x => x + 1, Box(41));
+print(mapped.value);
+3
+42
+46
+Generic record and array subscript coexist/2222
+vm145
+
+record Box[T] {
+    value : T
+}
+
+var xs : Array[Int] = new Array[Int](1, 0);
+xs[0] = 5;
+var box : Box[Int] = Box[Int](xs[0]);
+print(box.value);
+2
+5
+51
+Generic record supports simple nested type args/2232
+vm122
+
+record Box[T] {
+    value : T
+}
+
+var box : Box[Array[Int]] = Box[Array[Int]](new Array[Int](2, 0));
+print(box.value[0]);
+2
+0
+26
+Record methods execute/2242
+vm455
+
+record Vec3[T] {
+    x : T,
+    y : T,
+    z : T
+}
+
+implement Vec3[T] {
+    def add(self : Self, other : Self) : Self {
+        return Vec3[T](self.x + other.x, self.y + other.y, self.z + other.z);
+    }
+
+    def dot(self : Self, other : Self) : T {
+        return self.x * other.x + self.y * other.y + self.z * other.z;
+    }
+}
+
+var a = Vec3[Double](1.0, 2.0, 3.0);
+var b = Vec3[Double](10.0, 20.0, 30.0);
+var c = a.add(b);
+print(c.x);
+print(a.dot(b));
+11
+11.0
+140.0
+32
+Bound record methods execute/2252
+vm177
+
+record Box {
+    value : Int
+}
+
+implement Box {
+    def unwrap(self : Self) : Int {
+        return self.value;
+    }
+}
+
+var b : Box = Box(7);
+var get = b.unwrap;
+print(get());
+2
+7
+25
+Trait methods execute/2262
+vm565
+
+trait Measurable {
+    def area(var self : Self) : Double;
+}
+
+record Circle {
+    x : Double,
+    y : Double,
+    r : Double
+}
+
+record Rectangle {
+    x : Double,
+    y : Double,
+    w : Double,
+    h : Double
+}
+
+implement Measurable for Circle {
+    def area(var self : Self) : Double {
+        return 3.1415926 * self.r * self.r;
+    }
+}
+
+implement Measurable for Rectangle {
+    def area(var self : Self) : Double {
+        return self.w * self.h;
+    }
+}
+
+var c = Circle(0.0, 0.0, 1.0);
+var d = Rectangle(0.0, 0.0, 3.3, 5.5);
+print(c.area());
+print(d.area());
+16
+3.1415926
+18.15
+46
+Trait-typed variables dispatch dynamically/2272
+vm264
+
+trait Measurable {
+    def area(self : Self) : Double;
+}
+
+record Circle {
+    r : Double
+}
+
+implement Measurable for Circle {
+    def area(self : Self) : Double {
+        return self.r * self.r;
+    }
+}
+
+var shape : Measurable = Circle(2.0);
+print(shape.area());
+4
+4.0
+47
+Trait-typed parameters dispatch dynamically/2282
+vm519
+
+trait Measurable {
+    def area(self : Self) : Double;
+}
+
+record Circle {
+    r : Double
+}
+
+record Rectangle {
+    w : Double,
+    h : Double
+}
+
+implement Measurable for Circle {
+    def area(self : Self) : Double {
+        return 3.1415926 * self.r * self.r;
+    }
+}
+
+implement Measurable for Rectangle {
+    def area(self : Self) : Double {
+        return self.w * self.h;
+    }
+}
+
+def areaOf(shape : Measurable) : Double {
+    return shape.area();
+}
+
+print(areaOf(Circle(2.0)));
+print(areaOf(Rectangle(3.0, 4.0)));
+16
+12.5663704
+12.0
+43
+Trait-typed values support Self returns/2292
+vm423
+
+trait Counter {
+    def next(self : Self) : Self;
+    def read(self : Self) : Int;
+}
+
+record Box {
+    value : Int
+}
+
+implement Counter for Box {
+    def next(self : Self) : Self {
+        return Box(self.value + 1);
+    }
+
+    def read(self : Self) : Int {
+        return self.value;
+    }
+}
+
+var counter : Counter = Box(1);
+var next_counter : Counter = counter.next();
+print(counter.read());
+print(next_counter.read());
+4
+1
+2
+43
+Functions can return trait-typed values/2302
+vm399
+
+trait Counter {
+    def next(self : Self) : Self;
+    def read(self : Self) : Int;
+}
+
+record Box {
+    value : Int
+}
+
+implement Counter for Box {
+    def next(self : Self) : Self {
+        return Box(self.value + 1);
+    }
+
+    def read(self : Self) : Int {
+        return self.value;
+    }
+}
+
+def makeCounter(start : Int) : Counter {
+    return Box(start);
+}
+
+print(makeCounter(3).next().read());
+2
+4
+51
+Generic trait-typed values dispatch dynamically/2312
+vm571
+
+data Option[T] =
+    None
+  | Some { value : T };
+
+trait Iterator[T] {
+    def next(self : Self) : Option[T];
+}
+
+record BoxIter[T] {
+    value : T,
+    done : Bool
+}
+
+implement Iterator[T] for BoxIter[T] {
+    def next(self : Self) : Option[T] {
+        if (self.done) {
+            return None();
+        }
+        return Some[T](self.value);
+    }
+}
+
+def readOne(it : Iterator[Int]) : Int {
+    match it.next() {
+        case None => return 0;
+        case Some { value } => return value;
+    }
+}
+
+var it : Iterator[Int] = BoxIter[Int](42, false);
+print(readOne(it));
+3
+42
+44
+List can back an Iterator via state cell/2322
+vm983
+
+data Option[T] =
+    None
+  | Some { value : T };
+
+data List[T] =
+    Nil
+  | Cons { head : T, tail : List[T] };
+
+trait Iterator[T] {
+    def next(var self : Self) : Option[T];
+}
+
+record ListIter[T] {
+    var state : List[T]
+}
+
+implement Iterator[T] for ListIter[T] {
+    def next(var self : Self) : Option[T] {
+        match self.state {
+            case Nil => return None();
+            case Cons { head, tail } => {
+                self.state = tail;
+                return Some[T](head);
+            }
+        }
+    }
+}
+
+def iter[T](xs : List[T]) : Iterator[T] {
+    return ListIter[T](xs);
+}
+
+def readOrZero(it : Iterator[Int]) : Int {
+    match it.next() {
+        case None => return 0;
+        case Some { value } => return value;
+    }
+}
+
+var xs : List[Int] =
+    Cons(head = 1, tail = Cons(head = 2, tail = Cons(head = 3, tail = Nil())));
+var it : Iterator[Int] = iter[Int](xs);
+print(readOrZero(it));
+print(readOrZero(it));
+print(readOrZero(it));
+print(readOrZero(it));
+8
+1
+2
+3
+0
+24
+Record repr executes/2332
+vm305
+
+record Vec3[T] {
+    x : T,
+    y : T,
+    z : T
+}
+
+implement Vec3[T] {
+    def add(self : Self, other : Self) : Self {
+        return Vec3[T](self.x + other.x, self.y + other.y, self.z + other.z);
+    }
+}
+
+var a = Vec3[Double](1.0, 2.0, 3.0);
+var b = Vec3[Double](100.0, 100.0, 100.1);
+print(a.add(b));
+41
+Vec3 { x = 101.0, y = 102.0, z = 103.1 }
+26
+Record methods compile/23410
+vm-compile162
+
+record Box {
+    value : Int
+}
+
+implement Box {
+    def unwrap(self : Self) : Int {
+        return self.value;
+    }
+}
+
+var b : Box = Box(7);
+print(b.unwrap());
+0
+25
+Trait methods compile/23510
+vm-compile251
+
+trait Measurable {
+    def area(var self : Self) : Double;
+}
+
+record Circle {
+    r : Double
+}
+
+implement Measurable for Circle {
+    def area(var self : Self) : Double {
+        return self.r * self.r;
+    }
+}
+
+var c = Circle(2.0);
+print(c.area());
+0
+30
+Trait-typed values compile/23610
+vm-compile264
+
+trait Measurable {
+    def area(self : Self) : Double;
+}
+
+record Circle {
+    r : Double
+}
+
+implement Measurable for Circle {
+    def area(self : Self) : Double {
+        return self.r * self.r;
+    }
+}
+
+var shape : Measurable = Circle(2.0);
+print(shape.area());
+0
+37
+Trait methods on variants execute/2372
+vm521
+
+trait Measurable {
+    def area(self : Self) : Double;
+}
+
+data Shape =
+    Circle { radius : Double }
+  | Rect { width : Double, height : Double };
+
+implement Measurable for Shape {
+    def area(self : Self) : Double {
+        match self {
+            case Circle { radius } => return 3.1415926 * radius * radius;
+            case Rect { width, height } => return width * height;
+        }
+    }
+}
+
+var c : Shape = Circle(radius = 2.0);
+var r : Shape = Rect(width = 3.0, height = 4.0);
+print(c.area());
+print(r.area());
+16
+12.5663704
+12.0
+37
+Trait methods on variants compile/23810
+vm-compile455
+
+trait Measurable {
+    def area(self : Self) : Double;
+}
+
+data Shape =
+    Circle { radius : Double }
+  | Rect { width : Double, height : Double };
+
+implement Measurable for Shape {
+    def area(self : Self) : Double {
+        match self {
+            case Circle { radius } => return 3.1415926 * radius * radius;
+            case Rect { width, height } => return width * height;
+        }
+    }
+}
+
+var c : Shape = Circle(radius = 2.0);
+print(c.area());
+0
+40
+Record methods require Self receiver/23910
+type-error113
+
+record Box {
+    value : Int
+}
+
+implement Box {
+    def unwrap(self : Int) : Int {
+        return self;
+    }
+}
+0
+52
+Duplicate method table entries fail at load time/24010
+vm-compile186
+
+record Box {
+    value : Int
+}
+
+implement Box {
+    def read(self : Self) : Int {
+        return self.value;
+    }
+
+    def peek(self : Self) : Int {
+        return self.value;
+    }
+}
+0
+45
+Trait implementation requires all methods/24110
+type-error257
+
+trait Measurable {
+    def area(var self : Self) : Double;
+    def perimeter(var self : Self) : Double;
+}
+
+record Circle {
+    r : Double
+}
+
+implement Measurable for Circle {
+    def area(var self : Self) : Double {
+        return self.r * self.r;
+    }
+}
+0
+43
+Trait implementation enforces signature/24210
+type-error205
+
+trait Equatable {
+    def eq(self : Self, other : Self) : Bool;
+}
+
+record Box {
+    value : Int
+}
+
+implement Equatable for Box {
+    def eq(self : Self, other : Int) : Bool {
+        return true;
+    }
+}
+0
+57
+Trait-typed values reject non-object-safe Self params/24310
+type-error300
+
+trait Equatable {
+    def eq(self : Self, other : Self) : Bool;
+}
+
+record Box {
+    value : Int
+}
+
+implement Equatable for Box {
+    def eq(self : Self, other : Self) : Bool {
+        return self.value == other.value;
+    }
+}
+
+var a : Equatable = Box(1);
+var b : Equatable = Box(1);
+print(a.eq(b));
+0
+30
+Record requires all fields/24410
+type-error74
+
+record Point {
+    x : Int,
+    y : Int
+}
+
+var p : Point = Point(x = 1);
+0
+41
+Record constructor rejects mixed args/24510
+type-error77
+
+record Point {
+    x : Int,
+    y : Int
+}
+
+var p : Point = Point(1, y = 2);
+0
+33
+Record unknown field rejected/24610
+type-error93
+
+record Point {
+    x : Int,
+    y : Int
+}
+
+var p : Point = Point(x = 1, y = 2);
+print(p.z);
+0
+34
+Record persists in runtime env/2472
+vm85
+
+record Point {
+    x : Int,
+    y : Int
+}
+
+var p : Point = Point(3, 4);
+
+print(p.x);2
+3
+44
+Record type name cannot be used as value/24810
+type-error59
+
+record Point {
+    x : Int,
+    y : Int
+}
+
+var p = Point;
+0
+29
+Old print syntax rejected/24911
+parse-error16
+print 1 + 2 * 3;0
+30
+Missing semicolon rejected/25011
+parse-error16
+print(1 + 2 * 3)0
+46
+Postfix expressions and assignment targets/2512
+vm54
+var a = [3]; a[0]; a[0] + 2; (a[0]) += 4; print(a[0]);2
+7
+46
+Postfix expressions and assignment targets/25211
+parse-error6
+1 = 2;0
+46
+Postfix expressions and assignment targets/25311
+parse-error9
+f() += 1;0
+46
+Postfix expressions and assignment targets/25411
+parse-error12
+a[0, 1] = 2;0
+46
+Postfix expressions and assignment targets/25511
+parse-error8
+Int = 2;0
+48
+Negative for expressions preserve precedence/2562
+vm65
+for (i in -1 + 2:3) { print(i); } for (i in 3:0:-1) { print(i); }10
+1
+2
+3
+2
+1
+14
+codegen core/02
+vm11
+print(1+2);2
+3
+14
+codegen core/12
+vm94
+print(1.5f+2.0f); print(1.5+2.0); print(cvtInt(2.5)); print(cvtFloat(2)); print(cvtDouble(2));18
+3.5
+3.5
+2
+2.0
+2.0
+14
+codegen core/22
+vm66
+print(-1); print(-1.5f); print(-1.5); print(~1); print(not false);21
+-1
+-1.5
+-1.5
+-2
+true
+14
+codegen core/32
+vm78
+print(7%3); print((1<<3)|2); print(16>>2); print(7&3); print(7^3); print(1<2);16
+1
+10
+4
+3
+4
+true
+14
+codegen core/42
+vm60
+print("a"+"b"); print("%d %s" % (42,"中文")); print(unit);18
+ab
+42 中文
+unit
+14
+codegen core/52
+vm82
+var x=0; while(x<4) { x+=1; if(x==2) { continue; } if(x==4) { break; } print(x); }4
+1
+3
+14
+codegen core/62
+vm53
+for(i in 4:0:-1) { if(i==3) { continue; } print(i); }6
+4
+2
+1
+14
+codegen core/72
+vm107
+var n=0; def tick() : Bool { n+=1; return true; } print(false and tick()); print(true or tick()); print(n);13
+false
+true
+0
+14
+codegen core/82
+vm83
+def fact(n:Int) : Int { if(n<2) { return 1; } return n*fact(n-1); } print(fact(6));4
+720
+18
+codegen closures/02
+vm74
+def add(a:Int,b:Int) : Int { return a+b; } val inc=add(1); print(inc(41));3
+42
+18
+codegen closures/12
+vm126
+def make(var x:Int) : Int -> Int { def f(y:Int) : Int { x+=y; return x; } return f; } val f=make(1); print(f(2)); print(f(3));4
+3
+6
+18
+codegen closures/22
+vm89
+val inc:Int->Int=$x:Int => x+1; val twice=inc >> inc; print(twice(40)); print(41 |> inc);6
+42
+42
+18
+codegen closures/32
+vm127
+def outer(x:Int) : Int { def fact(n:Int) : Int { if(n<2) { return x; } return n*fact(n-1); } return fact(4); } print(outer(2));3
+48
+16
+codegen arrays/02
+vm78
+val a=new Array[Int](3); a[1]=42; print(a[0]); print(a[1]); print(a.length());7
+0
+42
+3
+16
+codegen arrays/12
+vm113
+var n=0; def next() : Int { n+=1; return n; } val a=new Array[Int](3,next()); print(a[0]); print(a[2]); print(n);6
+1
+3
+3
+16
+codegen arrays/22
+vm52
+var sum=0; for(x in [1,2,3]) { sum+=x; } print(sum);2
+6
+16
+codegen arrays/32
+vm158
+record Box { var value:Int } val a=new Array[Box](2,Box(0)); val first:Box=a[0]; val second:Box=a[1]; first.value=42; print(first.value); print(second.value);5
+42
+0
+17
+codegen objects/02
+vm228
+record Box { var value:Int } implement Box { def get(self:Self) : Int { return self.value; } def add(var self:Self,n:Int) : Int { self.value+=n; return self.value; } } val b=Box(40); val add=b.add; print(add(2)); print(b.get());6
+42
+42
+17
+codegen objects/12
+vm179
+trait Read { def read(self:Self) : Int; } record Box { value:Int } implement Read for Box { def read(self:Self) : Int { return self.value; } } val b:Read=Box(42); print(b.read());3
+42
+17
+codegen objects/22
+vm143
+data Option = None | Some { value:Int }; val ctor=Some; val a=ctor(42); match a { case None => print(0); case Some { value } => print(value); }3
+42
+17
+codegen objects/32
+vm149
+record Box { value:Int } implement Box { operator +(self:Self,rhs:Self) : Self { return Box(self.value+rhs.value); } } print((Box(40)+Box(2)).value);3
+42
+22
+codegen higher_order/02
+vm153
+def apply(f:Int->Int->Int) : Int { return f(40,2); } def add(x:Int,y:Int) : Int { return x+y; } print(apply(add)); print(apply($x:Int => $y:Int => x+y));6
+42
+42
+22
+codegen higher_order/12
+vm120
+def make(x:Int) : Int->Int->Int { return $y:Int => $z:Int => x+y+z; } val f:Int->Int->Int->Int=make; print(f(10,20,12));3
+42
+22
+codegen higher_order/22
+vm175
+def apply(f:Int->Int->Int) : Int { val partial=f(40); return partial(2); } def add(x:Int,y:Int) : Int { return x+y; } print(apply(add)); print(apply($x:Int => $y:Int => x+y));6
+42
+42
+22
+codegen higher_order/32
+vm153
+def add(x:Int,y:Int) : Int { return x+y; } var f:Int->Int->Int=$x:Int => $y:Int => x+y; f=add; print(f(40,2)); f=$x:Int => $y:Int => x+y; print(f(40,2));6
+42
+42
+22
+codegen higher_order/42
+vm161
+record Box { f:Int->Int->Int } def add(x:Int,y:Int) : Int { return x+y; } val a=Box(add); val b=Box($x:Int => $y:Int => x+y); print(a.f(40,2)); print(b.f(40,2));6
+42
+42
+22
+codegen higher_order/510
+type-error109
+def make() : Int->Int { return $x:Int => x+1; } def use(f:Int->Int) : Int { return f(41); } print(use(make));0
+22
+codegen higher_order/62
+vm214
+def add(x:Int,y:Int) : Int { return x+y; } def choose(flag:Bool) : Int->Int->Int { if(flag) { return add; } return $x:Int => $y:Int => x+y; } val a=choose(true); val b=choose(false); print(a(40,2)); print(b(40,2));6
+42
+42
+33
+method pattern shadows globals/vm2
+vm228
+val head=99; data Option = None | Some { head:String }; implement Option { def read(self:Self):String { match self { case None => return "none"; case Some { head } => return head; } } } print(Some("inside").read()); print(head);10
+inside
+99
+31
+method block shadows globals/vm2
+vm168
+val result="outer"; record Box {} implement Box { def read(self:Self):Int { if(true) { val result=42; return result; } return 0; } } print(Box().read()); print(result);9
+42
+outer

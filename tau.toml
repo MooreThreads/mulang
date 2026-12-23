@@ -1,0 +1,90 @@
+# The repository's Mulang unit tests. Build the toolchain with bootstrap/build.sh.
+[package]
+name = "mulang-tests"
+version = "0.1.0"
+source-root = "test/mulang/src"
+test-root = "test/mulang/tests"
+
+[[test]]
+name = "framework"
+path = "test/mulang/tests/framework_test.ms"
+
+[[test]]
+name = "stdlib"
+path = "test/mulang/tests/stdlib_test.ms"
+
+[[test]]
+name = "imgui"
+path = "test/mulang/tests/imgui_test.ms"
+
+[[test]]
+name = "random"
+path = "test/mulang/tests/random_test.ms"
+
+[[test]]
+name = "autodiff"
+path = "test/mulang/tests/autodiff_test.ms"
+
+[[test]]
+name = "serialization"
+path = "test/mulang/tests/serialization_test.ms"
+
+[[test]]
+name = "mugame"
+path = "test/mulang/tests/mugame_test.ms"
+
+[[test]]
+name = "physics2d"
+path = "test/mulang/tests/physics2d_test.ms"
+
+[[test]]
+name = "compiler"
+path = "test/mulang/tests/compiler_test.ms"
+
+[[test]]
+name = "frontend"
+path = "test/mulang/tests/frontend_test.ms"
+
+[[test]]
+name = "language"
+path = "test/mulang/tests/language_test.ms"
+
+[[test]]
+name = "modules"
+path = "test/mulang/tests/modules_test.ms"
+
+[[test]]
+name = "backend"
+path = "test/mulang/tests/backend_test.ms"
+
+[[test]]
+name = "spec"
+path = "test/mulang/tests/spec_test.ms"
+
+[[test]]
+name = "evaluation"
+path = "test/mulang/tests/evaluation_test.ms"
+
+[[test]]
+name = "calls"
+path = "test/mulang/tests/calls_test.ms"
+
+[[test]]
+name = "tasks"
+path = "test/mulang/tests/task_test.ms"
+
+[[test]]
+name = "types"
+path = "test/mulang/tests/types_test.ms"
+
+[[test]]
+name = "tensor"
+path = "test/mulang/tests/tensor_test.ms"
+
+[[test]]
+name = "tensor-ops"
+path = "test/mulang/tests/tensor_ops_test.ms"
+
+[[test]]
+name = "tensor-resident"
+path = "test/mulang/tests/tensor_resident_test.ms"

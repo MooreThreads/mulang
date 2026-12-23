@@ -1,0 +1,10 @@
+_build/
+build/
+*.log
+log.txt
+*.mlb
+*.mlgb
+!bootstrap/seed/compiler.mlgb
+.codex
+.codex/
+examples/gfx/ra/wmma3-qy2.ra-trace.json

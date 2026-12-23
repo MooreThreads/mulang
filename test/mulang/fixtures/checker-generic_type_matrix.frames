@@ -1,0 +1,286 @@
+75
+data Option[T] = None | Some { value : T }; val x : Option[Int] = Some(42);2
+ok1
+11
+x33
+["Variant",["Option",["Int",[]]]]1
+01
+156
+def id[T](x : T) : T { return x; } val x : Int = id(42);2
+ok1
+11
+x10
+["Int",[]]1
+01
+1183
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Int] = Box(42);2
+ok1
+11
+b29
+["Trait",["Read",["Int",[]]]]1
+01
+177
+data Option[T] = None | Some { value : T }; val x : Option[Int] = Some(true);5
+error1
+058
+def id[T](x : T) : T { return x; } val x : Int = id(true);5
+error1
+0185
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Int] = Box(true);5
+error1
+077
+data Option[T] = None | Some { value : T }; val x : Option[Int] = Some("ok");5
+error1
+058
+def id[T](x : T) : T { return x; } val x : Int = id("ok");5
+error1
+0185
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Int] = Box("ok");5
+error1
+078
+data Option[T] = None | Some { value : T }; val x : Option[Int] = Some([1,2]);5
+error1
+059
+def id[T](x : T) : T { return x; } val x : Int = id([1,2]);5
+error1
+0186
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Int] = Box([1,2]);5
+error1
+081
+data Option[T] = None | Some { value : T }; val x : Option[Int] = Some((1,true));5
+error1
+062
+def id[T](x : T) : T { return x; } val x : Int = id((1,true));5
+error1
+0189
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Int] = Box((1,true));5
+error1
+076
+data Option[T] = None | Some { value : T }; val x : Option[Bool] = Some(42);5
+error1
+057
+def id[T](x : T) : T { return x; } val x : Bool = id(42);5
+error1
+0184
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Bool] = Box(42);5
+error1
+078
+data Option[T] = None | Some { value : T }; val x : Option[Bool] = Some(true);2
+ok1
+11
+x34
+["Variant",["Option",["Bool",[]]]]1
+01
+159
+def id[T](x : T) : T { return x; } val x : Bool = id(true);2
+ok1
+11
+x11
+["Bool",[]]1
+01
+1186
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Bool] = Box(true);2
+ok1
+11
+b30
+["Trait",["Read",["Bool",[]]]]1
+01
+178
+data Option[T] = None | Some { value : T }; val x : Option[Bool] = Some("ok");5
+error1
+059
+def id[T](x : T) : T { return x; } val x : Bool = id("ok");5
+error1
+0186
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Bool] = Box("ok");5
+error1
+079
+data Option[T] = None | Some { value : T }; val x : Option[Bool] = Some([1,2]);5
+error1
+060
+def id[T](x : T) : T { return x; } val x : Bool = id([1,2]);5
+error1
+0187
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Bool] = Box([1,2]);5
+error1
+082
+data Option[T] = None | Some { value : T }; val x : Option[Bool] = Some((1,true));5
+error1
+063
+def id[T](x : T) : T { return x; } val x : Bool = id((1,true));5
+error1
+0190
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Bool] = Box((1,true));5
+error1
+078
+data Option[T] = None | Some { value : T }; val x : Option[String] = Some(42);5
+error1
+059
+def id[T](x : T) : T { return x; } val x : String = id(42);5
+error1
+0186
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[String] = Box(42);5
+error1
+080
+data Option[T] = None | Some { value : T }; val x : Option[String] = Some(true);5
+error1
+061
+def id[T](x : T) : T { return x; } val x : String = id(true);5
+error1
+0188
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[String] = Box(true);5
+error1
+080
+data Option[T] = None | Some { value : T }; val x : Option[String] = Some("ok");2
+ok1
+11
+x36
+["Variant",["Option",["String",[]]]]1
+01
+161
+def id[T](x : T) : T { return x; } val x : String = id("ok");2
+ok1
+11
+x13
+["String",[]]1
+01
+1188
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[String] = Box("ok");2
+ok1
+11
+b32
+["Trait",["Read",["String",[]]]]1
+01
+181
+data Option[T] = None | Some { value : T }; val x : Option[String] = Some([1,2]);5
+error1
+062
+def id[T](x : T) : T { return x; } val x : String = id([1,2]);5
+error1
+0189
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[String] = Box([1,2]);5
+error1
+084
+data Option[T] = None | Some { value : T }; val x : Option[String] = Some((1,true));5
+error1
+065
+def id[T](x : T) : T { return x; } val x : String = id((1,true));5
+error1
+0192
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[String] = Box((1,true));5
+error1
+082
+data Option[T] = None | Some { value : T }; val x : Option[Array[Int]] = Some(42);5
+error1
+063
+def id[T](x : T) : T { return x; } val x : Array[Int] = id(42);5
+error1
+0190
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Array[Int]] = Box(42);5
+error1
+084
+data Option[T] = None | Some { value : T }; val x : Option[Array[Int]] = Some(true);5
+error1
+065
+def id[T](x : T) : T { return x; } val x : Array[Int] = id(true);5
+error1
+0192
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Array[Int]] = Box(true);5
+error1
+084
+data Option[T] = None | Some { value : T }; val x : Option[Array[Int]] = Some("ok");5
+error1
+065
+def id[T](x : T) : T { return x; } val x : Array[Int] = id("ok");5
+error1
+0192
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Array[Int]] = Box("ok");5
+error1
+085
+data Option[T] = None | Some { value : T }; val x : Option[Array[Int]] = Some([1,2]);2
+ok1
+11
+x45
+["Variant",["Option",["Array",[["Int",[]]]]]]1
+01
+166
+def id[T](x : T) : T { return x; } val x : Array[Int] = id([1,2]);2
+ok1
+11
+x22
+["Array",[["Int",[]]]]1
+01
+1193
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Array[Int]] = Box([1,2]);2
+ok1
+11
+b41
+["Trait",["Read",["Array",[["Int",[]]]]]]1
+01
+188
+data Option[T] = None | Some { value : T }; val x : Option[Array[Int]] = Some((1,true));5
+error1
+069
+def id[T](x : T) : T { return x; } val x : Array[Int] = id((1,true));5
+error1
+0196
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Array[Int]] = Box((1,true));5
+error1
+087
+data Option[T] = None | Some { value : T }; val x : Option[Tuple[Int,Bool]] = Some(42);5
+error1
+068
+def id[T](x : T) : T { return x; } val x : Tuple[Int,Bool] = id(42);5
+error1
+0195
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Tuple[Int,Bool]] = Box(42);5
+error1
+089
+data Option[T] = None | Some { value : T }; val x : Option[Tuple[Int,Bool]] = Some(true);5
+error1
+070
+def id[T](x : T) : T { return x; } val x : Tuple[Int,Bool] = id(true);5
+error1
+0197
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Tuple[Int,Bool]] = Box(true);5
+error1
+089
+data Option[T] = None | Some { value : T }; val x : Option[Tuple[Int,Bool]] = Some("ok");5
+error1
+070
+def id[T](x : T) : T { return x; } val x : Tuple[Int,Bool] = id("ok");5
+error1
+0197
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Tuple[Int,Bool]] = Box("ok");5
+error1
+090
+data Option[T] = None | Some { value : T }; val x : Option[Tuple[Int,Bool]] = Some([1,2]);5
+error1
+071
+def id[T](x : T) : T { return x; } val x : Tuple[Int,Bool] = id([1,2]);5
+error1
+0198
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Tuple[Int,Bool]] = Box([1,2]);5
+error1
+093
+data Option[T] = None | Some { value : T }; val x : Option[Tuple[Int,Bool]] = Some((1,true));2
+ok1
+11
+x57
+["Variant",["Option",["Tuple",[["Int",[]],["Bool",[]]]]]]1
+01
+174
+def id[T](x : T) : T { return x; } val x : Tuple[Int,Bool] = id((1,true));2
+ok1
+11
+x34
+["Tuple",[["Int",[]],["Bool",[]]]]1
+01
+1201
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Tuple[Int,Bool]] = Box((1,true));2
+ok1
+11
+b53
+["Trait",["Read",["Tuple",[["Int",[]],["Bool",[]]]]]]1
+01
+1

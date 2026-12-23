@@ -1,0 +1,175 @@
+172
+trait Read { def read(self : Self) : Int; } record Box { value : Int } implement Read for Box { def read(self : Self) : Int { return self.value; } } val n = Box(42).read();2
+ok1
+11
+n10
+["Int",[]]1
+01
+1196
+trait Read { def read(self : Self) : Int; } record Box { value : Int } implement Read for Box { def read(self : Self) : Int { return self.value; } } val b : Read = Box(42); val n : Int = b.read();2
+ok1
+21
+b18
+["Trait",["Read"]]1
+01
+11
+n10
+["Int",[]]1
+01
+1207
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Int] = Box(42); val n : Int = b.read();2
+ok1
+21
+b29
+["Trait",["Read",["Int",[]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+1211
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[U] for Box[U] { def read(self : Self) : U { return self.value; } } val b : Read[Bool] = Box(true); val n : Bool = b.read();2
+ok1
+21
+b30
+["Trait",["Read",["Bool",[]]]]1
+01
+11
+n11
+["Bool",[]]1
+01
+1193
+trait Copy { def copy(self : Self) : Self; } record Box { value : Int } implement Copy for Box { def copy(self : Self) : Self { return self; } } val b : Copy = Box(42); val c : Copy = b.copy();2
+ok1
+21
+b18
+["Trait",["Copy"]]1
+01
+11
+c18
+["Trait",["Copy"]]1
+01
+1262
+trait Read[T] { def read(self : Self) : T; } data Option[T] = None | Some { value : T }; implement Read[T] for Option[T] { def read(self : Self) : T { match self { case None => return unit; case Some { value } => return value; } } } val x : Read[Int] = Some(42);2
+ok1
+11
+x29
+["Trait",["Read",["Int",[]]]]1
+01
+1206
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[Array[U]] for Box[U] { def read(self : Self) : Array[U] { return [self.value]; } } val b : Read[Array[Int]] = Box(42);2
+ok1
+11
+b41
+["Trait",["Read",["Array",[["Int",[]]]]]]1
+01
+1217
+trait Read { def read(self : Self) : Int; } record Box { value : Int } implement Read for Box { def read(self : Self) : Int { return self.value; } } def read(x : Read) : Int { return x.read(); } val n = read(Box(42));2
+ok1
+21
+n10
+["Int",[]]1
+01
+14
+read40
+["Func",[["Trait",["Read"]],["Int",[]]]]1
+01
+178
+trait Empty {} record Box {} implement Empty for Box {} val x : Empty = Box();2
+ok1
+11
+x19
+["Trait",["Empty"]]1
+01
+1201
+trait Compare { def compare(self : Self, other : Self) : Bool; } record Box {} implement Compare for Box { def compare(self : Self, other : Self) : Bool { return true; } } val b = Box().compare(Box());2
+ok1
+11
+b11
+["Bool",[]]1
+01
+1231
+trait Add[T] { operator +(self : Self, other : T) : T; } record Box[T] { value : T } implement Add[T] for Box[T] { operator +(self : Self, other : T) : T { return self.value+other; } } val b : Add[Int] = Box(40); val n : Int = b+2;2
+ok1
+21
+b28
+["Trait",["Add",["Int",[]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+1177
+trait Invert { operator ~(self : Self) : Int; } record Box {} implement Invert for Box { operator ~(self : Self) : Int { return 42; } } val b : Invert = Box(); val n : Int = ~b;2
+ok1
+21
+b20
+["Trait",["Invert"]]1
+01
+11
+n10
+["Int",[]]1
+01
+1190
+trait Read { def read(self : Self) : Int; } record Box {} implement Read for Box { def read(self : Self) : Int { return 42; } } val xs = new Array[Read](2,Box()); val n : Int = xs[0].read();2
+ok1
+21
+n10
+["Int",[]]1
+01
+12
+xs30
+["Array",[["Trait",["Read"]]]]1
+01
+132
+trait Read { def read() : Int; }5
+error1
+042
+trait Read { def read(self : Int) : Int; }5
+error1
+047
+trait Read { def read(self : Self) : Missing; }5
+error1
+046
+trait Read[T,T] { def read(self : Self) : T; }5
+error1
+072
+trait Read { def read(self : Self) : Int; def read(self : Self) : Int; }5
+error1
+083
+trait Read { def read(self : Self) : Int; } record Box {} implement Read for Box {}5
+error1
+0127
+trait Read { def read(self : Self) : Int; } record Box {} implement Read for Box { def wrong(self : Self) : Int { return 1; } }5
+error1
+0130
+trait Read { def read(self : Self) : Int; } record Box {} implement Read for Box { def read(self : Self) : Bool { return true; } }5
+error1
+0130
+trait Read { def read(var self : Self) : Int; } record Box {} implement Read for Box { def read(self : Self) : Int { return 1; } }5
+error1
+079
+trait Read { def read(self : Self) : Int; } record Box {} val b : Read = Box();5
+error1
+0184
+trait Read[T] { def read(self : Self) : T; } record Box[T] { value : T } implement Read[T] for Box[T] { def read(self : Self) : T { return self.value; } } val b : Read[Bool] = Box(42);5
+error1
+0127
+trait Read[T] { def read(self : Self) : T; } record Box {} implement Read for Box { def read(self : Self) : Int { return 1; } }5
+error1
+063
+trait Read[T] { def read(self : Self) : T; } def f(x : Read) {}5
+error1
+0218
+trait Compare { def compare(self : Self, other : Self) : Bool; } record Box {} implement Compare for Box { def compare(self : Self, other : Self) : Bool { return true; } } val b : Compare = Box(); val x = b.compare(b);5
+error1
+0187
+trait Copy { def copy(self : Self) : Array[Self]; } record Box {} implement Copy for Box { def copy(self : Self) : Array[Self] { return [self]; } } val b : Copy = Box(); val x = b.copy();5
+error1
+072
+trait Read { def read(self : Self) : Int; } val xs = new Array[Read](2);5
+error1
+0129
+trait Read { def read(self : Self) : Int; } record Box {} implement Read for Box { def read(self : Self) : Int { return true; } }5
+error1
+0

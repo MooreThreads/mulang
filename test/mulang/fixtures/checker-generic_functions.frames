@@ -1,0 +1,183 @@
+68
+def id[T](x : T) : T { return x; } val x = id(42); val y = id(true);2
+ok1
+21
+x10
+["Int",[]]1
+01
+11
+y11
+["Bool",[]]1
+01
+190
+def id[T](x : T) : T { return x; } val x = id[Int](42); val f = id[Bool]; val y = f(true);2
+ok1
+31
+f34
+["Func",[["Bool",[]],["Bool",[]]]]1
+01
+11
+x10
+["Int",[]]1
+01
+11
+y11
+["Bool",[]]1
+01
+177
+def id[T](x : T) { return x; } val x : Int = id(42); val y : Bool = id(true);2
+ok1
+21
+x10
+["Int",[]]1
+01
+11
+y11
+["Bool",[]]1
+01
+170
+def first[A,B](x : A, y : B) : A { return x; } val n = first(42,true);2
+ok1
+11
+n10
+["Int",[]]1
+01
+177
+def first[T](x : T, y : T) : T { return x; } val f = first(42); val n = f(7);2
+ok1
+21
+f32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+181
+def first[T](x : T, y : T) : T { return x; } val f = first[Int]; val n = f(42,7);2
+ok1
+21
+f43
+["Func",[["Int",[]],["Int",[]],["Int",[]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+176
+def first[T](xs : Array[T]) : T { return xs[0]; } val n : Int = first([42]);2
+ok1
+11
+n10
+["Int",[]]1
+01
+1108
+record Box[T] { value : T } def read[T](box : Box[T]) : T { return box.value; } val n : Int = read(Box(42));2
+ok1
+11
+n10
+["Int",[]]1
+01
+1134
+data Option[T] = None | Some { value : T }; def pass[T](x : Option[T]) : Option[T] { return x; } val x : Option[Int] = pass(Some(42));2
+ok1
+11
+x33
+["Variant",["Option",["Int",[]]]]1
+01
+187
+def apply[T](f : T -> T, x : T) : T { return f(x); } val n : Int = apply($x => x+1,41);2
+ok1
+11
+n10
+["Int",[]]1
+01
+193
+def map[A,B](f : A -> B, x : A) : B { return f(x); } val flag : Bool = map($x => x == 42,42);2
+ok1
+14
+flag11
+["Bool",[]]1
+01
+199
+def map[A,B](f : A -> B, x : A) : B { return f(x); } val flag : Bool = map($x : Int => x == 42,42);2
+ok1
+14
+flag11
+["Bool",[]]1
+01
+1105
+type Endo[T] = T -> T; def apply[T](f : Endo[T], x : T) : T { return f(x); } val n = apply($x => x+1,41);2
+ok1
+11
+n10
+["Int",[]]1
+01
+162
+def phantom[T]() : Int { return 42; } val n = phantom[Bool]();2
+ok1
+11
+n10
+["Int",[]]1
+01
+1119
+def recurse[T](x : T, n : Int) : T { if (n == 0) { return x; } return recurse[T](x,n-1); } val n : Int = recurse(42,1);2
+ok1
+11
+n10
+["Int",[]]1
+01
+162
+def f[T](x : T) { val y = x; return y; } val y : Unit = f(42);2
+ok1
+11
+y11
+["Unit",[]]1
+01
+183
+def f[T](x : T) { if (true) { return x; } else { return x; } } val y : Int = f(42);2
+ok1
+11
+y10
+["Int",[]]1
+01
+136
+def id[T,T](x : T) : T { return x; }5
+error1
+041
+def id[T](x : T, x : T) : T { return x; }5
+error1
+040
+def id[T](x : Missing) : T { return x; }5
+error1
+050
+def outer() { def id[T](x : T) : T { return x; } }5
+error1
+046
+def id[T](x : T) : T { return x; } val f = id;5
+error1
+057
+def id[T](x : T) : T { return x; } val x = id[Int](true);5
+error1
+060
+def id[T](x : T) : T { return x; } val x = id[Int,Bool](42);5
+error1
+053
+def id[T](x : T) : T { return x; } val x = id[1](42);5
+error1
+055
+def id[T](x : T) : T { return x; } val x = id(42,true);5
+error1
+068
+def first[T](x : T, y : T) : T { return x; } val x = first(42,true);5
+error1
+056
+def phantom[T]() : Int { return 42; } val x = phantom();5
+error1
+065
+def first[A,B](x : A, y : B) : A { return x; } val f = first(42);5
+error1
+082
+def apply[T](f : T -> T, x : T) : T { return f(x); } val x = apply($x => true,42);5
+error1
+0

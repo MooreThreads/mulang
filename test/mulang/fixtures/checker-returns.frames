@@ -1,0 +1,1101 @@
+32
+def f()  { return 1; return 1; }2
+ok1
+11
+f21
+["Func",[["Int",[]]]]1
+01
+155
+def f()  { if (true) { return 1; } else { return 1; } }2
+ok1
+11
+f21
+["Func",[["Int",[]]]]1
+01
+150
+def f()  { while (false) { return 1; } return 1; }2
+ok1
+11
+f21
+["Func",[["Int",[]]]]1
+01
+135
+def f()  { return 1; return true; }5
+error1
+058
+def f()  { if (true) { return 1; } else { return true; } }5
+error1
+053
+def f()  { while (false) { return 1; } return true; }5
+error1
+035
+def f()  { return 1; return unit; }5
+error1
+058
+def f()  { if (true) { return 1; } else { return unit; } }5
+error1
+053
+def f()  { while (false) { return 1; } return unit; }5
+error1
+044
+def f()  { return 1; return $x : Int => x; }5
+error1
+067
+def f()  { if (true) { return 1; } else { return $x : Int => x; } }5
+error1
+062
+def f()  { while (false) { return 1; } return $x : Int => x; }5
+error1
+038
+def f()  { return 1; return $x => x; }5
+error1
+061
+def f()  { if (true) { return 1; } else { return $x => x; } }5
+error1
+056
+def f()  { while (false) { return 1; } return $x => x; }5
+error1
+034
+def f()  { return 1; return [1]; }5
+error1
+057
+def f()  { if (true) { return 1; } else { return [1]; } }5
+error1
+052
+def f()  { while (false) { return 1; } return [1]; }5
+error1
+035
+def f()  { return true; return 1; }5
+error1
+058
+def f()  { if (true) { return true; } else { return 1; } }5
+error1
+053
+def f()  { while (false) { return true; } return 1; }5
+error1
+038
+def f()  { return true; return true; }2
+ok1
+11
+f22
+["Func",[["Bool",[]]]]1
+01
+161
+def f()  { if (true) { return true; } else { return true; } }2
+ok1
+11
+f22
+["Func",[["Bool",[]]]]1
+01
+156
+def f()  { while (false) { return true; } return true; }2
+ok1
+11
+f22
+["Func",[["Bool",[]]]]1
+01
+138
+def f()  { return true; return unit; }5
+error1
+061
+def f()  { if (true) { return true; } else { return unit; } }5
+error1
+056
+def f()  { while (false) { return true; } return unit; }5
+error1
+047
+def f()  { return true; return $x : Int => x; }5
+error1
+070
+def f()  { if (true) { return true; } else { return $x : Int => x; } }5
+error1
+065
+def f()  { while (false) { return true; } return $x : Int => x; }5
+error1
+041
+def f()  { return true; return $x => x; }5
+error1
+064
+def f()  { if (true) { return true; } else { return $x => x; } }5
+error1
+059
+def f()  { while (false) { return true; } return $x => x; }5
+error1
+037
+def f()  { return true; return [1]; }5
+error1
+060
+def f()  { if (true) { return true; } else { return [1]; } }5
+error1
+055
+def f()  { while (false) { return true; } return [1]; }5
+error1
+035
+def f()  { return unit; return 1; }5
+error1
+058
+def f()  { if (true) { return unit; } else { return 1; } }5
+error1
+053
+def f()  { while (false) { return unit; } return 1; }5
+error1
+038
+def f()  { return unit; return true; }5
+error1
+061
+def f()  { if (true) { return unit; } else { return true; } }5
+error1
+056
+def f()  { while (false) { return unit; } return true; }5
+error1
+038
+def f()  { return unit; return unit; }2
+ok1
+11
+f22
+["Func",[["Unit",[]]]]1
+01
+161
+def f()  { if (true) { return unit; } else { return unit; } }2
+ok1
+11
+f22
+["Func",[["Unit",[]]]]1
+01
+156
+def f()  { while (false) { return unit; } return unit; }2
+ok1
+11
+f22
+["Func",[["Unit",[]]]]1
+01
+147
+def f()  { return unit; return $x : Int => x; }5
+error1
+070
+def f()  { if (true) { return unit; } else { return $x : Int => x; } }5
+error1
+065
+def f()  { while (false) { return unit; } return $x : Int => x; }5
+error1
+041
+def f()  { return unit; return $x => x; }5
+error1
+064
+def f()  { if (true) { return unit; } else { return $x => x; } }5
+error1
+059
+def f()  { while (false) { return unit; } return $x => x; }5
+error1
+037
+def f()  { return unit; return [1]; }5
+error1
+060
+def f()  { if (true) { return unit; } else { return [1]; } }5
+error1
+055
+def f()  { while (false) { return unit; } return [1]; }5
+error1
+044
+def f()  { return $x : Int => x; return 1; }5
+error1
+067
+def f()  { if (true) { return $x : Int => x; } else { return 1; } }5
+error1
+062
+def f()  { while (false) { return $x : Int => x; } return 1; }5
+error1
+047
+def f()  { return $x : Int => x; return true; }5
+error1
+070
+def f()  { if (true) { return $x : Int => x; } else { return true; } }5
+error1
+065
+def f()  { while (false) { return $x : Int => x; } return true; }5
+error1
+047
+def f()  { return $x : Int => x; return unit; }5
+error1
+070
+def f()  { if (true) { return $x : Int => x; } else { return unit; } }5
+error1
+065
+def f()  { while (false) { return $x : Int => x; } return unit; }5
+error1
+056
+def f()  { return $x : Int => x; return $x : Int => x; }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+179
+def f()  { if (true) { return $x : Int => x; } else { return $x : Int => x; } }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+174
+def f()  { while (false) { return $x : Int => x; } return $x : Int => x; }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+150
+def f()  { return $x : Int => x; return $x => x; }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+173
+def f()  { if (true) { return $x : Int => x; } else { return $x => x; } }5
+error1
+068
+def f()  { while (false) { return $x : Int => x; } return $x => x; }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+146
+def f()  { return $x : Int => x; return [1]; }5
+error1
+069
+def f()  { if (true) { return $x : Int => x; } else { return [1]; } }5
+error1
+064
+def f()  { while (false) { return $x : Int => x; } return [1]; }5
+error1
+038
+def f()  { return $x => x; return 1; }5
+error1
+061
+def f()  { if (true) { return $x => x; } else { return 1; } }5
+error1
+056
+def f()  { while (false) { return $x => x; } return 1; }5
+error1
+041
+def f()  { return $x => x; return true; }5
+error1
+064
+def f()  { if (true) { return $x => x; } else { return true; } }5
+error1
+059
+def f()  { while (false) { return $x => x; } return true; }5
+error1
+041
+def f()  { return $x => x; return unit; }5
+error1
+064
+def f()  { if (true) { return $x => x; } else { return unit; } }5
+error1
+059
+def f()  { while (false) { return $x => x; } return unit; }5
+error1
+050
+def f()  { return $x => x; return $x : Int => x; }5
+error1
+073
+def f()  { if (true) { return $x => x; } else { return $x : Int => x; } }5
+error1
+068
+def f()  { while (false) { return $x => x; } return $x : Int => x; }5
+error1
+044
+def f()  { return $x => x; return $x => x; }5
+error1
+067
+def f()  { if (true) { return $x => x; } else { return $x => x; } }5
+error1
+062
+def f()  { while (false) { return $x => x; } return $x => x; }5
+error1
+040
+def f()  { return $x => x; return [1]; }5
+error1
+063
+def f()  { if (true) { return $x => x; } else { return [1]; } }5
+error1
+058
+def f()  { while (false) { return $x => x; } return [1]; }5
+error1
+034
+def f()  { return [1]; return 1; }5
+error1
+057
+def f()  { if (true) { return [1]; } else { return 1; } }5
+error1
+052
+def f()  { while (false) { return [1]; } return 1; }5
+error1
+037
+def f()  { return [1]; return true; }5
+error1
+060
+def f()  { if (true) { return [1]; } else { return true; } }5
+error1
+055
+def f()  { while (false) { return [1]; } return true; }5
+error1
+037
+def f()  { return [1]; return unit; }5
+error1
+060
+def f()  { if (true) { return [1]; } else { return unit; } }5
+error1
+055
+def f()  { while (false) { return [1]; } return unit; }5
+error1
+046
+def f()  { return [1]; return $x : Int => x; }5
+error1
+069
+def f()  { if (true) { return [1]; } else { return $x : Int => x; } }5
+error1
+064
+def f()  { while (false) { return [1]; } return $x : Int => x; }5
+error1
+040
+def f()  { return [1]; return $x => x; }5
+error1
+063
+def f()  { if (true) { return [1]; } else { return $x => x; } }5
+error1
+058
+def f()  { while (false) { return [1]; } return $x => x; }5
+error1
+036
+def f()  { return [1]; return [1]; }2
+ok1
+11
+f33
+["Func",[["Array",[["Int",[]]]]]]1
+01
+159
+def f()  { if (true) { return [1]; } else { return [1]; } }2
+ok1
+11
+f33
+["Func",[["Array",[["Int",[]]]]]]1
+01
+154
+def f()  { while (false) { return [1]; } return [1]; }2
+ok1
+11
+f33
+["Func",[["Array",[["Int",[]]]]]]1
+01
+137
+def f() : Int { return 1; return 1; }2
+ok1
+11
+f21
+["Func",[["Int",[]]]]1
+01
+160
+def f() : Int { if (true) { return 1; } else { return 1; } }2
+ok1
+11
+f21
+["Func",[["Int",[]]]]1
+01
+155
+def f() : Int { while (false) { return 1; } return 1; }2
+ok1
+11
+f21
+["Func",[["Int",[]]]]1
+01
+140
+def f() : Int { return 1; return true; }5
+error1
+063
+def f() : Int { if (true) { return 1; } else { return true; } }5
+error1
+058
+def f() : Int { while (false) { return 1; } return true; }5
+error1
+040
+def f() : Int { return 1; return unit; }5
+error1
+063
+def f() : Int { if (true) { return 1; } else { return unit; } }5
+error1
+058
+def f() : Int { while (false) { return 1; } return unit; }5
+error1
+049
+def f() : Int { return 1; return $x : Int => x; }5
+error1
+072
+def f() : Int { if (true) { return 1; } else { return $x : Int => x; } }5
+error1
+067
+def f() : Int { while (false) { return 1; } return $x : Int => x; }5
+error1
+043
+def f() : Int { return 1; return $x => x; }5
+error1
+066
+def f() : Int { if (true) { return 1; } else { return $x => x; } }5
+error1
+061
+def f() : Int { while (false) { return 1; } return $x => x; }5
+error1
+039
+def f() : Int { return 1; return [1]; }5
+error1
+062
+def f() : Int { if (true) { return 1; } else { return [1]; } }5
+error1
+057
+def f() : Int { while (false) { return 1; } return [1]; }5
+error1
+040
+def f() : Int { return true; return 1; }5
+error1
+063
+def f() : Int { if (true) { return true; } else { return 1; } }5
+error1
+058
+def f() : Int { while (false) { return true; } return 1; }5
+error1
+043
+def f() : Int { return true; return true; }5
+error1
+066
+def f() : Int { if (true) { return true; } else { return true; } }5
+error1
+061
+def f() : Int { while (false) { return true; } return true; }5
+error1
+043
+def f() : Int { return true; return unit; }5
+error1
+066
+def f() : Int { if (true) { return true; } else { return unit; } }5
+error1
+061
+def f() : Int { while (false) { return true; } return unit; }5
+error1
+052
+def f() : Int { return true; return $x : Int => x; }5
+error1
+075
+def f() : Int { if (true) { return true; } else { return $x : Int => x; } }5
+error1
+070
+def f() : Int { while (false) { return true; } return $x : Int => x; }5
+error1
+046
+def f() : Int { return true; return $x => x; }5
+error1
+069
+def f() : Int { if (true) { return true; } else { return $x => x; } }5
+error1
+064
+def f() : Int { while (false) { return true; } return $x => x; }5
+error1
+042
+def f() : Int { return true; return [1]; }5
+error1
+065
+def f() : Int { if (true) { return true; } else { return [1]; } }5
+error1
+060
+def f() : Int { while (false) { return true; } return [1]; }5
+error1
+040
+def f() : Int { return unit; return 1; }5
+error1
+063
+def f() : Int { if (true) { return unit; } else { return 1; } }5
+error1
+058
+def f() : Int { while (false) { return unit; } return 1; }5
+error1
+043
+def f() : Int { return unit; return true; }5
+error1
+066
+def f() : Int { if (true) { return unit; } else { return true; } }5
+error1
+061
+def f() : Int { while (false) { return unit; } return true; }5
+error1
+043
+def f() : Int { return unit; return unit; }5
+error1
+066
+def f() : Int { if (true) { return unit; } else { return unit; } }5
+error1
+061
+def f() : Int { while (false) { return unit; } return unit; }5
+error1
+052
+def f() : Int { return unit; return $x : Int => x; }5
+error1
+075
+def f() : Int { if (true) { return unit; } else { return $x : Int => x; } }5
+error1
+070
+def f() : Int { while (false) { return unit; } return $x : Int => x; }5
+error1
+046
+def f() : Int { return unit; return $x => x; }5
+error1
+069
+def f() : Int { if (true) { return unit; } else { return $x => x; } }5
+error1
+064
+def f() : Int { while (false) { return unit; } return $x => x; }5
+error1
+042
+def f() : Int { return unit; return [1]; }5
+error1
+065
+def f() : Int { if (true) { return unit; } else { return [1]; } }5
+error1
+060
+def f() : Int { while (false) { return unit; } return [1]; }5
+error1
+049
+def f() : Int { return $x : Int => x; return 1; }5
+error1
+072
+def f() : Int { if (true) { return $x : Int => x; } else { return 1; } }5
+error1
+067
+def f() : Int { while (false) { return $x : Int => x; } return 1; }5
+error1
+052
+def f() : Int { return $x : Int => x; return true; }5
+error1
+075
+def f() : Int { if (true) { return $x : Int => x; } else { return true; } }5
+error1
+070
+def f() : Int { while (false) { return $x : Int => x; } return true; }5
+error1
+052
+def f() : Int { return $x : Int => x; return unit; }5
+error1
+075
+def f() : Int { if (true) { return $x : Int => x; } else { return unit; } }5
+error1
+070
+def f() : Int { while (false) { return $x : Int => x; } return unit; }5
+error1
+061
+def f() : Int { return $x : Int => x; return $x : Int => x; }5
+error1
+084
+def f() : Int { if (true) { return $x : Int => x; } else { return $x : Int => x; } }5
+error1
+079
+def f() : Int { while (false) { return $x : Int => x; } return $x : Int => x; }5
+error1
+055
+def f() : Int { return $x : Int => x; return $x => x; }5
+error1
+078
+def f() : Int { if (true) { return $x : Int => x; } else { return $x => x; } }5
+error1
+073
+def f() : Int { while (false) { return $x : Int => x; } return $x => x; }5
+error1
+051
+def f() : Int { return $x : Int => x; return [1]; }5
+error1
+074
+def f() : Int { if (true) { return $x : Int => x; } else { return [1]; } }5
+error1
+069
+def f() : Int { while (false) { return $x : Int => x; } return [1]; }5
+error1
+043
+def f() : Int { return $x => x; return 1; }5
+error1
+066
+def f() : Int { if (true) { return $x => x; } else { return 1; } }5
+error1
+061
+def f() : Int { while (false) { return $x => x; } return 1; }5
+error1
+046
+def f() : Int { return $x => x; return true; }5
+error1
+069
+def f() : Int { if (true) { return $x => x; } else { return true; } }5
+error1
+064
+def f() : Int { while (false) { return $x => x; } return true; }5
+error1
+046
+def f() : Int { return $x => x; return unit; }5
+error1
+069
+def f() : Int { if (true) { return $x => x; } else { return unit; } }5
+error1
+064
+def f() : Int { while (false) { return $x => x; } return unit; }5
+error1
+055
+def f() : Int { return $x => x; return $x : Int => x; }5
+error1
+078
+def f() : Int { if (true) { return $x => x; } else { return $x : Int => x; } }5
+error1
+073
+def f() : Int { while (false) { return $x => x; } return $x : Int => x; }5
+error1
+049
+def f() : Int { return $x => x; return $x => x; }5
+error1
+072
+def f() : Int { if (true) { return $x => x; } else { return $x => x; } }5
+error1
+067
+def f() : Int { while (false) { return $x => x; } return $x => x; }5
+error1
+045
+def f() : Int { return $x => x; return [1]; }5
+error1
+068
+def f() : Int { if (true) { return $x => x; } else { return [1]; } }5
+error1
+063
+def f() : Int { while (false) { return $x => x; } return [1]; }5
+error1
+039
+def f() : Int { return [1]; return 1; }5
+error1
+062
+def f() : Int { if (true) { return [1]; } else { return 1; } }5
+error1
+057
+def f() : Int { while (false) { return [1]; } return 1; }5
+error1
+042
+def f() : Int { return [1]; return true; }5
+error1
+065
+def f() : Int { if (true) { return [1]; } else { return true; } }5
+error1
+060
+def f() : Int { while (false) { return [1]; } return true; }5
+error1
+042
+def f() : Int { return [1]; return unit; }5
+error1
+065
+def f() : Int { if (true) { return [1]; } else { return unit; } }5
+error1
+060
+def f() : Int { while (false) { return [1]; } return unit; }5
+error1
+051
+def f() : Int { return [1]; return $x : Int => x; }5
+error1
+074
+def f() : Int { if (true) { return [1]; } else { return $x : Int => x; } }5
+error1
+069
+def f() : Int { while (false) { return [1]; } return $x : Int => x; }5
+error1
+045
+def f() : Int { return [1]; return $x => x; }5
+error1
+068
+def f() : Int { if (true) { return [1]; } else { return $x => x; } }5
+error1
+063
+def f() : Int { while (false) { return [1]; } return $x => x; }5
+error1
+041
+def f() : Int { return [1]; return [1]; }5
+error1
+064
+def f() : Int { if (true) { return [1]; } else { return [1]; } }5
+error1
+059
+def f() : Int { while (false) { return [1]; } return [1]; }5
+error1
+044
+def f() : Int -> Int { return 1; return 1; }5
+error1
+067
+def f() : Int -> Int { if (true) { return 1; } else { return 1; } }5
+error1
+062
+def f() : Int -> Int { while (false) { return 1; } return 1; }5
+error1
+047
+def f() : Int -> Int { return 1; return true; }5
+error1
+070
+def f() : Int -> Int { if (true) { return 1; } else { return true; } }5
+error1
+065
+def f() : Int -> Int { while (false) { return 1; } return true; }5
+error1
+047
+def f() : Int -> Int { return 1; return unit; }5
+error1
+070
+def f() : Int -> Int { if (true) { return 1; } else { return unit; } }5
+error1
+065
+def f() : Int -> Int { while (false) { return 1; } return unit; }5
+error1
+056
+def f() : Int -> Int { return 1; return $x : Int => x; }5
+error1
+079
+def f() : Int -> Int { if (true) { return 1; } else { return $x : Int => x; } }5
+error1
+074
+def f() : Int -> Int { while (false) { return 1; } return $x : Int => x; }5
+error1
+050
+def f() : Int -> Int { return 1; return $x => x; }5
+error1
+073
+def f() : Int -> Int { if (true) { return 1; } else { return $x => x; } }5
+error1
+068
+def f() : Int -> Int { while (false) { return 1; } return $x => x; }5
+error1
+046
+def f() : Int -> Int { return 1; return [1]; }5
+error1
+069
+def f() : Int -> Int { if (true) { return 1; } else { return [1]; } }5
+error1
+064
+def f() : Int -> Int { while (false) { return 1; } return [1]; }5
+error1
+047
+def f() : Int -> Int { return true; return 1; }5
+error1
+070
+def f() : Int -> Int { if (true) { return true; } else { return 1; } }5
+error1
+065
+def f() : Int -> Int { while (false) { return true; } return 1; }5
+error1
+050
+def f() : Int -> Int { return true; return true; }5
+error1
+073
+def f() : Int -> Int { if (true) { return true; } else { return true; } }5
+error1
+068
+def f() : Int -> Int { while (false) { return true; } return true; }5
+error1
+050
+def f() : Int -> Int { return true; return unit; }5
+error1
+073
+def f() : Int -> Int { if (true) { return true; } else { return unit; } }5
+error1
+068
+def f() : Int -> Int { while (false) { return true; } return unit; }5
+error1
+059
+def f() : Int -> Int { return true; return $x : Int => x; }5
+error1
+082
+def f() : Int -> Int { if (true) { return true; } else { return $x : Int => x; } }5
+error1
+077
+def f() : Int -> Int { while (false) { return true; } return $x : Int => x; }5
+error1
+053
+def f() : Int -> Int { return true; return $x => x; }5
+error1
+076
+def f() : Int -> Int { if (true) { return true; } else { return $x => x; } }5
+error1
+071
+def f() : Int -> Int { while (false) { return true; } return $x => x; }5
+error1
+049
+def f() : Int -> Int { return true; return [1]; }5
+error1
+072
+def f() : Int -> Int { if (true) { return true; } else { return [1]; } }5
+error1
+067
+def f() : Int -> Int { while (false) { return true; } return [1]; }5
+error1
+047
+def f() : Int -> Int { return unit; return 1; }5
+error1
+070
+def f() : Int -> Int { if (true) { return unit; } else { return 1; } }5
+error1
+065
+def f() : Int -> Int { while (false) { return unit; } return 1; }5
+error1
+050
+def f() : Int -> Int { return unit; return true; }5
+error1
+073
+def f() : Int -> Int { if (true) { return unit; } else { return true; } }5
+error1
+068
+def f() : Int -> Int { while (false) { return unit; } return true; }5
+error1
+050
+def f() : Int -> Int { return unit; return unit; }5
+error1
+073
+def f() : Int -> Int { if (true) { return unit; } else { return unit; } }5
+error1
+068
+def f() : Int -> Int { while (false) { return unit; } return unit; }5
+error1
+059
+def f() : Int -> Int { return unit; return $x : Int => x; }5
+error1
+082
+def f() : Int -> Int { if (true) { return unit; } else { return $x : Int => x; } }5
+error1
+077
+def f() : Int -> Int { while (false) { return unit; } return $x : Int => x; }5
+error1
+053
+def f() : Int -> Int { return unit; return $x => x; }5
+error1
+076
+def f() : Int -> Int { if (true) { return unit; } else { return $x => x; } }5
+error1
+071
+def f() : Int -> Int { while (false) { return unit; } return $x => x; }5
+error1
+049
+def f() : Int -> Int { return unit; return [1]; }5
+error1
+072
+def f() : Int -> Int { if (true) { return unit; } else { return [1]; } }5
+error1
+067
+def f() : Int -> Int { while (false) { return unit; } return [1]; }5
+error1
+056
+def f() : Int -> Int { return $x : Int => x; return 1; }5
+error1
+079
+def f() : Int -> Int { if (true) { return $x : Int => x; } else { return 1; } }5
+error1
+074
+def f() : Int -> Int { while (false) { return $x : Int => x; } return 1; }5
+error1
+059
+def f() : Int -> Int { return $x : Int => x; return true; }5
+error1
+082
+def f() : Int -> Int { if (true) { return $x : Int => x; } else { return true; } }5
+error1
+077
+def f() : Int -> Int { while (false) { return $x : Int => x; } return true; }5
+error1
+059
+def f() : Int -> Int { return $x : Int => x; return unit; }5
+error1
+082
+def f() : Int -> Int { if (true) { return $x : Int => x; } else { return unit; } }5
+error1
+077
+def f() : Int -> Int { while (false) { return $x : Int => x; } return unit; }5
+error1
+068
+def f() : Int -> Int { return $x : Int => x; return $x : Int => x; }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+191
+def f() : Int -> Int { if (true) { return $x : Int => x; } else { return $x : Int => x; } }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+186
+def f() : Int -> Int { while (false) { return $x : Int => x; } return $x : Int => x; }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+162
+def f() : Int -> Int { return $x : Int => x; return $x => x; }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+185
+def f() : Int -> Int { if (true) { return $x : Int => x; } else { return $x => x; } }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+180
+def f() : Int -> Int { while (false) { return $x : Int => x; } return $x => x; }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+158
+def f() : Int -> Int { return $x : Int => x; return [1]; }5
+error1
+081
+def f() : Int -> Int { if (true) { return $x : Int => x; } else { return [1]; } }5
+error1
+076
+def f() : Int -> Int { while (false) { return $x : Int => x; } return [1]; }5
+error1
+050
+def f() : Int -> Int { return $x => x; return 1; }5
+error1
+073
+def f() : Int -> Int { if (true) { return $x => x; } else { return 1; } }5
+error1
+068
+def f() : Int -> Int { while (false) { return $x => x; } return 1; }5
+error1
+053
+def f() : Int -> Int { return $x => x; return true; }5
+error1
+076
+def f() : Int -> Int { if (true) { return $x => x; } else { return true; } }5
+error1
+071
+def f() : Int -> Int { while (false) { return $x => x; } return true; }5
+error1
+053
+def f() : Int -> Int { return $x => x; return unit; }5
+error1
+076
+def f() : Int -> Int { if (true) { return $x => x; } else { return unit; } }5
+error1
+071
+def f() : Int -> Int { while (false) { return $x => x; } return unit; }5
+error1
+062
+def f() : Int -> Int { return $x => x; return $x : Int => x; }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+185
+def f() : Int -> Int { if (true) { return $x => x; } else { return $x : Int => x; } }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+180
+def f() : Int -> Int { while (false) { return $x => x; } return $x : Int => x; }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+156
+def f() : Int -> Int { return $x => x; return $x => x; }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+179
+def f() : Int -> Int { if (true) { return $x => x; } else { return $x => x; } }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+174
+def f() : Int -> Int { while (false) { return $x => x; } return $x => x; }2
+ok1
+11
+f43
+["Func",[["Func",[["Int",[]],["Int",[]]]]]]1
+01
+152
+def f() : Int -> Int { return $x => x; return [1]; }5
+error1
+075
+def f() : Int -> Int { if (true) { return $x => x; } else { return [1]; } }5
+error1
+070
+def f() : Int -> Int { while (false) { return $x => x; } return [1]; }5
+error1
+046
+def f() : Int -> Int { return [1]; return 1; }5
+error1
+069
+def f() : Int -> Int { if (true) { return [1]; } else { return 1; } }5
+error1
+064
+def f() : Int -> Int { while (false) { return [1]; } return 1; }5
+error1
+049
+def f() : Int -> Int { return [1]; return true; }5
+error1
+072
+def f() : Int -> Int { if (true) { return [1]; } else { return true; } }5
+error1
+067
+def f() : Int -> Int { while (false) { return [1]; } return true; }5
+error1
+049
+def f() : Int -> Int { return [1]; return unit; }5
+error1
+072
+def f() : Int -> Int { if (true) { return [1]; } else { return unit; } }5
+error1
+067
+def f() : Int -> Int { while (false) { return [1]; } return unit; }5
+error1
+058
+def f() : Int -> Int { return [1]; return $x : Int => x; }5
+error1
+081
+def f() : Int -> Int { if (true) { return [1]; } else { return $x : Int => x; } }5
+error1
+076
+def f() : Int -> Int { while (false) { return [1]; } return $x : Int => x; }5
+error1
+052
+def f() : Int -> Int { return [1]; return $x => x; }5
+error1
+075
+def f() : Int -> Int { if (true) { return [1]; } else { return $x => x; } }5
+error1
+070
+def f() : Int -> Int { while (false) { return [1]; } return $x => x; }5
+error1
+048
+def f() : Int -> Int { return [1]; return [1]; }5
+error1
+071
+def f() : Int -> Int { if (true) { return [1]; } else { return [1]; } }5
+error1
+066
+def f() : Int -> Int { while (false) { return [1]; } return [1]; }5
+error1
+0

@@ -1,0 +1,16 @@
+13
+module errors10
+link-error11
+app/main.ms1
+17
+${CASE}1
+211
+app/main.ms33
+module app.main; import dep.util;11
+dep/util.ms52
+module dep.util; export val x = 1; export val x = 2;0
+11
+4
+List0
+1
+0

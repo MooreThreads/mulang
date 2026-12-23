@@ -1,0 +1,41 @@
+[package]
+name = "mugame-examples"
+version = "0.1.0"
+source-root = "."
+test-root = "tests"
+
+[[bin]]
+name = "othello"
+path = "othello.ms"
+
+[[bin]]
+name = "snake"
+path = "snake.ms"
+
+[[bin]]
+name = "bouncing_ball"
+path = "bouncing_ball.ms"
+
+[[bin]]
+name = "tank3d"
+path = "tank3d.ms"
+
+[[test]]
+name = "othello"
+path = "tests/othello_test.ms"
+
+[[bin]]
+name = "othello_infer"
+path = "othello_infer.ms"
+
+[[bin]]
+name = "othello_profile"
+path = "othello_profile.ms"
+
+[[test]]
+name = "othello_inference"
+path = "tests/othello_inference_test.ms"
+
+[[test]]
+name = "othello_loading"
+path = "tests/othello_loading_test.ms"

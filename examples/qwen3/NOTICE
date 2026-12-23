@@ -1,0 +1,16 @@
+Qwen3 functional inference example for Mulang
+
+Model architecture and reference numerical behavior are adapted from:
+  reasoning-from-scratch / reasoning_from_scratch/qwen3.py
+  Copyright (c) Sebastian Raschka
+  https://github.com/rasbt/reasoning-from-scratch
+  Apache License, Version 2.0 (see LICENSE.reference)
+
+Changes: functional Mulang forward/generation, explicit packed parameters and
+KV cache, native BPE tokenizer, F32 execution, muBLAS/muDNN operator dispatch.
+
+Input assets (not redistributed by this example):
+  musaInfer/qwen3/qwen3-0.6B-base.pth and tokenizer-base.json
+  Upstream download source: https://huggingface.co/rasbt/qwen3-from-scratch
+  Qwen3-0.6B base checkpoint SHA256:
+  ff38e5cc1530161ca5d68f6284f9343e58d637358b2bee9cc37e781b1c440443

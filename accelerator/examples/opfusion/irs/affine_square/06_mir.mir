@@ -1,0 +1,81 @@
+module {
+  mir.kernel @affine_kernel source, @affine {
+    %x = mir.input : buffer<global,?xf32>
+    %ot = mir.input : buffer<global,?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v75 = mir.global_load_f32 %x, %i : f32
+      %v1_value = mir.float_constant_f32 1.5 : f32
+      %v2_value = mir.float_mul_f32 %v75, %v1_value : f32
+      %v3_value = mir.float_constant_f32 0.25 : f32
+      %ot_value = mir.float_sub_f32 %v2_value, %v3_value : f32
+      mir.global_store_f32 %ot_value, %ot, %i
+    }
+    mir.output %ot
+    mir.return
+  }
+  mir.kernel @square_kernel source, @square {
+    %x = mir.input : buffer<global,?xf32>
+    %ot = mir.input : buffer<global,?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v88 = mir.global_load_f32 %x, %i : f32
+      %ot_value = mir.float_mul_f32 %v88, %v88 : f32
+      mir.global_store_f32 %ot_value, %ot, %i
+    }
+    mir.output %ot
+    mir.return
+  }
+  mir.kernel @manual_affine_square_kernel source, @manual_affine_square {
+    %x = mir.input : buffer<global,?xf32>
+    %ot = mir.input : buffer<global,?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v98 = mir.global_load_f32 %x, %i : f32
+      %v30_value = mir.float_constant_f32 1.5 : f32
+      %v31_value = mir.float_mul_f32 %v98, %v30_value : f32
+      %v32_value = mir.float_constant_f32 0.25 : f32
+      %temp_value = mir.float_sub_f32 %v31_value, %v32_value : f32
+      %ot_value = mir.float_mul_f32 %temp_value, %temp_value : f32
+      mir.global_store_f32 %ot_value, %ot, %i
+    }
+    mir.output %ot
+    mir.return
+  }
+  mir.kernel @fused_affine_square_kernel source, @fused_affine_square {
+    %x = mir.input : buffer<global,?xf32>
+    %ot_1 = mir.input : buffer<global,?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v112 = mir.global_load_f32 %x, %i : f32
+      %v1_value = mir.float_constant_f32 1.5 : f32
+      %v2_value = mir.float_mul_f32 %v112, %v1_value : f32
+      %v3_value = mir.float_constant_f32 0.25 : f32
+      %ot_value = mir.float_sub_f32 %v2_value, %v3_value : f32
+      %ot_1_value = mir.float_mul_f32 %ot_value, %ot_value : f32
+      mir.global_store_f32 %ot_1_value, %ot_1, %i
+    }
+    mir.output %ot_1
+    mir.return
+  }
+}

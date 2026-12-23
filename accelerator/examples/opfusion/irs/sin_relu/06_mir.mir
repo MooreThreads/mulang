@@ -1,0 +1,93 @@
+module {
+  mir.kernel @wave_kernel source, @wave {
+    %x = mir.input : buffer<global,?xf32>
+    %ot = mir.input : buffer<global,?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v75 = mir.global_load_f32 %x, %i : f32
+      %ot_value = mir.sin_f32 %v75 : f32
+      mir.global_store_f32 %ot_value, %ot, %i
+    }
+    mir.output %ot
+    mir.return
+  }
+  mir.kernel @positive_kernel source, @positive {
+    %x = mir.input : buffer<global,?xf32>
+    %ot = mir.input : buffer<global,?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v85 = mir.global_load_f32 %x, %i : f32
+      %v14_value = mir.float_constant_f32 0.0 : f32
+      %v15_value = mir.float_cmp_f32 gt, %v85, %v14_value : bool
+      %ot_value = mir.if %v15_value : f32 {
+        mir.yield %v85
+      } else {
+        %v17_value = mir.float_constant_f32 0.0 : f32
+        mir.yield %v17_value
+      }
+      mir.global_store_f32 %ot_value, %ot, %i
+    }
+    mir.output %ot
+    mir.return
+  }
+  mir.kernel @manual_sin_relu_kernel source, @manual_sin_relu {
+    %x = mir.input : buffer<global,?xf32>
+    %ot = mir.input : buffer<global,?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v98 = mir.global_load_f32 %x, %i : f32
+      %temp_value = mir.sin_f32 %v98 : f32
+      %v31_value = mir.float_constant_f32 0.0 : f32
+      %v32_value = mir.float_cmp_f32 gt, %temp_value, %v31_value : bool
+      %ot_value = mir.if %v32_value : f32 {
+        mir.yield %temp_value
+      } else {
+        %v34_value = mir.float_constant_f32 0.0 : f32
+        mir.yield %v34_value
+      }
+      mir.global_store_f32 %ot_value, %ot, %i
+    }
+    mir.output %ot
+    mir.return
+  }
+  mir.kernel @fused_sin_relu_kernel source, @fused_sin_relu {
+    %x = mir.input : buffer<global,?xf32>
+    %ot_1 = mir.input : buffer<global,?xf32>
+    %N = mir.input : index
+    %tile = mir.block_index x : index
+    %lane = mir.thread_index x : index
+    %block = mir.constant 128 : index
+    %i = mir.index.mul_add %tile, %block, %lane : index
+    %valid = mir.index.less_than %i, %N : bool
+    mir.if %valid {
+      %v112 = mir.global_load_f32 %x, %i : f32
+      %ot_value = mir.sin_f32 %v112 : f32
+      %v14_value = mir.float_constant_f32 0.0 : f32
+      %v15_value = mir.float_cmp_f32 gt, %ot_value, %v14_value : bool
+      %ot_1_value = mir.if %v15_value : f32 {
+        mir.yield %ot_value
+      } else {
+        %v17_value = mir.float_constant_f32 0.0 : f32
+        mir.yield %v17_value
+      }
+      mir.global_store_f32 %ot_1_value, %ot_1, %i
+    }
+    mir.output %ot_1
+    mir.return
+  }
+}

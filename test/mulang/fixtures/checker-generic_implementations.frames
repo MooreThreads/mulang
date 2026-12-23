@@ -1,0 +1,94 @@
+125
+record Box[T] { value : T } implement Box[U] { def get(self : Self) : U { return self.value; } } val n : Int = Box(42).get();2
+ok1
+11
+n10
+["Int",[]]1
+01
+1214
+record Box[T] { var value : T } implement Box[T] { def set(self : Self, value : T) : Unit { self.value = value; } def get(self : Self) : T { return self.value; } } val b = Box(40); b.set(42); val n : Int = b.get();2
+ok1
+21
+b29
+["Record",["Box",["Int",[]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+1133
+record Box[T] { value : T } implement Box[T] { def copy(self : Box[(T)]) : Self { return self; } } val b : Box[Int] = Box(42).copy();2
+ok1
+11
+b29
+["Record",["Box",["Int",[]]]]1
+01
+1222
+record Pair[A,B] { a : A, b : B } implement Pair[X,Y] { def left(self : Self) : X { return self.a; } def right(self : Self) : Y { return self.b; } } val a : Int = Pair(42,true).left(); val b : Bool = Pair(42,true).right();2
+ok1
+21
+a10
+["Int",[]]1
+01
+11
+b11
+["Bool",[]]1
+01
+1140
+record Box[T] { value : T } implement Box[T] { def get(self : Self) : T { return self.value; } } val get = Box(42).get; val n : Int = get();2
+ok1
+23
+get21
+["Func",[["Int",[]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+1229
+data Option[T] = None | Some { value : T }; implement Option[U] { def unwrap(self : Self, fallback : U) : U { match self { case None => return fallback; case Some { value } => return value; } } } val n : Int = Some(42).unwrap(0);2
+ok1
+11
+n10
+["Int",[]]1
+01
+1232
+data List[T] = Nil | Cons { head : T, tail : List[T] }; implement List[T] { def head(self : Self, fallback : T) : T { match self { case Nil => return fallback; case Cons { head } => return head; } } } val n = Cons(42,Nil()).head(0);2
+ok1
+11
+n10
+["Int",[]]1
+01
+1147
+record Box[T] { value : T } implement Box[T] { def plus(self : Self, x : T, y : T) : T { return x; } } val f = Box(1).plus(42); val n : Int = f(7);2
+ok1
+21
+f32
+["Func",[["Int",[]],["Int",[]]]]1
+01
+11
+n10
+["Int",[]]1
+01
+144
+record Box[T] { value : T } implement Box {}5
+error1
+049
+record Box[T] { value : T } implement Box[T,U] {}5
+error1
+049
+record Box[T] { value : T } implement Box[U,U] {}5
+error1
+095
+record Box[T] { value : T } implement Box[T] { def get(self : Box) : T { return self.value; } }5
+error1
+076
+record Box[T] { value : T } implement Box[T] { def get() : T { return 0; } }5
+error1
+0144
+record Box[T] { value : T } implement Box[T] { def get(self : Self) : T { return self.value; } def get(self : Self) : T { return self.value; } }5
+error1
+0121
+record Box[T] { value : T } implement Box[T] { def use(self : Self, n : T) : T { return n; } } val x = Box(42).use(true);5
+error1
+0

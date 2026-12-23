@@ -1,0 +1,20 @@
+module {
+  gir.kernel @vector_relu_kernel source, @vector_relu {
+    %x = gir.input : buffer<global, ?xf32>
+    %ot = gir.input : buffer<global, ?xf32>
+    %N = gir.input : index
+    %tile = gir.block_id x : index
+    %lane = gir.thread_id x : index
+    %block = gir.constant 128 : index
+    %i = gir.index.mul_add %tile, %block, %lane : index
+    %valid = gir.index.less_than %i, %N : bool
+    gir.if %valid {
+      %v23 = gir.load %x, %i : f32
+      %v1_value = gir.float.constant 0.0 : f32
+      %ot_value = gir.fmaxf %v23, %v1_value : f32
+      gir.store %ot_value, %ot, %i
+    }
+    gir.output %ot
+    gir.return
+  }
+}

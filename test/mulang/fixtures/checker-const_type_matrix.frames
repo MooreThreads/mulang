@@ -1,0 +1,529 @@
+64
+record Box[N : Int] { value : Int } val a : Box[0] = Box[0](42);2
+ok1
+11
+a33
+["Record",["Box",["ConstInt",0]]]1
+01
+177
+data Choice[N : Int] = Some { value : Int }; val a : Choice[0] = Some[0](42);2
+ok1
+11
+a37
+["Variant",["Choice",["ConstInt",0]]]1
+01
+1100
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,0,3] = Buffer[Int,0,3]([42]);2
+ok1
+11
+a62
+["Record",["Buffer",["Int",[]],["ConstInt",0],["ConstInt",3]]]1
+01
+1113
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[0](Box[0](42));2
+ok1
+11
+a33
+["Record",["Box",["ConstInt",0]]]1
+01
+164
+record Box[N : Int] { value : Int } val a : Box[0] = Box[1](42);5
+error1
+077
+data Choice[N : Int] = Some { value : Int }; val a : Choice[0] = Some[1](42);5
+error1
+0100
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,0,3] = Buffer[Int,1,3]([42]);5
+error1
+0113
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[0](Box[1](42));5
+error1
+064
+record Box[N : Int] { value : Int } val a : Box[0] = Box[2](42);5
+error1
+077
+data Choice[N : Int] = Some { value : Int }; val a : Choice[0] = Some[2](42);5
+error1
+0100
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,0,3] = Buffer[Int,2,3]([42]);5
+error1
+0113
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[0](Box[2](42));5
+error1
+066
+record Box[N : Int] { value : Int } val a : Box[0] = Box[0-2](42);5
+error1
+079
+data Choice[N : Int] = Some { value : Int }; val a : Choice[0] = Some[0-2](42);5
+error1
+0102
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,0,3] = Buffer[Int,0-2,3]([42]);5
+error1
+0115
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[0](Box[0-2](42));5
+error1
+073
+record Box[N : Int] { value : Int } val a : Box[0] = Box[2147483648](42);5
+error1
+086
+data Choice[N : Int] = Some { value : Int }; val a : Choice[0] = Some[2147483648](42);5
+error1
+0109
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,0,3] = Buffer[Int,2147483648,3]([42]);5
+error1
+0122
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[0](Box[2147483648](42));5
+error1
+082
+record Box[N : Int] { value : Int } val a : Box[0] = Box[4611686018427387903](42);5
+error1
+095
+data Choice[N : Int] = Some { value : Int }; val a : Choice[0] = Some[4611686018427387903](42);5
+error1
+0118
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,0,3] = Buffer[Int,4611686018427387903,3]([42]);5
+error1
+0131
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[0](Box[4611686018427387903](42));5
+error1
+064
+record Box[N : Int] { value : Int } val a : Box[1] = Box[0](42);5
+error1
+077
+data Choice[N : Int] = Some { value : Int }; val a : Choice[1] = Some[0](42);5
+error1
+0100
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,1,3] = Buffer[Int,0,3]([42]);5
+error1
+0113
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[1](Box[0](42));5
+error1
+064
+record Box[N : Int] { value : Int } val a : Box[1] = Box[1](42);2
+ok1
+11
+a33
+["Record",["Box",["ConstInt",1]]]1
+01
+177
+data Choice[N : Int] = Some { value : Int }; val a : Choice[1] = Some[1](42);2
+ok1
+11
+a37
+["Variant",["Choice",["ConstInt",1]]]1
+01
+1100
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,1,3] = Buffer[Int,1,3]([42]);2
+ok1
+11
+a62
+["Record",["Buffer",["Int",[]],["ConstInt",1],["ConstInt",3]]]1
+01
+1113
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[1](Box[1](42));2
+ok1
+11
+a33
+["Record",["Box",["ConstInt",1]]]1
+01
+164
+record Box[N : Int] { value : Int } val a : Box[1] = Box[2](42);5
+error1
+077
+data Choice[N : Int] = Some { value : Int }; val a : Choice[1] = Some[2](42);5
+error1
+0100
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,1,3] = Buffer[Int,2,3]([42]);5
+error1
+0113
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[1](Box[2](42));5
+error1
+066
+record Box[N : Int] { value : Int } val a : Box[1] = Box[0-2](42);5
+error1
+079
+data Choice[N : Int] = Some { value : Int }; val a : Choice[1] = Some[0-2](42);5
+error1
+0102
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,1,3] = Buffer[Int,0-2,3]([42]);5
+error1
+0115
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[1](Box[0-2](42));5
+error1
+073
+record Box[N : Int] { value : Int } val a : Box[1] = Box[2147483648](42);5
+error1
+086
+data Choice[N : Int] = Some { value : Int }; val a : Choice[1] = Some[2147483648](42);5
+error1
+0109
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,1,3] = Buffer[Int,2147483648,3]([42]);5
+error1
+0122
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[1](Box[2147483648](42));5
+error1
+082
+record Box[N : Int] { value : Int } val a : Box[1] = Box[4611686018427387903](42);5
+error1
+095
+data Choice[N : Int] = Some { value : Int }; val a : Choice[1] = Some[4611686018427387903](42);5
+error1
+0118
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,1,3] = Buffer[Int,4611686018427387903,3]([42]);5
+error1
+0131
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[1](Box[4611686018427387903](42));5
+error1
+064
+record Box[N : Int] { value : Int } val a : Box[2] = Box[0](42);5
+error1
+077
+data Choice[N : Int] = Some { value : Int }; val a : Choice[2] = Some[0](42);5
+error1
+0100
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,2,3] = Buffer[Int,0,3]([42]);5
+error1
+0113
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[2](Box[0](42));5
+error1
+064
+record Box[N : Int] { value : Int } val a : Box[2] = Box[1](42);5
+error1
+077
+data Choice[N : Int] = Some { value : Int }; val a : Choice[2] = Some[1](42);5
+error1
+0100
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,2,3] = Buffer[Int,1,3]([42]);5
+error1
+0113
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[2](Box[1](42));5
+error1
+064
+record Box[N : Int] { value : Int } val a : Box[2] = Box[2](42);2
+ok1
+11
+a33
+["Record",["Box",["ConstInt",2]]]1
+01
+177
+data Choice[N : Int] = Some { value : Int }; val a : Choice[2] = Some[2](42);2
+ok1
+11
+a37
+["Variant",["Choice",["ConstInt",2]]]1
+01
+1100
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,2,3] = Buffer[Int,2,3]([42]);2
+ok1
+11
+a62
+["Record",["Buffer",["Int",[]],["ConstInt",2],["ConstInt",3]]]1
+01
+1113
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[2](Box[2](42));2
+ok1
+11
+a33
+["Record",["Box",["ConstInt",2]]]1
+01
+166
+record Box[N : Int] { value : Int } val a : Box[2] = Box[0-2](42);5
+error1
+079
+data Choice[N : Int] = Some { value : Int }; val a : Choice[2] = Some[0-2](42);5
+error1
+0102
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,2,3] = Buffer[Int,0-2,3]([42]);5
+error1
+0115
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[2](Box[0-2](42));5
+error1
+073
+record Box[N : Int] { value : Int } val a : Box[2] = Box[2147483648](42);5
+error1
+086
+data Choice[N : Int] = Some { value : Int }; val a : Choice[2] = Some[2147483648](42);5
+error1
+0109
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,2,3] = Buffer[Int,2147483648,3]([42]);5
+error1
+0122
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[2](Box[2147483648](42));5
+error1
+082
+record Box[N : Int] { value : Int } val a : Box[2] = Box[4611686018427387903](42);5
+error1
+095
+data Choice[N : Int] = Some { value : Int }; val a : Choice[2] = Some[4611686018427387903](42);5
+error1
+0118
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,2,3] = Buffer[Int,4611686018427387903,3]([42]);5
+error1
+0131
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[2](Box[4611686018427387903](42));5
+error1
+065
+record Box[N : Int] { value : Int } val a : Box[-2] = Box[0](42);5
+error1
+078
+data Choice[N : Int] = Some { value : Int }; val a : Choice[-2] = Some[0](42);5
+error1
+0101
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,-2,3] = Buffer[Int,0,3]([42]);5
+error1
+0115
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[0-2](Box[0](42));5
+error1
+065
+record Box[N : Int] { value : Int } val a : Box[-2] = Box[1](42);5
+error1
+078
+data Choice[N : Int] = Some { value : Int }; val a : Choice[-2] = Some[1](42);5
+error1
+0101
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,-2,3] = Buffer[Int,1,3]([42]);5
+error1
+0115
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[0-2](Box[1](42));5
+error1
+065
+record Box[N : Int] { value : Int } val a : Box[-2] = Box[2](42);5
+error1
+078
+data Choice[N : Int] = Some { value : Int }; val a : Choice[-2] = Some[2](42);5
+error1
+0101
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,-2,3] = Buffer[Int,2,3]([42]);5
+error1
+0115
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[0-2](Box[2](42));5
+error1
+067
+record Box[N : Int] { value : Int } val a : Box[-2] = Box[0-2](42);2
+ok1
+11
+a34
+["Record",["Box",["ConstInt",-2]]]1
+01
+180
+data Choice[N : Int] = Some { value : Int }; val a : Choice[-2] = Some[0-2](42);2
+ok1
+11
+a38
+["Variant",["Choice",["ConstInt",-2]]]1
+01
+1103
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,-2,3] = Buffer[Int,0-2,3]([42]);2
+ok1
+11
+a63
+["Record",["Buffer",["Int",[]],["ConstInt",-2],["ConstInt",3]]]1
+01
+1117
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[0-2](Box[0-2](42));2
+ok1
+11
+a34
+["Record",["Box",["ConstInt",-2]]]1
+01
+174
+record Box[N : Int] { value : Int } val a : Box[-2] = Box[2147483648](42);5
+error1
+087
+data Choice[N : Int] = Some { value : Int }; val a : Choice[-2] = Some[2147483648](42);5
+error1
+0110
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,-2,3] = Buffer[Int,2147483648,3]([42]);5
+error1
+0124
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[0-2](Box[2147483648](42));5
+error1
+083
+record Box[N : Int] { value : Int } val a : Box[-2] = Box[4611686018427387903](42);5
+error1
+096
+data Choice[N : Int] = Some { value : Int }; val a : Choice[-2] = Some[4611686018427387903](42);5
+error1
+0119
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,-2,3] = Buffer[Int,4611686018427387903,3]([42]);5
+error1
+0133
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[0-2](Box[4611686018427387903](42));5
+error1
+073
+record Box[N : Int] { value : Int } val a : Box[2147483648] = Box[0](42);5
+error1
+086
+data Choice[N : Int] = Some { value : Int }; val a : Choice[2147483648] = Some[0](42);5
+error1
+0109
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,2147483648,3] = Buffer[Int,0,3]([42]);5
+error1
+0122
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[2147483648](Box[0](42));5
+error1
+073
+record Box[N : Int] { value : Int } val a : Box[2147483648] = Box[1](42);5
+error1
+086
+data Choice[N : Int] = Some { value : Int }; val a : Choice[2147483648] = Some[1](42);5
+error1
+0109
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,2147483648,3] = Buffer[Int,1,3]([42]);5
+error1
+0122
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[2147483648](Box[1](42));5
+error1
+073
+record Box[N : Int] { value : Int } val a : Box[2147483648] = Box[2](42);5
+error1
+086
+data Choice[N : Int] = Some { value : Int }; val a : Choice[2147483648] = Some[2](42);5
+error1
+0109
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,2147483648,3] = Buffer[Int,2,3]([42]);5
+error1
+0122
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[2147483648](Box[2](42));5
+error1
+075
+record Box[N : Int] { value : Int } val a : Box[2147483648] = Box[0-2](42);5
+error1
+088
+data Choice[N : Int] = Some { value : Int }; val a : Choice[2147483648] = Some[0-2](42);5
+error1
+0111
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,2147483648,3] = Buffer[Int,0-2,3]([42]);5
+error1
+0124
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[2147483648](Box[0-2](42));5
+error1
+082
+record Box[N : Int] { value : Int } val a : Box[2147483648] = Box[2147483648](42);2
+ok1
+11
+a42
+["Record",["Box",["ConstInt",2147483648]]]1
+01
+195
+data Choice[N : Int] = Some { value : Int }; val a : Choice[2147483648] = Some[2147483648](42);2
+ok1
+11
+a46
+["Variant",["Choice",["ConstInt",2147483648]]]1
+01
+1118
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,2147483648,3] = Buffer[Int,2147483648,3]([42]);2
+ok1
+11
+a71
+["Record",["Buffer",["Int",[]],["ConstInt",2147483648],["ConstInt",3]]]1
+01
+1131
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[2147483648](Box[2147483648](42));2
+ok1
+11
+a42
+["Record",["Box",["ConstInt",2147483648]]]1
+01
+191
+record Box[N : Int] { value : Int } val a : Box[2147483648] = Box[4611686018427387903](42);5
+error1
+0104
+data Choice[N : Int] = Some { value : Int }; val a : Choice[2147483648] = Some[4611686018427387903](42);5
+error1
+0127
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,2147483648,3] = Buffer[Int,4611686018427387903,3]([42]);5
+error1
+0140
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[2147483648](Box[4611686018427387903](42));5
+error1
+082
+record Box[N : Int] { value : Int } val a : Box[4611686018427387903] = Box[0](42);5
+error1
+095
+data Choice[N : Int] = Some { value : Int }; val a : Choice[4611686018427387903] = Some[0](42);5
+error1
+0118
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,4611686018427387903,3] = Buffer[Int,0,3]([42]);5
+error1
+0131
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[4611686018427387903](Box[0](42));5
+error1
+082
+record Box[N : Int] { value : Int } val a : Box[4611686018427387903] = Box[1](42);5
+error1
+095
+data Choice[N : Int] = Some { value : Int }; val a : Choice[4611686018427387903] = Some[1](42);5
+error1
+0118
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,4611686018427387903,3] = Buffer[Int,1,3]([42]);5
+error1
+0131
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[4611686018427387903](Box[1](42));5
+error1
+082
+record Box[N : Int] { value : Int } val a : Box[4611686018427387903] = Box[2](42);5
+error1
+095
+data Choice[N : Int] = Some { value : Int }; val a : Choice[4611686018427387903] = Some[2](42);5
+error1
+0118
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,4611686018427387903,3] = Buffer[Int,2,3]([42]);5
+error1
+0131
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[4611686018427387903](Box[2](42));5
+error1
+084
+record Box[N : Int] { value : Int } val a : Box[4611686018427387903] = Box[0-2](42);5
+error1
+097
+data Choice[N : Int] = Some { value : Int }; val a : Choice[4611686018427387903] = Some[0-2](42);5
+error1
+0120
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,4611686018427387903,3] = Buffer[Int,0-2,3]([42]);5
+error1
+0133
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[4611686018427387903](Box[0-2](42));5
+error1
+091
+record Box[N : Int] { value : Int } val a : Box[4611686018427387903] = Box[2147483648](42);5
+error1
+0104
+data Choice[N : Int] = Some { value : Int }; val a : Choice[4611686018427387903] = Some[2147483648](42);5
+error1
+0127
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,4611686018427387903,3] = Buffer[Int,2147483648,3]([42]);5
+error1
+0140
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[4611686018427387903](Box[2147483648](42));5
+error1
+0100
+record Box[N : Int] { value : Int } val a : Box[4611686018427387903] = Box[4611686018427387903](42);2
+ok1
+11
+a51
+["Record",["Box",["ConstInt",4611686018427387903]]]1
+01
+1113
+data Choice[N : Int] = Some { value : Int }; val a : Choice[4611686018427387903] = Some[4611686018427387903](42);2
+ok1
+11
+a55
+["Variant",["Choice",["ConstInt",4611686018427387903]]]1
+01
+1136
+record Buffer[T,Shape : Int...] { data : Array[T] } val a : Buffer[Int,4611686018427387903,3] = Buffer[Int,4611686018427387903,3]([42]);2
+ok1
+11
+a80
+["Record",["Buffer",["Int",[]],["ConstInt",4611686018427387903],["ConstInt",3]]]1
+01
+1149
+record Box[N : Int] { value : Int } def id[N : Int](x : Box[N]) : Box[N] { return x; } val a = id[4611686018427387903](Box[4611686018427387903](42));2
+ok1
+11
+a51
+["Record",["Box",["ConstInt",4611686018427387903]]]1
+01
+1

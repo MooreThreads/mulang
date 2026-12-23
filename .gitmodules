@@ -1,0 +1,6 @@
+[submodule "vm/third_party/SDL"]
+	path = vm/third_party/SDL
+	url = https://github.com/libsdl-org/SDL.git
+[submodule "vm/third_party/SDL_ttf"]
+	path = vm/third_party/SDL_ttf
+	url = https://github.com/libsdl-org/SDL_ttf.git
